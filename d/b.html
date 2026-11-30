@@ -57,9 +57,7 @@ main h2{display:table;font-size:26px;line-height:1.1;margin:0 0 6px;font-weight:
 .card:hover{transform:translateY(-3px);border-color:var(--ink)}
 .thumb{aspect-ratio:16/10;background:var(--soft);overflow:hidden;display:block;width:100%}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.thumb .draw{height:86%;position:relative;top:7%}
 .thumb.whole img{object-fit:contain;object-position:center;padding:8px}
-.pics .draw{height:220px}
 .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cb h3{font-size:20px;line-height:1.2;margin:0}
 .cb p{margin:0;font-size:15.5px;color:var(--mut)}
@@ -156,8 +154,7 @@ const grid = $('#grid');
 const dlg = $('#dlg');
 let openId = '';
 
-// Locked tools show a drawing instead of a picture of what is inside.
-const art = w => (w.drawing ? `<span class="draw" style="--m:url(${w.drawing})"></span>` : `<img src="${w.picture}" alt="">`);
+const art = w => `<img src="${w.picture}" alt="">`;
 const card = w => `<button type="button" class="card" data-id="${w.id}"><span class="thumb${w.whole ? ' whole' : ''}">${art(w)}</span><span class="cb">
   <span class="meta">${w.tag ? `<span class="badge">${esc(w.tag[L()])}</span>` : ''}<span class="typ">${esc(w.type[L()])}</span></span>
   <h3>${esc(w.title[L()])}</h3><p>${esc(w.summary[L()])}</p></span></button>`;
@@ -166,7 +163,7 @@ function drawCase(w) {
   const i = L();
   $('#dIn').innerHTML = `<div class="dh"><div><div class="meta">${w.tag ? `<span class="badge">${esc(w.tag[i])}</span>` : ''}<span class="typ">${esc(w.type[i])}</span></div>
     <h2 id="dT">${esc(w.title[i])}</h2></div><button type="button" class="x" aria-label="${esc(t('close'))}">×</button></div>
-    <div class="db"><figure class="pics">${art(w)}${w.drawing ? '' : `<figcaption>${esc(t('shot'))}</figcaption>`}</figure>
+    <div class="db"><figure class="pics">${art(w)}${w.illustration ? '' : `<figcaption>${esc(t('shot'))}</figcaption>`}</figure>
     <p class="desc">${esc(w.description[i])}</p>
     <div class="links">${w.attachments.map((a, n) => `<a class="btn${a.pilot ? ' pilot' : n ? '' : ' pri'}" href="${a.href}">${esc(a.label[i])}</a>`).join('')}</div>
     <p class="contact"><span>${esc(t('contactText'))}</span> <a class="btn" data-kh-subject="${esc(w.title[i])}" href="#">${esc(t('contact'))}</a></p>
