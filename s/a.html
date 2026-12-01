@@ -301,15 +301,16 @@ details summary{min-height:44px;padding:11px 0}
 #fMerk[aria-pressed="true"],#fPause[aria-pressed="true"]{background:var(--surface);color:var(--fjord)}
 .f-knapp:focus-visible{outline:3px solid var(--fjord);outline-offset:3px}
 /* the guide */
+.kh-sprak{position:relative;z-index:60}
 .f-lys{position:relative;z-index:1}
 .f-veil-rot{position:fixed;inset:0;z-index:50;pointer-events:none}
 .f-veil-ramme{position:fixed;border:3px solid #ffe564;border-radius:6px;box-shadow:0 0 0 100vmax rgba(0,30,50,.62);pointer-events:none}
-.f-veil{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));box-sizing:border-box;padding:16px 18px 18px;background:var(--surface);color:var(--ink);border:3px solid var(--fjord);border-radius:0;box-shadow:6px 6px 0 var(--fjord);pointer-events:auto;max-height:calc(100vh - 24px);overflow:auto}
+.f-veil{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));box-sizing:border-box;padding:16px 18px 18px;background:var(--surface);color:var(--ink);border:3px solid var(--fjord);border-radius:0;box-shadow:6px 6px 0 var(--fjord);pointer-events:auto;max-height:calc(100vh - 76px);overflow:auto}
 .f-veil[data-plass="bottom"]{bottom:12px}
-.f-veil[data-plass="top"]{top:12px}
+.f-veil[data-plass="top"]{top:64px}
 .f-veil-blob{float:right;margin:0 0 6px 10px;image-rendering:pixelated}
 .f-veil-teller{margin:0;font-size:calc(16px*var(--ts));font-weight:700;color:var(--ink2)}
-.f-veil h2{margin:2px 0 8px;font-family:'Pixelify Sans','Source Sans 3',system-ui,sans-serif;font-size:calc(26px*var(--ts));font-weight:700;line-height:1.15;letter-spacing:.01em;color:var(--fjord)}
+.f-veil h2{margin:2px 0 8px;font-family:'Pixelify Sans','Source Sans 3',system-ui,sans-serif;font-size:calc(32px*var(--ts));font-weight:400;line-height:1.2;letter-spacing:.06em;word-spacing:.15em;color:var(--fjord)}
 .f-veil-tekst{margin:0 0 14px;font-size:calc(18px*var(--ts));line-height:1.45;clear:both}
 .f-veil-knapper{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .f-veil-knapper button{min-height:44px;min-width:44px;padding:0 18px;border:2px solid var(--fjord);border-radius:0;background:var(--surface);color:var(--fjord);font:inherit;font-weight:700;cursor:pointer}
@@ -324,6 +325,8 @@ details summary{min-height:44px;padding:11px 0}
 }
 @keyframes f-inn{from{opacity:0}to{opacity:1}}
 @keyframes f-hopp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* the language choice stays at the top of the screen while the guide is open */
+.f-veil-aapen .kh-sprak{position:fixed;top:8px;right:12px;z-index:60}
 </style><script>function khAdresse(){return atob(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00')?'bW9jLmxpYW1nQHJvbHlhdHhlbGEudHJh':'b24uZW51bW1vay5uZW1tYXJkQHJvbHlhdC54ZWxh').split('').reverse().join('')}function khLink(label){return '<a class="kh-epost" href="mailto:'+khAdresse()+'?subject=Kollegahub%3A%20LKS-utforsker%20Str%C3%B8ms%C3%B8">'+label+'</a>'}</script><div class="wrap" id="app">
   <header class="top">
     <div class="ttl">
@@ -1638,7 +1641,15 @@ const KH_FOLK_VEILEDNING = (() => {
     Object.assign(frame.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + 2 * pad + 'px', height: r.height + 2 * pad + 'px' });
     const card = box.querySelector('.f-veil');
     // on whichever side there is more room, so the card does not cover what it talks about
-    card.dataset.plass = r.top > innerHeight - r.bottom ? 'top' : 'bottom';
+    card.dataset.plass = r.top - 64 > innerHeight - r.bottom ? 'top' : 'bottom';
+  }
+  // scroll so that what is lit and the card both fit: the card goes where there is more room
+  function fit() {
+    const card = box.querySelector('.f-veil'), r = lit.getBoundingClientRect(), h = card.offsetHeight + 24, topGap = 64;
+    const below = innerHeight - r.bottom, above = r.top - topGap;
+    if (below >= h || above >= h) return;
+    if (below >= above) { const need = h - below; if (r.top - need >= topGap) scrollBy(0, need); }
+    else { const need = h - above; if (r.bottom + need <= innerHeight - 8) scrollBy(0, -need); }
   }
   function draw() {
     const step = steps[at], l = lang(), card = box.querySelector('.f-veil');
@@ -1657,6 +1668,7 @@ const KH_FOLK_VEILEDNING = (() => {
     card.querySelector('[data-veil="tilbake"]').textContent = word('back');
     card.querySelector('[data-veil="tilbake"]').hidden = at === 0;
     card.querySelector('[data-veil="neste"]').textContent = word(at === steps.length - 1 ? 'done' : 'next');
+    fit();
     place();
     card.querySelector('[data-veil="neste"]').focus({ preventScroll: true });
   }
@@ -1665,11 +1677,12 @@ const KH_FOLK_VEILEDNING = (() => {
     if (!box) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key !== 'Tab') return;
-    const buttons = [...box.querySelectorAll('.f-veil button')].filter(b => !b.hidden);
-    const first = buttons[0], last = buttons[buttons.length - 1];
-    if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
-    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    // the language choice stays in reach, after the guide's own buttons
+    const buttons = [...box.querySelectorAll('.f-veil button'), ...document.querySelectorAll('.kh-sprak button')].filter(b => !b.hidden);
+    // Tab is moved by hand round the guide's buttons and the language choice, so it never leaves them
+    e.preventDefault();
+    const at = buttons.indexOf(document.activeElement);
+    buttons[(at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
   }
   function onClick(e) {
     const b = e.target.closest('[data-veil]');
@@ -1689,8 +1702,12 @@ const KH_FOLK_VEILEDNING = (() => {
     box.innerHTML = '<div class="f-veil-ramme" aria-hidden="true"></div><div class="f-veil" role="dialog" aria-modal="true" aria-labelledby="fVeilTittel"></div>';
     frame = box.querySelector('.f-veil-ramme');
     // the page behind waits while the guide is open
-    held = [...document.body.children].filter(e => !/^(SCRIPT|STYLE)$/.test(e.tagName) && !e.inert);
+    // the language choice is the one thing left switched on; the way back beside it waits
+    const top = document.querySelector('.kh-topp');
+    held = [...document.body.children].filter(e => e !== top && !/^(SCRIPT|STYLE)$/.test(e.tagName) && !e.inert);
+    if (top) held.push(...[...top.children].filter(e => !e.classList.contains('kh-sprak') && !e.inert));
     held.forEach(e => { e.inert = true; });
+    document.documentElement.classList.add('f-veil-aapen');
     document.body.append(box);
     box.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey, true);
@@ -1706,6 +1723,7 @@ const KH_FOLK_VEILEDNING = (() => {
     removeEventListener('resize', place);
     removeEventListener('scroll', place, true);
     document.removeEventListener('keydown', onKey, true);
+    document.documentElement.classList.remove('f-veil-aapen');
     box.remove();
     box = null;
     held.forEach(e => { e.inert = false; });
