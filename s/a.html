@@ -288,6 +288,7 @@ details summary{min-height:44px;padding:11px 0}
 #v-folk:fullscreen .f-side{text-align:center}
 #v-folk:fullscreen .f-stort{font-size:calc(44px*var(--ts))}
 #v-folk:fullscreen .f-hva,#v-folk:fullscreen .f-forskjell,#v-folk:fullscreen h2{font-size:calc(22px*var(--ts))}
+.f-ro{margin:10px 0 0;color:var(--ink);font-weight:600}
 </style><script>function khAdresse(){return atob(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00')?'bW9jLmxpYW1nQHJvbHlhdHhlbGEudHJh':'b24uZW51bW1vay5uZW1tYXJkQHJvbHlhdC54ZWxh').split('').reverse().join('')}function khLink(label){return '<a class="kh-epost" href="mailto:'+khAdresse()+'?subject=Kollegahub%3A%20LKS-utforsker%20Str%C3%B8ms%C3%B8">'+label+'</a>'}</script><div class="wrap" id="app">
   <header class="top">
     <div class="ttl">
@@ -1404,8 +1405,8 @@ const KH_FOLK_ORD = (() => {
     first: ['Første periode', 'First period'], second: ['Andre periode', 'Second period'],
     period: ['Periode', 'Period'], period1: ['Periode 1', 'Period 1'], period2: ['Periode 2', 'Period 2'],
     show: ['Vis hvor mange', 'Show how many'], hide: ['Skjul tallet', 'Hide the number'],
-    rows: ['Still opp i rader', 'Line up in rows'], free: ['La dem gå fritt', 'Let them walk freely'],
-    pause: ['Pause', 'Pause'], resume: ['Fortsett', 'Continue'],
+    pause: ['Pause', 'Pause'], resume: ['Start bevegelsen', 'Start movement'],
+    calm: ['Enheten din ber om mindre bevegelse, så figurene står stille til du starter dem.', 'Your device asks for less motion, so the characters stand still until you start them.'],
     full: ['Vis stort', 'Show large'], leave: ['Avslutt stor visning', 'Leave large view'],
     link: ['Kopier lenke', 'Copy link'], copied: ['Lenken er kopiert', 'The link is copied'], byHand: ['Kopier adressen herfra', 'Copy the address from here'],
     press: ['Trykk «Vis hvor mange».', 'Press «Show how many».'], none: ['Tallet vises ikke for dette området og perioden.', 'The figure is not shown for this area and period.'],
@@ -1563,7 +1564,12 @@ const khFolk = (() => {
   let built = false, now = null, sides = [];
   let crowds = [], frame = 0, drawnAt = 0, read = '';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const moving = () => !now.paused && !calm.matches;
+  const moving = () => !now.paused;
+  // They stand still where the device asks for less motion (in Windows: «Animation effects» off), until
+  // the visitor starts them. A visitor's own choice is remembered and then decides.
+  const MOTION = 'kh-folk-bevegelse';
+  const chosen = () => { try { return localStorage.getItem(MOTION); } catch (e) { return null; } };
+  const startsStill = () => (chosen() ? chosen() === 'av' : calm.matches);
   const visible = () => built && !root.hidden && !document.hidden;
 
   // one loop for both crowds, and only while someone can see them move
@@ -1595,7 +1601,7 @@ const khFolk = (() => {
   // the figure you were looking at, if it is a percentage as it stands
   function firstState() {
     const ind = IND[S.ind], usable = ind && offered(ind) && L.shares(ind).some(s => ind.cols.every((c, i) => s.f[i] === S.f[c]));
-    return { ...(usable ? begin(ind, S.f) : begin(IND[LOW], {})), mode: 'years', a: 'K7', b: '49', p: null, q: null, marked: false, lined: false, paused: false };
+    return { ...(usable ? begin(ind, S.f) : begin(IND[LOW], {})), mode: 'years', a: 'K7', b: '49', p: null, q: null, marked: false, paused: startsStill() };
   }
   // a new value for one choice keeps as many of the others as the figures allow
   function choose(column, value) {
@@ -1652,7 +1658,8 @@ const khFolk = (() => {
       <div class="ctrl"><div class="field f-bred"><label for="fInd"></label><select id="fInd"></select></div><div id="fValg"></div></div>
       <div class="seg f-modus" role="group">${['years', 'city', 'areas'].map(m => `<button type="button" data-mode="${m}"></button>`).join('')}</div>
       <div class="ctrl f-omrader">${['fA', 'fP', 'fB', 'fQ'].map(menu).join('')}</div>
-      <div class="f-knapper">${['fMerk', 'fRader', 'fPause', 'fStort', 'fLenke'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
+      <div class="f-knapper">${['fMerk', 'fPause','fStort', 'fLenke'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
+      <p class="f-ro" id="fRo"></p>
       <div class="f-nokkel" id="fNokkel"></div>
       <p class="f-status" id="fStatus" role="status"></p>
       <div class="field f-adresse" hidden><label for="fAdresse"></label><input id="fAdresse" type="text" readonly></div>
@@ -1670,9 +1677,11 @@ const khFolk = (() => {
     el('#fP').addEventListener('change', e => { now.p = period(e.target.value); update(); });
     el('#fQ').addEventListener('change', e => { now.q = period(e.target.value); update(); });
     el('#fMerk').addEventListener('click', () => { now.marked = !now.marked; update(); });
-    // rows without marking would say nothing, so rows switch it on
-    el('#fRader').addEventListener('click', () => { now.lined = !now.lined; if (now.lined) now.marked = true; update(); });
-    el('#fPause').addEventListener('click', () => { now.paused = !now.paused; update(); });
+    el('#fPause').addEventListener('click', () => {
+      now.paused = !now.paused;
+      try { localStorage.setItem(MOTION, now.paused ? 'av' : 'på'); } catch (e) {}
+      update();
+    });
     el('#fLenke').addEventListener('click', copy);
     el('#fStort').hidden = !(document.fullscreenEnabled && root.requestFullscreen);
     el('#fStort').addEventListener('click', () => (large() ? document.exitFullscreen() : root.requestFullscreen()));
@@ -1722,10 +1731,12 @@ const khFolk = (() => {
     el('#fQ').closest('.field').hidden = now.mode === 'city';
     el('#fMerk').textContent = W.text(now.marked ? 'hide' : 'show', l);
     el('#fMerk').setAttribute('aria-pressed', String(now.marked));
-    el('#fRader').textContent = W.text(now.lined ? 'free' : 'rows', l);
-    el('#fRader').setAttribute('aria-pressed', String(now.lined));
     el('#fPause').textContent = W.text(now.paused ? 'resume' : 'pause', l);
     el('#fPause').setAttribute('aria-pressed', String(now.paused));
+    // why nothing moves, when that was the device's doing
+    const device = now.paused && calm.matches && !chosen();
+    el('#fRo').textContent = device ? W.text('calm', l) : '';
+    el('#fRo').hidden = !device;
     el('#fLenke').textContent = W.text('link', l);
     el('label[for="fAdresse"]').textContent = W.text('byHand', l);
     largeButton();
@@ -1764,11 +1775,11 @@ const khFolk = (() => {
     if (el('#fLive').textContent !== say) el('#fLive').textContent = say;
   }
 
-  // what each crowd shows; a crowd without a figure goes on walking
+  // what each crowd shows: with the number it stands in rows, and a crowd without a figure goes on walking
   function paint() {
     const highContrast = document.documentElement.dataset.hc === '1';
     crowds.forEach((c, n) => c.set({
-      n: sides[n].count?.n ?? null, marked: now.marked, lined: now.lined && !!sides[n].count,
+      n: sides[n].count?.n ?? null, marked: now.marked, lined: now.marked && !!sides[n].count,
       reference: n === 1 && sides[0].count ? sides[0].count.n : null, highContrast,
     }, moving()));
     run();
@@ -1794,7 +1805,7 @@ const khFolk = (() => {
     update();
   }
   document.addEventListener('visibilitychange', run);
-  calm.addEventListener('change', () => { if (built) paint(); });
+  calm.addEventListener('change', () => { if (built && !chosen()) { now.paused = calm.matches; update(); } });
   // the language is switched elsewhere on the page
   new MutationObserver(() => { if (built) update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
@@ -1803,7 +1814,7 @@ const khFolk = (() => {
     hide: stop,
     settled: () => crowds.every(c => c.settled()),
     redraw() { if (built) update(); },
-    state: () => ({ indicator: now.ind, choice: now.choice, mode: now.mode, a: now.a, b: now.b, p: sides[0].period, q: sides[1].period, sides, marked: now.marked, lined: now.lined, paused: now.paused }),
+    state: () => ({ indicator: now.ind, choice: now.choice, mode: now.mode, a: now.a, b: now.b, p: sides[0].period, q: sides[1].period, sides, marked: now.marked, paused: now.paused }),
   };
 })();
 
