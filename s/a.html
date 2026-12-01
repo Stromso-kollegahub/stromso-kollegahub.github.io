@@ -252,7 +252,10 @@ details summary{min-height:44px;padding:11px 0}
 #v-folk{display:flex;flex-direction:column;gap:20px}
 .f-valg .ctrl{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .f-bred{grid-column:span 1}
-.f-modus,.f-omrader,.f-knapper{margin-top:10px!important}
+.f-modus,.f-omrader,.f-knapper{margin-top:6px!important}
+/* tight above the crowds, so they show without scrolling on a desktop screen */
+#v-folk .f-valg{padding-block:12px}
+#v-folk .f-side{padding-top:10px}
 #fValg{display:contents}
 .f-modus{margin-top:14px;flex-wrap:wrap}
 .f-omrader{margin-top:14px}
@@ -261,8 +264,9 @@ details summary{min-height:44px;padding:11px 0}
 .f-knapp[aria-pressed="true"]{background:var(--fjord);color:var(--surface)}
 .f-scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 @media (max-width:699px){.f-scene{grid-template-columns:minmax(0,1fr)}}
-.f-side h2{margin-bottom:10px}
-#v-folk{gap:14px}
+.f-side h2{margin-bottom:2px}
+.f-hundre{margin:0 0 6px;font-size:calc(34px*var(--ts));line-height:1.15;font-weight:800;text-align:center;color:var(--fjord);text-wrap:balance}
+#v-folk{gap:12px}
 .f-nokkel:empty{display:none}
 .f-side canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#faf8f5;border:1px solid var(--rule);border-radius:8px}
 .f-stort{margin:12px 0 0;min-height:1.3em;font-size:calc(28px*var(--ts));line-height:1.2;font-weight:700;color:var(--fjord)}
@@ -286,9 +290,40 @@ details summary{min-height:44px;padding:11px 0}
 #v-folk:fullscreen .ctrl,#v-folk:fullscreen .f-modus,#v-folk:fullscreen .f-om{display:none}
 #v-folk:fullscreen .f-side canvas{max-width:calc(60vh * 4 / 3);margin:0 auto}
 #v-folk:fullscreen .f-side{text-align:center}
-#v-folk:fullscreen .f-stort{font-size:calc(44px*var(--ts))}
+#v-folk:fullscreen .f-stort,#v-folk:fullscreen .f-hundre{font-size:calc(44px*var(--ts))}
 #v-folk:fullscreen .f-hva,#v-folk:fullscreen .f-forskjell,#v-folk:fullscreen h2{font-size:calc(22px*var(--ts))}
 .f-ro{margin:10px 0 0;color:var(--ink);font-weight:600}
+/* design pass: the heading is read first, so it is set plain and bold, not heavy and tight */
+.f-hundre{font-weight:700;letter-spacing:.005em;line-height:1.2}
+.f-side h2.f-tittel{font-size:calc(18px*var(--ts));font-weight:700;line-height:1.25;color:var(--ink)}
+/* the one thing to press is the filled button; the others are outlined, and a paused crowd is not an «on» button */
+#fMerk{background:var(--fjord);color:var(--surface)}
+#fMerk[aria-pressed="true"],#fPause[aria-pressed="true"]{background:var(--surface);color:var(--fjord)}
+.f-knapp:focus-visible{outline:3px solid var(--fjord);outline-offset:3px}
+/* the guide */
+.f-lys{position:relative;z-index:1}
+.f-veil-rot{position:fixed;inset:0;z-index:50;pointer-events:none}
+.f-veil-ramme{position:fixed;border:3px solid #ffe564;border-radius:6px;box-shadow:0 0 0 100vmax rgba(0,30,50,.62);pointer-events:none}
+.f-veil{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));box-sizing:border-box;padding:16px 18px 18px;background:var(--surface);color:var(--ink);border:3px solid var(--fjord);border-radius:0;box-shadow:6px 6px 0 var(--fjord);pointer-events:auto;max-height:calc(100vh - 24px);overflow:auto}
+.f-veil[data-plass="bottom"]{bottom:12px}
+.f-veil[data-plass="top"]{top:12px}
+.f-veil-blob{float:right;margin:0 0 6px 10px;image-rendering:pixelated}
+.f-veil-teller{margin:0;font-size:calc(16px*var(--ts));font-weight:700;color:var(--ink2)}
+.f-veil h2{margin:2px 0 8px;font-family:'Pixelify Sans','Source Sans 3',system-ui,sans-serif;font-size:calc(26px*var(--ts));font-weight:700;line-height:1.15;letter-spacing:.01em;color:var(--fjord)}
+.f-veil-tekst{margin:0 0 14px;font-size:calc(18px*var(--ts));line-height:1.45;clear:both}
+.f-veil-knapper{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.f-veil-knapper button{min-height:44px;min-width:44px;padding:0 18px;border:2px solid var(--fjord);border-radius:0;background:var(--surface);color:var(--fjord);font:inherit;font-weight:700;cursor:pointer}
+.f-veil-knapper [data-veil="neste"]{background:var(--fjord);color:var(--surface)}
+.f-veil-knapper [data-veil="stopp"]{margin-right:auto;border-color:transparent;text-decoration:underline}
+.f-veil-knapper button:focus-visible{outline:3px solid #a30050;outline-offset:2px}
+:root[data-hc="1"] .f-veil{border-color:#000;box-shadow:6px 6px 0 #000}
+@media (prefers-reduced-motion:no-preference){
+  .f-veil{animation:f-inn .18s steps(3) both}
+  .f-veil-ramme{animation:f-inn .18s steps(3) both}
+  .f-veil-blob{animation:f-hopp 1.1s steps(2,jump-none) infinite}
+}
+@keyframes f-inn{from{opacity:0}to{opacity:1}}
+@keyframes f-hopp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 </style><script>function khAdresse(){return atob(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00')?'bW9jLmxpYW1nQHJvbHlhdHhlbGEudHJh':'b24uZW51bW1vay5uZW1tYXJkQHJvbHlhdC54ZWxh').split('').reverse().join('')}function khLink(label){return '<a class="kh-epost" href="mailto:'+khAdresse()+'?subject=Kollegahub%3A%20LKS-utforsker%20Str%C3%B8ms%C3%B8">'+label+'</a>'}</script><div class="wrap" id="app">
   <header class="top">
     <div class="ttl">
@@ -1407,6 +1442,7 @@ const KH_FOLK_ORD = (() => {
     show: ['Vis hvor mange', 'Show how many'], hide: ['Skjul tallet', 'Hide the number'],
     pause: ['Pause', 'Pause'], resume: ['Start bevegelsen', 'Start movement'],
     calm: ['Enheten din ber om mindre bevegelse, så figurene står stille til du starter dem.', 'Your device asks for less motion, so the characters stand still until you start them.'],
+    guide: ['Vis veiledning', 'Show the guide'],
     full: ['Vis stort', 'Show large'], leave: ['Avslutt stor visning', 'Leave large view'],
     link: ['Kopier lenke', 'Copy link'], copied: ['Lenken er kopiert', 'The link is copied'], byHand: ['Kopier adressen herfra', 'Copy the address from here'],
     press: ['Trykk «Vis hvor mange».', 'Press «Show how many».'], none: ['Tallet vises ikke for dette området og perioden.', 'The figure is not shown for this area and period.'],
@@ -1425,6 +1461,8 @@ const KH_FOLK_ORD = (() => {
   const text = (key, lang, values = {}) => ui[key][lang].replace(/\{(\w+)\}/g, (_, name) => values[name]);
 
   const big = (side, group, lang) => `${side.count.under ? (lang ? 'fewer than 1' : 'færre enn 1') : side.count.n} ${lang ? 'out of' : 'av'} 100 ${group}`;
+  // above each crowd, before and after counting: the figures stand for 100, they are not a head count
+  const heading = (group, lang) => `${lang ? 'Picture' : 'Tenk deg'} 100 ${group}`;
   function compare(change, ref, lang) {
     if (change.direction === 'same') return lang ? `The same number as in ${ref}` : `Like mange som i ${ref}`;
     const word = change.direction === 'fewer' ? ['færre', 'fewer'] : ['flere', 'more'];
@@ -1437,7 +1475,7 @@ const KH_FOLK_ORD = (() => {
     return `${areaName(left.area)} ${lang ? 'in' : 'i'} ${span(left.period)}`;
   }
 
-  return { knows, who, what, same, definition, ui, text, big, compare, ref, span };
+  return { knows, who, what, same, definition, ui, text, big, heading, compare, ref, span };
 })();
 
 // «100 personer»: the blobs. Drawn pixel by pixel on a small canvas that is shown larger.
@@ -1461,32 +1499,38 @@ const KH_FOLK_FIGURER = (() => {
     });
     let look = { n: null, marked: false, lined: false, reference: null, highContrast: false };
     let tick = 0, live = false;
+    // where everyone stood before lining up, kept until they are all back there
+    let home = null;
+    const at = (b, [x, y]) => b.x === x && b.y === y;
+    const settled = () => (look.lined ? blobs.every((b, i) => at(b, cell(i))) : !home);
 
     // straight to where they are going, for pause and for people who ask for less motion
     function place() {
-      blobs.forEach((b, i) => {
-        if (look.lined) [b.x, b.y] = cell(i);
-        else { [b.x, b.y] = spot(); [b.tx, b.ty] = [b.x, b.y]; }
-      });
+      blobs.forEach((b, i) => { [b.x, b.y] = look.lined ? cell(i) : home[i]; });
+      if (!look.lined) home = null;
     }
     function set(next, moving) {
       const wasLined = look.lined;
       look = { ...look, ...next };
       live = moving;
+      if (look.lined && !wasLined) home ??= blobs.map(b => [b.x, b.y]);
       if (!moving && (look.lined || wasLined)) place();
     }
     function step() {
       tick++;
+      // on the way into rows or back out of them they hurry; otherwise they stroll
+      const going = look.lined ? cell : home ? i => home[i] : null;
       blobs.forEach((b, i) => {
-        const [tx, ty] = look.lined ? cell(i) : [b.tx, b.ty];
-        const speed = look.lined ? 2.6 : b.speed;
+        const [tx, ty] = going ? going(i) : [b.tx, b.ty];
+        const speed = going ? 2.6 : b.speed;
         const dx = tx - b.x, dy = ty - b.y, far = Math.hypot(dx, dy);
         if (far > speed) { b.x += dx / far * speed; b.y += dy / far * speed; return; }
         b.x = tx; b.y = ty;
-        if (!look.lined && rnd() < .03) [b.tx, b.ty] = spot();
+        if (!going && rnd() < .03) [b.tx, b.ty] = spot();
       });
+      if (!look.lined && home && blobs.every((b, i) => at(b, home[i]))) home = null;
     }
-    const settled = () => !look.lined || blobs.every((b, i) => b.x === cell(i)[0] && b.y === cell(i)[1]);
+    const places = () => blobs.map(b => [b.x, b.y]);
 
     function box(x, y, w, h, colour) { g.fillStyle = colour; g.fillRect(x, y, w, h); }
     // style: 'walk' their own colour, 'in' counted, 'out' the others
@@ -1536,10 +1580,144 @@ const KH_FOLK_FIGURER = (() => {
       });
     }
 
-    return { set, draw, step, place, settled };
+    return { set, draw, step, settled, places };
   }
 
   return { crowd, cell };
+})();
+
+// «100 personer»: a short guide that opens the first time, and again on request. Five steps, each lighting
+// up the part of the page it talks about. The big words are in a pixel font; what is read is in the site's own.
+const KH_FOLK_VEILEDNING = (() => {
+  const SEEN = 'kh-folk-veiledning';
+  const lang = () => (document.documentElement.lang === 'en' ? 1 : 0);
+  // [Norwegian, English]. Targets are found inside the view.
+  const steps = [
+    { target: '.f-side canvas', title: ['Hei! Vi er 100 innbyggere', 'Hi! We are 100 residents'],
+      text: ['Hver boks viser 100 personer. Hver figur er én av dem.', 'Each box shows 100 people. Each character is one of them.'] },
+    { target: '.f-valg .ctrl', title: ['Velg hva du vil se', 'Choose what to look at'],
+      text: ['Velg et tall og hvem det gjelder. Bare tall i prosent er med.', 'Pick a figure and who it is about. Only percentages are included.'] },
+    { target: '.f-modus', title: ['Sammenlign', 'Compare'],
+      text: ['Se ett sted til to tider, stedet mot byen, eller to steder mot hverandre.', 'See one place at two times, the place against its city, or two places against each other.'] },
+    { target: '#fMerk', title: ['Tell dem!', 'Count them!'],
+      text: ['Trykk «Vis hvor mange». Figurene stiller seg opp, og de som er med i tallet blir rosa.', 'Press «Show how many». The characters line up, and those in the number turn rose.'] },
+    { target: '.f-knapper', title: ['Vis det frem', 'Show it to others'],
+      text: ['«Vis stort» fyller skjermen. «Kopier lenke» gir en adresse med valgene dine.', '«Show large» fills the screen. «Copy link» gives an address with your choices.'] },
+  ];
+  const words = {
+    next: ['Neste', 'Next'], back: ['Tilbake', 'Back'], skip: ['Hopp over', 'Skip'], done: ['Ferdig', 'Done'],
+    step: ['Steg {n} av {m}', 'Step {n} of {m}'], label: ['Veiledning', 'Guide'],
+  };
+  const word = (key, values = {}) => words[key][lang()].replace(/\{(\w+)\}/g, (_, k) => values[k]);
+
+  // the guide's own blob: the same pixel shape as the crowd, drawn as an image
+  const BODY = [4, 6, 8, 8, 8, 8, 8, 6];
+  const mascot = () => {
+    const rect = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+    const parts = [];
+    BODY.forEach((w, i) => parts.push(rect(6 - w / 2 - 1, 1 + i, w + 2, 1, '#003963')));
+    parts.push(rect(6 - BODY[0] / 2, 0, BODY[0], 1, '#003963'), rect(6 - BODY[7] / 2, 9, BODY[7], 1, '#003963'));
+    BODY.forEach((w, i) => parts.push(rect(6 - w / 2, 1 + i, w, 1, '#ffe564')));
+    for (const x of [3, 7]) parts.push(rect(x, 3, 2, 2, '#ffffff'), rect(x + (x < 6 ? 1 : 0), 4, 1, 1, '#003963'));
+    parts.push(rect(4, 6, 1, 1, '#003963'), rect(7, 6, 1, 1, '#003963'), rect(5, 7, 2, 1, '#003963'));
+    return `<svg class="f-veil-blob" viewBox="0 0 12 11" width="48" height="44" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${parts.join('')}</svg>`;
+  };
+
+  let box = null, at = 0, frame = null, lit = null, opener = null, held = [];
+  const root = () => document.getElementById('v-folk');
+  const seen = () => { try { return localStorage.getItem(SEEN) === 'sett'; } catch (e) { return false; } };
+  // when the browser keeps nothing, the guide still does not come back during the same visit
+  let closedNow = false;
+  const remember = () => { closedNow = true; try { localStorage.setItem(SEEN, 'sett'); } catch (e) {} };
+  const isOpen = () => !!box;
+
+  // the frame round what is lit, and the card on the side of the screen away from it
+  function place() {
+    if (!box || !lit) return;
+    const r = lit.getBoundingClientRect(), pad = 6;
+    Object.assign(frame.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + 2 * pad + 'px', height: r.height + 2 * pad + 'px' });
+    const card = box.querySelector('.f-veil');
+    // on whichever side there is more room, so the card does not cover what it talks about
+    card.dataset.plass = r.top > innerHeight - r.bottom ? 'top' : 'bottom';
+  }
+  function draw() {
+    const step = steps[at], l = lang(), card = box.querySelector('.f-veil');
+    lit?.classList.remove('f-lys');
+    lit = root().querySelector(step.target);
+    lit.classList.add('f-lys');
+    lit.scrollIntoView({ block: 'center', inline: 'nearest' });
+    card.innerHTML = `${mascot()}<p class="f-veil-teller">${word('step', { n: at + 1, m: steps.length })}</p>` +
+      `<h2 id="fVeilTittel"></h2><p class="f-veil-tekst"></p>` +
+      `<div class="f-veil-knapper"><button type="button" data-veil="stopp"></button><button type="button" data-veil="tilbake"></button><button type="button" data-veil="neste"></button></div>`;
+    card.setAttribute('aria-label', word('label'));
+    card.querySelector('h2').textContent = step.title[l];
+    card.querySelector('.f-veil-tekst').textContent = step.text[l];
+    card.querySelector('[data-veil="stopp"]').textContent = word('skip');
+    card.querySelector('[data-veil="stopp"]').hidden = at === steps.length - 1;
+    card.querySelector('[data-veil="tilbake"]').textContent = word('back');
+    card.querySelector('[data-veil="tilbake"]').hidden = at === 0;
+    card.querySelector('[data-veil="neste"]').textContent = word(at === steps.length - 1 ? 'done' : 'next');
+    place();
+    card.querySelector('[data-veil="neste"]').focus({ preventScroll: true });
+  }
+
+  function onKey(e) {
+    if (!box) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const buttons = [...box.querySelectorAll('.f-veil button')].filter(b => !b.hidden);
+    const first = buttons[0], last = buttons[buttons.length - 1];
+    if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function onClick(e) {
+    const b = e.target.closest('[data-veil]');
+    if (!b) return;
+    if (b.dataset.veil === 'stopp') close();
+    else if (b.dataset.veil === 'tilbake') { at = Math.max(0, at - 1); draw(); }
+    else if (at === steps.length - 1) close();
+    else { at++; draw(); }
+  }
+
+  function open() {
+    if (box) return;
+    opener = document.activeElement;
+    at = 0;
+    box = document.createElement('div');
+    box.className = 'f-veil-rot';
+    box.innerHTML = '<div class="f-veil-ramme" aria-hidden="true"></div><div class="f-veil" role="dialog" aria-modal="true" aria-labelledby="fVeilTittel"></div>';
+    frame = box.querySelector('.f-veil-ramme');
+    // the page behind waits while the guide is open
+    held = [...document.body.children].filter(e => !/^(SCRIPT|STYLE)$/.test(e.tagName) && !e.inert);
+    held.forEach(e => { e.inert = true; });
+    document.body.append(box);
+    box.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey, true);
+    addEventListener('resize', place);
+    addEventListener('scroll', place, true);
+    draw();
+  }
+  function close() {
+    if (!box) return;
+    remember();
+    lit?.classList.remove('f-lys');
+    lit = null;
+    removeEventListener('resize', place);
+    removeEventListener('scroll', place, true);
+    document.removeEventListener('keydown', onKey, true);
+    box.remove();
+    box = null;
+    held.forEach(e => { e.inert = false; });
+    held = [];
+    const back = document.getElementById('fVeil');
+    (back ?? opener)?.focus?.({ preventScroll: true });
+  }
+  // the first time only
+  function first() { if (!seen() && !closedNow && !box) requestAnimationFrame(open); }
+
+  new MutationObserver(() => { if (box) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  return { steps, open, close, first, isOpen };
 })();
 
 // «100 personer»: the view itself. It reads the tool's figures and keeps its own choices, so the other
@@ -1556,7 +1734,8 @@ const khFolk = (() => {
   const areaName = k => CITIES[k] ?? UBY[k].name;
   const cityOf = k => (k === 'D' || k === 'B' ? k : k === 'N' ? null : UBY[k].city);
   const combined = k => !!UBY[k]?.agg;
-  const LOW = 'Vedvarende lavinntekt';
+  // the first crowd is simply the inhabitants, so nobody is told at once that «we» are children or poor
+  const POPULATION = 'Folketall';
   const offered = ind => W.knows(ind.id) && L.shares(ind).length > 0;
   const option = (value, text, chosen) => `<option value="${esc(value)}"${value === chosen ? ' selected' : ''}>${esc(text)}</option>`;
   const key = p => (p ? p[0] + '-' + p[1] : '');
@@ -1598,10 +1777,9 @@ const khFolk = (() => {
   function begin(ind, wanted) {
     return { ind: ind.id, choice: choiceOf(ind, L.startChoice(ind, wanted)) };
   }
-  // the figure you were looking at, if it is a percentage as it stands
+  // always the same first picture, whatever the other views showed
   function firstState() {
-    const ind = IND[S.ind], usable = ind && offered(ind) && L.shares(ind).some(s => ind.cols.every((c, i) => s.f[i] === S.f[c]));
-    return { ...(usable ? begin(ind, S.f) : begin(IND[LOW], {})), mode: 'years', a: 'K7', b: '49', p: null, q: null, marked: false, paused: startsStill() };
+    return { ...begin(IND[POPULATION], {}), mode: 'years', a: 'K7', b: '49', p: null, q: null, marked: false, paused: startsStill() };
   }
   // a new value for one choice keeps as many of the others as the figures allow
   function choose(column, value) {
@@ -1652,13 +1830,13 @@ const khFolk = (() => {
   const largeButton = () => { el('#fStort').textContent = W.text(large() ? 'leave' : 'full', lang()); };
 
   function build() {
-    const side = '<section class="card f-side"><h2 class="f-tittel"></h2><canvas width="200" height="150" role="img"></canvas><p class="f-stort"></p><p class="f-hva"></p><p class="f-forskjell"></p></section>';
+    const side = '<section class="card f-side"><h2 class="f-tittel"></h2><p class="f-hundre"></p><canvas width="200" height="150" role="img"></canvas><p class="f-stort"></p><p class="f-hva"></p><p class="f-forskjell"></p></section>';
     const menu = id => `<div class="field"><label for="${id}"></label><select id="${id}"></select></div>`;
     root.innerHTML = `<section class="card f-valg">
       <div class="ctrl"><div class="field f-bred"><label for="fInd"></label><select id="fInd"></select></div><div id="fValg"></div></div>
       <div class="seg f-modus" role="group">${['years', 'city', 'areas'].map(m => `<button type="button" data-mode="${m}"></button>`).join('')}</div>
       <div class="ctrl f-omrader">${['fA', 'fP', 'fB', 'fQ'].map(menu).join('')}</div>
-      <div class="f-knapper">${['fMerk', 'fPause','fStort', 'fLenke'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
+      <div class="f-knapper">${['fMerk', 'fPause', 'fStort', 'fLenke', 'fVeil'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
       <p class="f-ro" id="fRo"></p>
       <div class="f-nokkel" id="fNokkel"></div>
       <p class="f-status" id="fStatus" role="status"></p>
@@ -1683,6 +1861,7 @@ const khFolk = (() => {
       update();
     });
     el('#fLenke').addEventListener('click', copy);
+    el('#fVeil').addEventListener('click', () => KH_FOLK_VEILEDNING.open());
     el('#fStort').hidden = !(document.fullscreenEnabled && root.requestFullscreen);
     el('#fStort').addEventListener('click', () => (large() ? document.exitFullscreen() : root.requestFullscreen()));
     document.addEventListener('fullscreenchange', largeButton);
@@ -1738,6 +1917,7 @@ const khFolk = (() => {
     el('#fRo').textContent = device ? W.text('calm', l) : '';
     el('#fRo').hidden = !device;
     el('#fLenke').textContent = W.text('link', l);
+    el('#fVeil').textContent = W.text('guide', l);
     el('label[for="fAdresse"]').textContent = W.text('byHand', l);
     largeButton();
   }
@@ -1754,6 +1934,7 @@ const khFolk = (() => {
       const shown = now.marked && side.count;
       const big = shown ? W.big(side, W.who(id, c, l), l) : '';
       box.querySelector('.f-tittel').textContent = title;
+      box.querySelector('.f-hundre').textContent = W.heading(W.who(id, c, l), l);
       box.querySelector('.f-stort').textContent = big;
       box.querySelector('.f-hva').textContent = side.value == null ? W.text('none', l)
         : shown ? `${W.what(id, c, l)} (${percent(side.value)})` : n === 0 && !now.marked ? W.text('press', l) : '';
@@ -1803,6 +1984,7 @@ const khFolk = (() => {
     if (query && query !== read) { read = query; now = fromLink(query); forget(); }
     now ??= firstState();
     update();
+    KH_FOLK_VEILEDNING.first();
   }
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', () => { if (built && !chosen()) { now.paused = calm.matches; update(); } });
