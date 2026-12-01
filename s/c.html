@@ -1,4 +1,4 @@
-<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="../open/ikon/ikon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../open/ikon/ikon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../open/ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../open/ikon/ikon-180.png"><meta name="robots" content="noindex,nofollow"></head><body><a href="../index.html" style="display:block;padding:10px 16px;font:700 15px 'Source Sans 3','Segoe UI',system-ui,sans-serif;color:#003963;background:#cfdfd7;text-decoration:none">← Kollegahub</a>
+<!doctype html><html data-theme="light" lang="nb"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="../open/ikon/ikon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../open/ikon/ikon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../open/ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../open/ikon/ikon-180.png"><meta name="robots" content="noindex,nofollow"></head><body><div role="navigation" aria-label="Kollegahub"><a href="../index.html" style="display:block;padding:10px 16px;font:700 15px 'Source Sans 3','Segoe UI',system-ui,sans-serif;color:#003963;background:#cfdfd7;text-decoration:none">← Kollegahub</a></div>
 <title>Prosjektoversikt Strømsø 2030</title>
 <link rel="stylesheet" href="../open/fonter/fonter.css">
 <style>
@@ -278,7 +278,7 @@
   @media (prefers-reduced-motion: no-preference){ .card{transition:filter .12s ease, box-shadow .12s ease;} }
 </style>
 
-<div class="wrap" lang="nb">
+<div class="wrap" lang="nb" role="main">
   <header class="headerband">
     <div>
       <h1>Prosjektoversikt Strømsø 2030</h1>
@@ -902,7 +902,7 @@ renderAll();
 </script>
 
 
-<div style="margin:40px 16px 24px;padding:18px 20px;border-radius:12px;background:#cfdfd7;color:#003963;font:600 16px/1.5 'Source Sans 3','Segoe UI',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:relative">
+<div role="complementary" aria-label="Kontakt" style="margin:40px 16px 24px;padding:18px 20px;border-radius:12px;background:#cfdfd7;color:#003963;font:600 16px/1.5 'Source Sans 3','Segoe UI',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:relative">
 <span>Kommentarer, ideer og ønsker tas gjerne imot.</span><a data-kh-subject="Prosjektoversikt Strømsø 2030" href="#" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#003963;color:#ffffff;text-decoration:none">Kontakt meg</a></div>
 <script>// «Kontakt meg»: puts the email address into the contact links when the page runs, so it does not
 // lie in the page as plain text. The address changes by itself on the date below.
@@ -916,5 +916,66 @@ renderAll();
   // the pop-up on the front page is filled with new content each time it opens
   const popup = document.getElementById('dIn');
   if (popup) new MutationObserver(fill).observe(popup, { childList: true });
+}
+</script><style>/* Added to the hub's copy: sentence case, and targets of at least 24 pixels. */
+.filtergroup>b,.tag,.eyebrow,.group>b,.tl-head .tl-name,.tl-name,.tl-grp,.panel h3,th{text-transform:none;letter-spacing:0}
+button,select,summary{min-height:24px}
+button{min-width:24px}
+/* these two are styled with «all: unset», so they need their own height */
+.tl-exp,.linkbtn{display:inline-flex;align-items:center;min-height:24px}
+.tl-name button,.tl-name .tl-exp,.tl-row .tl-exp{min-height:24px}
+</style><script>// Added to a tool page for people using the keyboard or a screen reader. The tools redraw whole
+// blocks, which would drop the focus to the top of the page; it goes back to the same place. Each
+// row of tabs becomes one stop for the Tab key, moved with the arrow keys.
+{
+  // where a control is: counted from the nearest element that has an id
+  const place = el => {
+    const steps = [];
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      if (n.id) return ['#' + CSS.escape(n.id), ...steps].join('>');
+      steps.unshift(`:nth-child(${[...n.parentElement.children].indexOf(n) + 1})`);
+    }
+    return null;
+  };
+  let last = null;
+  document.addEventListener('focusin', e => { last = { el: e.target, at: place(e.target) }; });
+  // leaving a control on purpose forgets it
+  document.addEventListener('focusout', e => { if (!e.relatedTarget) requestAnimationFrame(() => { if (last?.el === e.target && e.target.isConnected) last = null; }); });
+
+  const shown = list => [...list.querySelectorAll('[role="tab"]')].filter(t => t.offsetParent);
+  document.addEventListener('keydown', e => {
+    const tab = e.target.closest?.('[role="tab"]'), list = tab?.closest('[role="tablist"]');
+    if (!list) return;
+    const all = shown(list), i = all.indexOf(tab);
+    const to = { ArrowRight: (i + 1) % all.length, ArrowLeft: (i + all.length - 1) % all.length, Home: 0, End: all.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    all[to].focus();
+    all[to].click();
+  });
+
+  const tidy = () => {
+    for (const list of document.querySelectorAll('[role="tablist"]')) {
+      const all = shown(list), chosen = all.find(t => t.getAttribute('aria-selected') === 'true') ?? all[0];
+      for (const t of all) if (t.tabIndex !== (t === chosen ? 0 : -1)) t.tabIndex = t === chosen ? 0 : -1;
+    }
+    // what is inside a picture is not read out, so a drawing that holds buttons is a group instead
+    for (const drawing of document.querySelectorAll('svg[role="img"]'))
+      if (drawing.querySelector('[role="button"], a, [tabindex]')) drawing.setAttribute('role', 'group');
+    // someone using voice control says the words they see, so a button's name starts with them
+    for (const button of document.querySelectorAll('svg [role="button"][aria-label]')) {
+      const words = [...button.querySelectorAll('text')].map(t => t.textContent.trim()).filter(Boolean).join(' ');
+      const name = button.getAttribute('aria-label');
+      if (words && !name.includes(words)) button.setAttribute('aria-label', `${words} (${name})`);
+    }
+    // a box that scrolls and can be reached with the keyboard needs a role and a name
+    for (const box of document.querySelectorAll('div[tabindex="0"][aria-label]:not([role])')) box.setAttribute('role', 'region');
+  };
+  new MutationObserver(() => {
+    if (last?.at && !last.el.isConnected && document.activeElement === document.body)
+      document.querySelector(last.at)?.focus({ preventScroll: true });
+    tidy();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected', 'hidden', 'class'] });
+  tidy();
 }
 </script></body></html>
