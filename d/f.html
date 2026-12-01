@@ -222,7 +222,7 @@ function drawCase(w) {
     <p class="desc">${esc(w.description[i])}</p>
     <div class="links">${w.attachments.map((a, n) => `<a class="btn${a.pilot ? ' pilot' : n ? '' : ' pri'}" href="${a.href}">${esc(a.label[i])}</a>`).join('')}</div>
     <p class="contact"><span>${esc(t('contactText'))}</span> <a class="btn" data-kh-subject="${esc(w.title[i])}" href="#">${esc(t('contact'))}</a></p>
-    ${i ? `<p class="small">${esc(t('toolNote'))}</p>` : ''}</div>`;
+    ${i && !w.bothLanguages ? `<p class="small">${esc(t('toolNote'))}</p>` : ''}</div>`;
 }
 
 function setHash(hash) { try { history.replaceState(null, '', hash || location.pathname + location.search); } catch (e) {} }
