@@ -247,6 +247,47 @@ details summary{min-height:44px;padding:11px 0}
 .ark.head{text-transform:none;letter-spacing:0;font-size:calc(13px*var(--ts))}
 .card.float{box-shadow:none}
 .regnote{border:1px solid var(--rule);border-radius:8px}
+/* «100 personer» */
+.tools .seg{flex-wrap:wrap}
+#v-folk{display:flex;flex-direction:column;gap:20px}
+.f-valg .ctrl{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.f-bred{grid-column:span 1}
+.f-modus,.f-omrader,.f-knapper{margin-top:10px!important}
+#fValg{display:contents}
+.f-modus{margin-top:14px;flex-wrap:wrap}
+.f-omrader{margin-top:14px}
+.f-knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.f-knapp{min-height:44px;padding:0 20px;border:2px solid var(--fjord);border-radius:999px;background:var(--surface);color:var(--fjord);font-weight:700;cursor:pointer}
+.f-knapp[aria-pressed="true"]{background:var(--fjord);color:var(--surface)}
+.f-scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:699px){.f-scene{grid-template-columns:minmax(0,1fr)}}
+.f-side h2{margin-bottom:10px}
+#v-folk{gap:14px}
+.f-nokkel:empty{display:none}
+.f-side canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#faf8f5;border:1px solid var(--rule);border-radius:8px}
+.f-stort{margin:12px 0 0;min-height:1.3em;font-size:calc(28px*var(--ts));line-height:1.2;font-weight:700;color:var(--fjord)}
+.f-hva{margin:2px 0 0;min-height:1.45em;color:var(--ink2)}
+.f-forskjell{margin:10px 0 0;min-height:1.45em;font-weight:700;color:var(--fjord)}
+.f-om .note{margin-top:12px}
+.f-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* what the marks mean */
+.f-nokkel{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;min-height:1.45em;font-size:calc(14px*var(--ts));color:var(--ink2)}
+.f-nokkel span{display:inline-flex;align-items:center;gap:6px}
+.f-nokkel i{width:14px;height:14px;border:1px solid #003963}
+.f-med{background:#a30050}.f-uten{background:#eef1f0}.f-faerre{background:#faf8f5;border-style:dashed!important}.f-flere{background:#ffe564}
+:root[data-hc="1"] .f-med{background:#000}:root[data-hc="1"] .f-uten{background:#fff}
+/* the link, and the large view for showing to others */
+.f-status:empty{margin:0}
+.f-status{margin:8px 0 0;font-weight:600;color:var(--fjord)}
+.f-adresse{margin-top:4px}
+.f-adresse input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+#v-folk:fullscreen{background:var(--bg);padding:24px;overflow:auto}
+#v-folk:fullscreen .f-valg{order:2}
+#v-folk:fullscreen .ctrl,#v-folk:fullscreen .f-modus,#v-folk:fullscreen .f-om{display:none}
+#v-folk:fullscreen .f-side canvas{max-width:calc(60vh * 4 / 3);margin:0 auto}
+#v-folk:fullscreen .f-side{text-align:center}
+#v-folk:fullscreen .f-stort{font-size:calc(44px*var(--ts))}
+#v-folk:fullscreen .f-hva,#v-folk:fullscreen .f-forskjell,#v-folk:fullscreen h2{font-size:calc(22px*var(--ts))}
 </style><script>function khAdresse(){return atob(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00')?'bW9jLmxpYW1nQHJvbHlhdHhlbGEudHJh':'b24uZW51bW1vay5uZW1tYXJkQHJvbHlhdC54ZWxh').split('').reverse().join('')}function khLink(label){return '<a class="kh-epost" href="mailto:'+khAdresse()+'?subject=Kollegahub%3A%20LKS-utforsker%20Str%C3%B8ms%C3%B8">'+label+'</a>'}</script><div class="wrap" id="app">
   <header class="top">
     <div class="ttl">
@@ -258,7 +299,7 @@ details summary{min-height:44px;padding:11px 0}
       <div class="seg" role="group" aria-label="Visning">
         <button type="button" id="b-sammenlign" aria-pressed="true">Sammenlign</button>
         <button type="button" id="b-profil" aria-pressed="false">Sone-profil</button>
-        <button type="button" id="b-omrader" aria-pressed="false">Mellom områder</button>
+        <button type="button" id="b-omrader" aria-pressed="false">Mellom områder</button><button type="button" id="b-personer" aria-pressed="false">100 personer</button>
       </div>
       <div class="seg" role="group" aria-label="Tekststørrelse"><button type="button" id="tsDown" aria-label="Mindre tekst">A−</button><button type="button" id="tsUp" aria-label="Større tekst">A+</button></div>
       <label class="sw"><input type="checkbox" id="hcToggle"> Høy kontrast</label>
@@ -392,6 +433,8 @@ details summary{min-height:44px;padding:11px 0}
     <div class="cards" id="pCards"></div>
   </main>
 
+  <main id="v-folk" hidden></main>
+
   <footer>
     <details>
       <summary>Ordliste</summary>
@@ -468,7 +511,7 @@ const DESC={
  'NEET – utdanningsnivå':'Andel som verken er i arbeid, utdanning eller opplæring, etter utdanningsnivå.',
  'NEET – innvandringsbakgrunn':'Andel som verken er i arbeid, utdanning eller opplæring, etter innvandringsbakgrunn.',
  'Vedvarende lavinntekt':'Andel i husholdninger med inntekt under lavinntektsgrensen (EU60 eller EU50) over en treårsperiode. Grensen regnes ut fra kommunens eller landets median.',
- 'Gjeld over 3x inntekt':'Andel husholdninger med gjeld over tre ganger samlet inntekt.',
+ 'Gjeld over 3x inntekt':'Andel personer som bor i en husholdning med gjeld over tre ganger samlet inntekt.',
  'Sosialhjelp – innvandringsbakgrunn':'Andel som har fått økonomisk sosialhjelp, etter innvandringsbakgrunn og hvor lenge de har mottatt.',
  'Svømmeferdighet 17 år':'Andel 17-åringer som kan svømme 200 meter. Treårige rullerende tall.',
  'Trener sjeldnere enn ukentlig, 17 år':'Andel 17-åringer som trener sjeldnere enn ukentlig. Treårige rullerende tall.',
@@ -1077,11 +1120,14 @@ function setView(v){
   const ctl=$('#ctl'); $('#regTabs').hidden=v==='omrader';
   if(v==='omrader'){ $('#areaCtl').appendChild(ctl); $('#regNote').hidden=true; $('#regSub').textContent='Sammenlign satsingsområder og enkeltsoner på tvers av Strømsø, Fjell og Bergen. Hvert område er målt mot sin egen by og hele landet. Tidsserier fra Folkehelseinstituttets levekårssoner.'; }
   else { const cc=$('#cmpCard'); if(ctl.parentNode!==cc) cc.insertBefore(ctl,cc.firstChild); const rr=curRegion(); $('#regNote').hidden=!rr.note&&rr.id!=='bergen'; if(S.subText) $('#regSub').textContent=S.subText; }
+  const folk=v==='personer'; $('#v-folk').hidden=!folk; $('#b-personer').setAttribute('aria-pressed',folk);
+  if(folk){ $('#regTabs').hidden=true; $('#regNote').hidden=true; $('#regSub').textContent='Se et tall som 100 personer, og sammenlign to tidspunkt, byen eller to områder.'; khFolk.show(); return; }
+  khFolk.hide();
   if(v==='omrader'){ renderControls(); renderAreas(); }
   else if(v==='sammenlign'){ renderControls(); renderCompare(); } else renderProfile();
 }
 function applyGloss(){ document.body.classList.toggle('gloss-on',S.gloss); }
-function route(){ const h=location.hash.replace('#',''); const rg=h.includes('fjell')?'fjell':h.includes('bergen')?'bergen':'stromso'; const v=h.startsWith('omrader')?'omrader':h.startsWith('profil')?'profil':'sammenlign'; S.view=v; if(v==='omrader'){ if(!ZONES.length) setRegion(S.region||'stromso'); } else if(rg!==S.region||!ZONES.length) setRegion(rg); else { $('#regTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===S.region)); } afterRegion(); setView(v); }
+function route(){ const h=location.hash.replace('#',''); const rg=h.includes('fjell')?'fjell':h.includes('bergen')?'bergen':'stromso'; const v=h.startsWith('personer')?'personer':h.startsWith('omrader')?'omrader':h.startsWith('profil')?'profil':'sammenlign'; S.view=v; if(v==='omrader'||v==='personer'){ if(!ZONES.length) setRegion(S.region||'stromso'); } else if(rg!==S.region||!ZONES.length) setRegion(rg); else { $('#regTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===S.region)); } afterRegion(); setView(v); }
 function afterRegion(){ const ser=curSeries(); resetRange(ser); const ps=allPeriods(ser); if(!S.period||!ps.some(p=>p[0]===S.period[0]&&p[1]===S.period[1])) S.period=defaultPeriod(ser); }
 
 setRegion('stromso',true); S.f=defaultFacets(IND[S.ind]); resetRange(curSeries()); S.period=defaultPeriod(curSeries());
@@ -1092,7 +1138,7 @@ function applyA11y(redraw){
   if(S.hc) r.setAttribute('data-hc','1'); else r.removeAttribute('data-hc');
   $('#hcToggle').checked=S.hc; $('#tsDown').disabled=S.ts===0; $('#tsUp').disabled=S.ts===TSV.length-1;
   try{ localStorage.setItem('lks.ts',S.ts); localStorage.setItem('lks.hc',S.hc?'1':'0'); }catch(x){}
-  if(redraw){ if(S.view==='omrader') renderAreas(); else if(S.view==='sammenlign') renderCompare(); else renderProfile(); }
+  if(redraw){ if(S.view==='personer') khFolk.redraw(); else if(S.view==='omrader') renderAreas(); else if(S.view==='sammenlign') renderCompare(); else renderProfile(); }
 }
 $('#tsDown').addEventListener('click',()=>{ if(S.ts>0){ S.ts--; applyA11y(true); if($('#tsDown').disabled) $('#tsUp').focus(); } });
 $('#tsUp').addEventListener('click',()=>{ if(S.ts<TSV.length-1){ S.ts++; applyA11y(true); if($('#tsUp').disabled) $('#tsDown').focus(); } });
@@ -1115,8 +1161,654 @@ $('#zeroToggle').addEventListener('change',e=>{ S.zero=e.target.checked; renderC
 $('#fromSel').addEventListener('change',e=>{ S.from=+e.target.value; if(S.to<S.from) S.to=S.from; renderCompare(); });
 $('#toSel').addEventListener('change',e=>{ S.to=+e.target.value; if(S.from>S.to) S.from=S.to; renderCompare(); });
 $('#perSel').addEventListener('change',e=>{ const [a,b]=e.target.value.split('-').map(Number); S.period=[a,b]; renderMapAndRank(); });
+$('#b-personer').addEventListener('click',()=>{ location.hash='personer'; });
+// «100 personer»: which figures can be shown as 100 people, and how they are counted and compared.
+// No page and no globals from the tool, so the rules can be tested on their own.
+const KH_FOLK_LOGIKK = (() => {
+  const LOW = 'Vedvarende lavinntekt';
+  const pupils = { Mestringsnivå: 'mestringsnivå 1 (laveste)', Klassetrinn: '5. trinn' };
+
+  // the choice a figure starts with
+  const DEFAULTS = {
+    [LOW]: { Alder: '0-17 år', Innvandringsbakgrunn: 'total', Lavinntektsgrense: 'EU60', Medianbasis: 'kommunal median' },
+    'Folketall': { Alder: '0-17 år' },
+    'Innvandrere – innvandringsbakgrunn': { Alder: 'alle aldre', Innvandringsbakgrunn: 'innvandrere og norskfødt med innvandrerforeldre' },
+    'Innvandrere – verdensdel': { Alder: 'alle aldre', Verdensdel: 'totalt' },
+    'Utdanningsnivå': { Alder: '30-39 år', Utdanningsnivå: 'grunnskole' },
+    'Gjennomføring videregående – foreldrenes utdanning': { Kjønn: 'kjønn samlet', 'Foreldrenes utdanningsnivå': 'totalt' },
+    'Gjennomføring videregående – innvandringsbakgrunn': { Kjønn: 'kjønn samlet', Innvandringsbakgrunn: 'totalt' },
+    'Leseferdighet – foreldrenes utdanning': { 'Foreldrenes utdanningsnivå': 'alle utdanningsnivåer', ...pupils },
+    'Leseferdighet – innvandringsbakgrunn': { Innvandringsbakgrunn: 'totalt', ...pupils },
+    'Regneferdighet – foreldrenes utdanning': { Utdanningsnivå: 'alle utdanningsnivåer', ...pupils },
+    'Regneferdighet – innvandringsbakgrunn': { Innvandringsbakgrunn: 'totalt', ...pupils },
+    'NEET – utdanningsnivå': { Alder: '15-29 år', Utdanningsnivå: 'totalt' },
+    'NEET – innvandringsbakgrunn': { Alder: '15-29 år', Innvandringsbakgrunn: 'totalt' },
+    'Gjeld over 3x inntekt': { Alder: 'alle aldre' },
+    'Sosialhjelp – innvandringsbakgrunn': { Alder: '18-66 år', Innvandringsbakgrunn: 'hele befolkningen', Stønadslengde: 'Minst én gang' },
+    'Svømmeferdighet 17 år': { Kjønn: 'kjønn samlet' },
+    'Trener sjeldnere enn ukentlig, 17 år': { Kjønn: 'kjønn samlet' },
+    'Overvekt og fedme, 17 år': { Kjønn: 'kjønn samlet', 'KMI-kategori': 'overvekt og fedme (KMI 25 og over)' },
+  };
+
+  // percentages as measured: an adjusted figure or a growth rate is not «out of 100». A choice no area
+  // has a figure for (year 5 has no levels 4 and 5) is left out.
+  const measured = s => Object.values(s.p).some(area => area.some(p => p[2] != null));
+  const shares = ind => ind.series.filter(s => s.u === '%' && !s.f.some(v => /standardisert|vekst/.test(v)) && measured(s));
+
+  function startChoice(ind, wanted) {
+    const score = s => ind.cols.reduce((sum, column, i) =>
+      sum + (wanted[column] === s.f[i] ? 100 : 0) + (DEFAULTS[ind.id]?.[column] === s.f[i] ? 1 : 0), 0);
+    return shares(ind).reduce((best, s) => (score(s) > score(best) ? s : best));
+  }
+
+  const periods = (series, area) => (series.p[area] || []).filter(p => p[2] != null)
+    .map(p => [p[0], p[1]]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+
+  function nearest(list, period, fallback) {
+    if (!list.length) return null;
+    if (!period) return fallback === 'first' ? list[0] : list[list.length - 1];
+    const away = p => Math.abs(p[0] + p[1] - period[0] - period[1]);
+    return list.reduce((best, p) => (away(p) < away(best) ? p : best));
+  }
+
+  const count = value => ({ n: Math.min(100, Math.max(0, Math.round(value))), under: value > 0 && value < 0.5 });
+
+  function side(series, area, wanted, fallback) {
+    const period = nearest(periods(series, area), wanted, fallback);
+    const found = period && series.p[area].find(p => p[0] === period[0] && p[1] === period[1]);
+    return { area, period, value: found ? found[2] : null };
+  }
+
+  // the area a city or district is set beside
+  const partner = (area, cityOf) => (area === 'D' || area === 'B' ? 'N' : area === 'N' ? 'D' : cityOf(area));
+
+  function sides({ mode, series, a, b, p, q, cityOf }) {
+    const left = side(series, a, p, 'first');
+    if (mode === 'city') return [left, side(series, partner(a, cityOf), left.period, 'last')];
+    return [left, side(series, mode === 'years' ? a : b, q, 'last')];
+  }
+
+  function change(left, right) {
+    if (left.value == null || right.value == null) return null;
+    const d = count(right.value).n - count(left.value).n;
+    return { n: Math.abs(d), direction: d < 0 ? 'fewer' : d > 0 ? 'more' : 'same' };
+  }
+
+  function notes({ sides, indicator, choice, cityOf, combined, population }) {
+    const out = ['different', 'noEffect'];
+    const [a, b] = sides;
+    if (a.period && b.period) {
+      const [p, q] = [a.period, b.period];
+      if ((p[0] !== q[0] || p[1] !== q[1]) && p[0] <= q[1] && q[0] <= p[1]) out.push('overlap');
+      if (p[1] - p[0] !== q[1] - q[0]) out.push('length');
+    }
+    const towns = [cityOf(a.area), cityOf(b.area)];
+    if (indicator === LOW && choice.Medianbasis === 'kommunal median' && towns[0] && towns[1] && towns[0] !== towns[1]) out.push('median');
+    const areas = [...new Set(sides.map(s => s.area))];
+    for (const area of areas) if (combined(area)) out.push('combined:' + area);
+    for (const area of areas) { const people = population(area); if (people != null && people < 1500) out.push('small:' + area); }
+    return out;
+  }
+
+  return { DEFAULTS, shares, startChoice, periods, nearest, count, sides, change, notes };
+})();
+
+// «100 personer»: every sentence. Each pair is [Norwegian, English]; `lang` is 0 or 1.
+const KH_FOLK_ORD = (() => {
+  const LOW = 'Vedvarende lavinntekt';
+  const nouns = {
+    children: [['barn', 'barna'], ['children', 'children']],
+    people: [['personer', 'personene'], ['people', 'people']],
+    residents: [['innbyggere', 'innbyggerne'], ['residents', 'residents']],
+    pupils: [['elever', 'elevene'], ['pupils', 'pupils']],
+    boys: [['gutter', 'guttene'], ['boys', 'boys']],
+    girls: [['jenter', 'jentene'], ['girls', 'girls']],
+    seventeen: [['17-åringer', '17-åringene'], ['17-year-olds', '17-year-olds']],
+  };
+
+  const age = (v, lang) => {
+    if (!v || v === 'alle aldre') return '';
+    const range = v.replace('-', '–');
+    if (v.endsWith(' år +')) return [`${parseInt(v, 10)} år og over`, `aged ${parseInt(v, 10)} and over`][lang];
+    return [range, 'aged ' + range.replace(' år', '')][lang];
+  };
+
+  // a smaller group inside the whole, named so «27 av 100» is never read as everyone
+  const BACKGROUND = {
+    'innvandrere': ['som har innvandret', 'who have immigrated'],
+    'norskfødt med innvandrerforeldre': ['født i Norge med innvandrerforeldre', 'born in Norway to immigrant parents'],
+    'norskfødte med innvandrerforeldre': ['født i Norge med innvandrerforeldre', 'born in Norway to immigrant parents'],
+    'øvrig befolkning': ['uten innvandrerbakgrunn', 'without an immigrant background'],
+  };
+  const PARENTS = {
+    'grunnskole': ['med foreldre med grunnskole', 'whose parents have lower secondary school'],
+    'videregående': ['med foreldre med videregående', 'whose parents have upper secondary school'],
+    'videregående skole': ['med foreldre med videregående', 'whose parents have upper secondary school'],
+    'universitet/ høgskole': ['med foreldre med høyere utdanning', 'whose parents have higher education'],
+    'uoppgitt': ['der foreldrenes utdanning ikke er oppgitt', 'whose parents’ education is not stated'],
+    'uoppgitt utdanning': ['der foreldrenes utdanning ikke er oppgitt', 'whose parents’ education is not stated'],
+    'uoppgitt utdanningsnivå': ['der foreldrenes utdanning ikke er oppgitt', 'whose parents’ education is not stated'],
+  };
+  const OWN = {
+    'grunnskole': ['med grunnskole som høyeste utdanning', 'with lower secondary as their highest education'],
+    'videregående': ['med videregående som høyeste utdanning', 'with upper secondary as their highest education'],
+    'universitet/ høgskole': ['med høyere utdanning', 'with higher education'],
+    'uoppgitt': ['med ukjent utdanning', 'whose education is unknown'],
+  };
+
+  const family = id =>
+    id.startsWith('Gjennomføring') ? 'completion' : id.startsWith('Leseferdighet') ? 'reading' : id.startsWith('Regneferdighet') ? 'numeracy' :
+    id.startsWith('NEET') ? 'neet' : id.startsWith('Sosialhjelp') ? 'assistance' : id.startsWith('Svømme') ? 'swim' :
+    id.startsWith('Trener') ? 'exercise' : id.startsWith('Overvekt') ? 'weight' : id.startsWith('Gjeld') ? 'debt' :
+    id === 'Innvandrere – verdensdel' ? 'region' : id.startsWith('Innvandrere') ? 'immigrants' :
+    id === 'Utdanningsnivå' ? 'education' : id === LOW ? 'low' : id === 'Folketall' ? 'population' : null;
+  // a figure nobody has written a sentence for is not shown, rather than described wrongly
+  const knows = id => family(id) !== null;
+
+  function noun(id, c) {
+    const f = family(id);
+    if (f === 'population') return 'residents';
+    if (f === 'immigrants' || f === 'region') return c.Alder === '0-17 år' ? 'children' : 'residents';
+    // the debt figure counts people by their age, whatever the explorer's description says
+    if (f === 'low' || f === 'debt') return c.Alder === '0-17 år' ? 'children' : 'people';
+    if (f === 'reading' || f === 'numeracy') return 'pupils';
+    if (f === 'completion') return { gutter: 'boys', jenter: 'girls' }[c.Kjønn] ?? 'pupils';
+    if (f === 'swim' || f === 'exercise' || f === 'weight') return { gutter: 'boys', jenter: 'girls' }[c.Kjønn] ?? 'seventeen';
+    return 'people';
+  }
+
+  function subgroup(id, c, lang) {
+    const f = family(id);
+    const own = f === 'neet' && 'Utdanningsnivå' in c ? OWN[c.Utdanningsnivå] : null;
+    // numeracy calls the parents' education just «Utdanningsnivå»
+    const parents = f === 'completion' || f === 'reading' || f === 'numeracy' ? PARENTS[c['Foreldrenes utdanningsnivå'] ?? c.Utdanningsnivå] : null;
+    const background = f === 'immigrants' || f === 'region' ? null : BACKGROUND[c.Innvandringsbakgrunn];
+    return (own ?? parents ?? background)?.[lang] ?? '';
+  }
+
+  function who(id, c, lang) {
+    const f = family(id), key = noun(id, c), plain = nouns[key][lang][0];
+    const words = [];
+    const young = f === 'swim' || f === 'exercise' || f === 'weight';
+    if (young && key !== 'seventeen') words.push(lang ? `17-year-old ${plain}` : `17 år gamle ${plain}`);
+    else if (f === 'reading' || f === 'numeracy') {
+      const year = parseInt(c.Klassetrinn, 10);
+      words.push(lang ? `year ${year} ${plain}` : `${plain} på ${year}. trinn`);
+    } else words.push(plain);
+    if (key !== 'children' && !young && f !== 'population') { const a = age(c.Alder, lang); if (a) words.push(a); }
+    words.push(subgroup(id, c, lang));
+    return words.filter(Boolean).join(' ');
+  }
+
+  const same = (id, c, lang) => nouns[noun(id, c)][lang][1];
+
+  const REGIONS = {
+    'Afrika': 'Africa', 'Asia med Tyrkia': 'Asia including Turkey', 'Europa unntatt Tyrkia': 'Europe excluding Turkey',
+    'Nord-, Sør- og Mellom-Amerika og Oseania': 'North, South and Central America and Oceania', 'Nord-Amerika': 'North America',
+    'Sør- og Mellom-Amerika': 'South and Central America', 'Oseania': 'Oceania',
+  };
+
+  function what(id, c, lang) {
+    const say = (no, en) => (lang ? en : no);
+    switch (family(id)) {
+      case 'population': return say('er ', 'are ') + age(c.Alder, lang);
+      case 'immigrants': return {
+        'innvandrere': say('har innvandret', 'have immigrated'),
+        'norskfødt med innvandrerforeldre': say('er født i Norge med innvandrerforeldre', 'were born in Norway to immigrant parents'),
+      }[c.Innvandringsbakgrunn] ?? say('har innvandret eller har foreldre som har innvandret', 'have immigrated or have parents who immigrated');
+      case 'region': return c.Verdensdel === 'totalt' ? say('har innvandrerbakgrunn', 'have an immigrant background')
+        : say(`har innvandrerbakgrunn fra ${c.Verdensdel}`, `have an immigrant background from ${REGIONS[c.Verdensdel]}`);
+      case 'education': return {
+        'grunnskole': say('har grunnskole som høyeste utdanning', 'have lower secondary school as their highest education'),
+        'videregående': say('har videregående som høyeste utdanning', 'have upper secondary school as their highest education'),
+        'videregående eller høyere utdanning': say('har fullført videregående eller høyere utdanning', 'have completed upper secondary education or higher'),
+        'universitet/ høgskole': say('har utdanning fra universitet eller høgskole', 'have a university or college education'),
+      }[c.Utdanningsnivå];
+      case 'completion': return say('fullfører videregående skole', 'complete upper secondary school');
+      case 'reading': case 'numeracy': {
+        const level = c.Mestringsnivå.match(/\d/)[0], lowest = level === '1';
+        const subject = family(id) === 'reading' ? say('lesing', 'reading') : say('regning', 'numeracy');
+        return say(`er på mestringsnivå ${level}${lowest ? ' (lavest)' : ''} i ${subject}`, `are at level ${level}${lowest ? ' (lowest)' : ''} in ${subject}`);
+      }
+      case 'neet': return say('er verken i arbeid, utdanning eller opplæring', 'are not in work, education or training');
+      case 'low': return say('bor i en husholdning med vedvarende lavinntekt', 'live in a household with persistent low income');
+      case 'debt': return say('bor i en husholdning med gjeld over tre ganger inntekten', 'live in a household with debt of more than three times its income');
+      case 'assistance': {
+        const months = c.Stønadslengde?.match(/^(\d+)-(\d+) mnd$/);
+        // each figure is for one year; without saying so it reads as «ever»
+        return say('har fått sosialhjelp', 'have received social assistance') +
+          (months ? say(` i ${months[1]}–${months[2]} måneder`, ` for ${months[1]}–${months[2]} months`) : '') +
+          say(' i løpet av året', ' during the year');
+      }
+      case 'swim': return say('kan svømme 200 meter', 'can swim 200 metres');
+      case 'exercise': return say('trener sjeldnere enn hver uke', 'exercise less than once a week');
+      default: {
+        const bmi = c['KMI-kategori'];
+        return bmi.startsWith('overvekt og') ? say('har overvekt eller fedme', 'are overweight or obese')
+          : bmi.startsWith('overvekt') ? say('har overvekt (ikke fedme)', 'are overweight (not obese)') : say('har fedme', 'are obese');
+      }
+    }
+  }
+
+  function definition(id, c, lang) {
+    if (id !== LOW) return '';
+    const percent = c.Lavinntektsgrense === 'EU50' ? 50 : 60, national = c.Medianbasis === 'nasjonal median';
+    return lang
+      ? `Persistent low income means that the household’s income, measured over three years, is below ${percent} percent of the median income in ${national ? 'all of Norway' : 'the municipality'}.`
+      : `Vedvarende lavinntekt betyr at husholdningen, målt over tre år, har en inntekt under ${percent} prosent av medianinntekten i ${national ? 'hele landet' : 'kommunen'}.`;
+  }
+
+  const ui = {
+    compareBy: ['Sammenlign', 'Compare'], years: ['To perioder', 'Two periods'], city: ['Med byen eller landet', 'With the city or country'], areas: ['To områder', 'Two areas'],
+    indicator: ['Indikator', 'Indicator'], area: ['Område', 'Area'], area1: ['Område 1', 'Area 1'], area2: ['Område 2', 'Area 2'],
+    first: ['Første periode', 'First period'], second: ['Andre periode', 'Second period'],
+    period: ['Periode', 'Period'], period1: ['Periode 1', 'Period 1'], period2: ['Periode 2', 'Period 2'],
+    show: ['Vis hvor mange', 'Show how many'], hide: ['Skjul tallet', 'Hide the number'],
+    rows: ['Still opp i rader', 'Line up in rows'], free: ['La dem gå fritt', 'Let them walk freely'],
+    pause: ['Pause', 'Pause'], resume: ['Fortsett', 'Continue'],
+    full: ['Vis stort', 'Show large'], leave: ['Avslutt stor visning', 'Leave large view'],
+    link: ['Kopier lenke', 'Copy link'], copied: ['Lenken er kopiert', 'The link is copied'], byHand: ['Kopier adressen herfra', 'Copy the address from here'],
+    press: ['Trykk «Vis hvor mange».', 'Press «Show how many».'], none: ['Tallet vises ikke for dette området og perioden.', 'The figure is not shown for this area and period.'],
+    counted: ['Med i tallet', 'In the number'], others: ['Ikke med i tallet', 'Not in the number'],
+    fewer: ['Forskjellen: færre', 'The difference: fewer'], more: ['Forskjellen: flere', 'The difference: more'],
+    noPeriod: ['ingen tall', 'no figures'], figures: ['100 figurer', '100 characters'],
+    // the notes
+    different: ['De to gruppene er ikke de samme {who}.', 'The two groups are not the same {who}.'],
+    noEffect: ['Tallene viser hvordan folk har det, ikke om en satsing har virket.', 'The figures show how people are doing, not whether a programme has worked.'],
+    overlap: ['Periodene overlapper, så noen av årene er med i begge tallene.', 'The periods overlap, so some years are in both figures.'],
+    length: ['Periodene har ulik lengde.', 'The periods are of different lengths.'],
+    median: ['Områdene ligger i ulike kommuner. Grensen for lavinntekt regnes ut for hver kommune.', 'The areas are in different municipalities. The low-income threshold is worked out for each municipality.'],
+    combined: ['Tallet for {area} er et gjennomsnitt regnet ut i utforskeren. FHI publiserer det ikke.', 'The figure for {area} is an average worked out in the explorer. FHI does not publish it.'],
+    small: ['{area} har få innbyggere, så tallet kan svinge mer tilfeldig.', '{area} has few residents, so the figure can swing more by chance.'],
+  };
+  const text = (key, lang, values = {}) => ui[key][lang].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+
+  const big = (side, group, lang) => `${side.count.under ? (lang ? 'fewer than 1' : 'færre enn 1') : side.count.n} ${lang ? 'out of' : 'av'} 100 ${group}`;
+  function compare(change, ref, lang) {
+    if (change.direction === 'same') return lang ? `The same number as in ${ref}` : `Like mange som i ${ref}`;
+    const word = change.direction === 'fewer' ? ['færre', 'fewer'] : ['flere', 'more'];
+    return lang ? `${change.n} ${word[1]} than in ${ref}` : `${change.n} ${word[0]} enn i ${ref}`;
+  }
+  const span = p => (p[0] === p[1] ? String(p[0]) : `${p[0]}–${p[1]}`);
+  function ref(left, right, areaName, lang) {
+    if (left.area === right.area) return span(left.period);
+    if (span(left.period) === span(right.period)) return areaName(left.area);
+    return `${areaName(left.area)} ${lang ? 'in' : 'i'} ${span(left.period)}`;
+  }
+
+  return { knows, who, what, same, definition, ui, text, big, compare, ref, span };
+})();
+
+// «100 personer»: the blobs. Drawn pixel by pixel on a small canvas that is shown larger.
+const KH_FOLK_FIGURER = (() => {
+  // the width of each row of a body, in pixels
+  const SHAPES = [[4,6,8,8,8,8,8,6], [4,6,6,6,6,6,6,6,6,4], [4,8,10,10,10,10,8], [2,4,6,6,8,8,8,6], [6,8,8,8,8,8,8,8]];
+  const HUES = ['#ffe564', '#a5d867', '#d7a890', '#cfdfd7'];
+  const NAVY = '#003963', ROSE = '#a30050', PALE = '#eef1f0', PALE_LINE = '#9aa9b0', CHEEK = '#ffb3c7', GOLD = '#ffe564', GROUND = '#faf8f5';
+  // place number i when they stand in ten rows of ten
+  const cell = i => [10 + (i % 10) * 20, 5 + Math.floor(i / 10) * 14.4];
+
+  function crowd(canvas, seed) {
+    const g = canvas.getContext('2d');
+    let from = seed;
+    const rnd = () => ((from = (from * 16807) % 2147483647) / 2147483647);
+    const spot = () => [9 + rnd() * 182, 6 + rnd() * 130];
+    const blobs = Array.from({ length: 100 }, () => {
+      const shape = SHAPES[Math.floor(rnd() * SHAPES.length)], hue = HUES[Math.floor(rnd() * HUES.length)];
+      const [x, y] = spot(), [tx, ty] = spot();
+      return { shape, hue, x, y, tx, ty, speed: .12 + rnd() * .22, beat: rnd() * 7 };
+    });
+    let look = { n: null, marked: false, lined: false, reference: null, highContrast: false };
+    let tick = 0, live = false;
+
+    // straight to where they are going, for pause and for people who ask for less motion
+    function place() {
+      blobs.forEach((b, i) => {
+        if (look.lined) [b.x, b.y] = cell(i);
+        else { [b.x, b.y] = spot(); [b.tx, b.ty] = [b.x, b.y]; }
+      });
+    }
+    function set(next, moving) {
+      const wasLined = look.lined;
+      look = { ...look, ...next };
+      live = moving;
+      if (!moving && (look.lined || wasLined)) place();
+    }
+    function step() {
+      tick++;
+      blobs.forEach((b, i) => {
+        const [tx, ty] = look.lined ? cell(i) : [b.tx, b.ty];
+        const speed = look.lined ? 2.6 : b.speed;
+        const dx = tx - b.x, dy = ty - b.y, far = Math.hypot(dx, dy);
+        if (far > speed) { b.x += dx / far * speed; b.y += dy / far * speed; return; }
+        b.x = tx; b.y = ty;
+        if (!look.lined && rnd() < .03) [b.tx, b.ty] = spot();
+      });
+    }
+    const settled = () => !look.lined || blobs.every((b, i) => b.x === cell(i)[0] && b.y === cell(i)[1]);
+
+    function box(x, y, w, h, colour) { g.fillStyle = colour; g.fillRect(x, y, w, h); }
+    // style: 'walk' their own colour, 'in' counted, 'out' the others
+    function blob(b, x, y, style) {
+      const hc = look.highContrast, counted = style === 'in';
+      const fill = counted ? (hc ? '#000000' : ROSE) : style === 'out' ? (hc ? '#ffffff' : PALE) : b.hue;
+      const line = hc ? '#000000' : style === 'out' ? PALE_LINE : NAVY;
+      const rows = b.shape, last = rows.length - 1;
+      rows.forEach((w, i) => box(x - w / 2 - 1, y + i, w + 2, 1, line));
+      box(x - rows[0] / 2, y - 1, rows[0], 1, line);
+      box(x - rows[last] / 2, y + rows.length, rows[last], 1, line);
+      rows.forEach((w, i) => box(x - w / 2, y + i, w, 1, fill));
+      const blinking = ((tick / 90 + b.beat) % 7) < .12;
+      for (const dx of [-3, 1]) {
+        if (blinking) box(x + dx, y + 3, 2, 1, counted ? '#ffffff' : line);
+        else { box(x + dx, y + 2, 2, 2, '#ffffff'); box(x + dx + (dx < 0 ? 1 : 0), y + 3, 1, 1, hc ? '#000000' : NAVY); }
+      }
+      if (!counted) {
+        // a small smile
+        const mouth = hc ? '#000000' : NAVY;
+        box(x - 2, y + 5, 1, 1, mouth); box(x + 1, y + 5, 1, 1, mouth); box(x - 1, y + 6, 2, 1, mouth);
+        return;
+      }
+      // a wide grin, rosy cheeks and raised arms
+      box(x - 2, y + 5, 4, 1, '#ffffff'); box(x - 1, y + 6, 2, 1, '#ffffff');
+      if (!hc) { box(x - 3, y + 4, 1, 1, CHEEK); box(x + 2, y + 4, 1, 1, CHEEK); }
+      const half = rows[3] / 2;
+      for (const [dx, dy] of [[-half - 2, 3], [-half - 3, 2], [-half - 3, 1], [half + 1, 3], [half + 2, 2], [half + 2, 1]]) box(x + dx, y + dy, 1, 1, fill);
+    }
+
+    function draw() {
+      g.setLineDash([]);
+      box(0, 0, 200, 150, GROUND);
+      const known = look.marked && look.n != null;
+      blobs.map((b, i) => ({ b, i })).sort((p, q) => p.b.y - q.b.y).forEach(({ b, i }) => {
+        const bob = !look.lined && live ? Math.round(Math.sin(tick / 8 + b.beat) * .7) : 0;
+        const x = Math.round(b.x), y = Math.round(b.y) + bob;
+        const against = known && look.reference != null;
+        // the places that make up the difference from the other crowd
+        if (against && i >= look.reference && i < look.n) { box(x - 10, y - 3, 20, 15, NAVY); box(x - 9, y - 2, 18, 13, GOLD); }
+        blob(b, x, y, !known ? 'walk' : i < look.n ? 'in' : 'out');
+        if (against && i >= look.n && i < look.reference) {
+          g.strokeStyle = NAVY; g.lineWidth = 1; g.setLineDash([2, 2]);
+          g.strokeRect(x - 8.5, y - 2.5, 17, 14);
+          g.setLineDash([]);
+        }
+      });
+    }
+
+    return { set, draw, step, place, settled };
+  }
+
+  return { crowd, cell };
+})();
+
+// «100 personer»: the view itself. It reads the tool's figures and keeps its own choices, so the other
+// views stay as they were. It is added inside the tool's script, just before the tool opens a view.
+const khFolk = (() => {
+  const L = KH_FOLK_LOGIKK, W = KH_FOLK_ORD;
+  const root = document.getElementById('v-folk');
+  const el = s => root.querySelector(s);
+  const all = s => [...root.querySelectorAll(s)];
+  const lang = () => (document.documentElement.lang === 'en' ? 1 : 0);
+  // names that come from the tool (areas, figures, choices), in the chosen language
+  const name = s => (lang() && window.khT ? window.khT(s) : s);
+  const CITIES = { D: 'Drammen', B: 'Bergen', N: 'Hele landet' };
+  const areaName = k => CITIES[k] ?? UBY[k].name;
+  const cityOf = k => (k === 'D' || k === 'B' ? k : k === 'N' ? null : UBY[k].city);
+  const combined = k => !!UBY[k]?.agg;
+  const LOW = 'Vedvarende lavinntekt';
+  const offered = ind => W.knows(ind.id) && L.shares(ind).length > 0;
+  const option = (value, text, chosen) => `<option value="${esc(value)}"${value === chosen ? ' selected' : ''}>${esc(text)}</option>`;
+  const key = p => (p ? p[0] + '-' + p[1] : '');
+
+  let built = false, now = null, sides = [];
+  let crowds = [], frame = 0, drawnAt = 0, read = '';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const moving = () => !now.paused && !calm.matches;
+  const visible = () => built && !root.hidden && !document.hidden;
+
+  // one loop for both crowds, and only while someone can see them move
+  function khTegn(time) {
+    frame = 0;
+    if (!visible()) return;
+    if (time - drawnAt > 33) {
+      drawnAt = time;
+      if (moving()) crowds.forEach(c => c.step());
+      crowds.forEach(c => c.draw());
+    }
+    if (moving()) frame = requestAnimationFrame(khTegn);
+  }
+  function stop() { cancelAnimationFrame(frame); frame = 0; }
+  function run() {
+    stop();
+    if (!visible()) return;
+    crowds.forEach(c => c.draw());
+    if (moving()) frame = requestAnimationFrame(khTegn);
+  }
+
+  const indicator = () => IND[now.ind];
+  const series = () => indicator().series.find(s => L.shares(indicator()).includes(s) && indicator().cols.every((c, i) => s.f[i] === now.choice[c]));
+  const choiceOf = (ind, s) => Object.fromEntries(ind.cols.map((c, i) => [c, s.f[i]]));
+
+  function begin(ind, wanted) {
+    return { ind: ind.id, choice: choiceOf(ind, L.startChoice(ind, wanted)) };
+  }
+  // the figure you were looking at, if it is a percentage as it stands
+  function firstState() {
+    const ind = IND[S.ind], usable = ind && offered(ind) && L.shares(ind).some(s => ind.cols.every((c, i) => s.f[i] === S.f[c]));
+    return { ...(usable ? begin(ind, S.f) : begin(IND[LOW], {})), mode: 'years', a: 'K7', b: '49', p: null, q: null, marked: false, lined: false, paused: false };
+  }
+  // a new value for one choice keeps as many of the others as the figures allow
+  function choose(column, value) {
+    const ind = indicator(), at = ind.cols.indexOf(column);
+    const kept = s => ind.cols.filter((c, i) => s.f[i] === now.choice[c]).length;
+    const best = L.shares(ind).filter(s => s.f[at] === value).reduce((a, s) => (kept(s) > kept(a) ? s : a));
+    now.choice = choiceOf(ind, best);
+  }
+
+  // a copied link holds the choices and nothing else; whatever in it cannot be used keeps the usual choice
+  const AREAS = () => ['D', 'B', 'N', ...UNITS.map(u => u.k)];
+  function fromLink(query) {
+    const q = new URLSearchParams(query), next = firstState();
+    const ind = DATA.inds.find(i => i.id === q.get('i') && offered(i));
+    const target = ind ?? IND[next.ind];
+    const values = (q.get('f') || '').split('~');
+    const wanted = Object.fromEntries(target.cols.map((c, i) => [c, values[i]]));
+    if (ind || q.has('f')) Object.assign(next, begin(target, wanted));
+    if (['years', 'city', 'areas'].includes(q.get('m'))) next.mode = q.get('m');
+    for (const side of ['a', 'b']) if (AREAS().includes(q.get(side))) next[side] = q.get(side);
+    for (const side of ['p', 'q']) {
+      const years = (q.get(side) || '').match(/^(\d{4})-(\d{4})$/);
+      if (years) next[side] = [+years[1], +years[2]];
+    }
+    return next;
+  }
+  function link() {
+    const query = new URLSearchParams({
+      i: now.ind, f: indicator().cols.map(c => now.choice[c]).join('~'), m: now.mode,
+      a: now.a, p: key(sides[0].period), b: now.mode === 'areas' ? now.b : sides[1].area, q: key(sides[1].period),
+    });
+    return location.href.split('#')[0] + '#personer?' + query;
+  }
+  const forget = () => { el('#fStatus').textContent = ''; el('.f-adresse').hidden = true; };
+  async function copy() {
+    const address = link();
+    forget();
+    try {
+      await navigator.clipboard.writeText(address);
+      el('#fStatus').textContent = W.text('copied', lang());
+    } catch (e) {
+      el('.f-adresse').hidden = false;
+      el('#fAdresse').value = address;
+      el('#fAdresse').select();
+    }
+  }
+  const large = () => document.fullscreenElement === root;
+  const largeButton = () => { el('#fStort').textContent = W.text(large() ? 'leave' : 'full', lang()); };
+
+  function build() {
+    const side = '<section class="card f-side"><h2 class="f-tittel"></h2><canvas width="200" height="150" role="img"></canvas><p class="f-stort"></p><p class="f-hva"></p><p class="f-forskjell"></p></section>';
+    const menu = id => `<div class="field"><label for="${id}"></label><select id="${id}"></select></div>`;
+    root.innerHTML = `<section class="card f-valg">
+      <div class="ctrl"><div class="field f-bred"><label for="fInd"></label><select id="fInd"></select></div><div id="fValg"></div></div>
+      <div class="seg f-modus" role="group">${['years', 'city', 'areas'].map(m => `<button type="button" data-mode="${m}"></button>`).join('')}</div>
+      <div class="ctrl f-omrader">${['fA', 'fP', 'fB', 'fQ'].map(menu).join('')}</div>
+      <div class="f-knapper">${['fMerk', 'fRader', 'fPause', 'fStort', 'fLenke'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
+      <div class="f-nokkel" id="fNokkel"></div>
+      <p class="f-status" id="fStatus" role="status"></p>
+      <div class="field f-adresse" hidden><label for="fAdresse"></label><input id="fAdresse" type="text" readonly></div>
+    </section>
+    <div class="f-scene" id="fScene">${side}${side}</div>
+    <section class="card f-om"><ul id="fNotater" class="compat"></ul><p id="fDefinisjon" class="note"></p></section>
+    <p id="fLive" class="f-sr" aria-live="polite"></p>`;
+
+    el('#fInd').addEventListener('change', e => { Object.assign(now, begin(IND[e.target.value], {})); update(); });
+    el('#fValg').addEventListener('change', e => { choose(e.target.dataset.col, e.target.value); update(); });
+    el('.f-modus').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) { now.mode = b.dataset.mode; update(); } });
+    el('#fA').addEventListener('change', e => { now.a = e.target.value; update(); });
+    el('#fB').addEventListener('change', e => { now.b = e.target.value; update(); });
+    const period = value => value.split('-').map(Number);
+    el('#fP').addEventListener('change', e => { now.p = period(e.target.value); update(); });
+    el('#fQ').addEventListener('change', e => { now.q = period(e.target.value); update(); });
+    el('#fMerk').addEventListener('click', () => { now.marked = !now.marked; update(); });
+    // rows without marking would say nothing, so rows switch it on
+    el('#fRader').addEventListener('click', () => { now.lined = !now.lined; if (now.lined) now.marked = true; update(); });
+    el('#fPause').addEventListener('click', () => { now.paused = !now.paused; update(); });
+    el('#fLenke').addEventListener('click', copy);
+    el('#fStort').hidden = !(document.fullscreenEnabled && root.requestFullscreen);
+    el('#fStort').addEventListener('click', () => (large() ? document.exitFullscreen() : root.requestFullscreen()));
+    document.addEventListener('fullscreenchange', largeButton);
+    // an address shown for old choices goes when they change
+    el('.f-valg').addEventListener('change', e => { if (e.target.id !== 'fAdresse') forget(); });
+    el('.f-modus').addEventListener('click', forget);
+    crowds = all('canvas').map((canvas, n) => KH_FOLK_FIGURER.crowd(canvas, 2030 + n * 977));
+    built = true;
+  }
+
+  function menus() {
+    const l = lang(), ind = indicator();
+    el('label[for="fInd"]').textContent = W.text('indicator', l);
+    const themes = {};
+    for (const i of DATA.inds.filter(offered)) (themes[i.theme] ??= []).push(i);
+    el('#fInd').innerHTML = Object.entries(themes).map(([theme, list]) =>
+      `<optgroup label="${esc(name(theme))}">${list.map(i => option(i.id, name(i.id), now.ind)).join('')}</optgroup>`).join('');
+    const columns = ind.cols.map((c, i) => ({ c, values: [...new Set(L.shares(ind).map(s => s.f[i]))] })).filter(x => x.values.length > 1);
+    // the boxes stay when only their contents change, so the keyboard stays where it was
+    if (el('#fValg').dataset.figure !== now.ind) {
+      el('#fValg').dataset.figure = now.ind;
+      el('#fValg').innerHTML = columns.map((x, n) => `<div class="field"><label for="fv${n}"></label><select id="fv${n}" data-col="${esc(x.c)}"></select></div>`).join('');
+    }
+    columns.forEach((x, n) => {
+      el(`label[for="fv${n}"]`).textContent = name(x.c);
+      el('#fv' + n).innerHTML = x.values.map(v => option(v, name(pv(x.c, v)), now.choice[x.c])).join('');
+    });
+
+    el('.f-modus').setAttribute('aria-label', W.text('compareBy', l));
+    for (const b of all('.f-modus button')) { b.textContent = W.text(b.dataset.mode, l); b.setAttribute('aria-pressed', String(b.dataset.mode === now.mode)); }
+
+    const groups = {};
+    for (const u of UNITS.filter(u => !u.head)) (groups[u.grp] ??= []).push(u.k);
+    const areas = chosen => ['D', 'B', 'N', ...UNITS.filter(u => u.head).map(u => u.k)].map(k => option(k, name(areaName(k)), chosen)).join('') +
+      Object.entries(groups).map(([g, keys]) => `<optgroup label="${esc(name(g))}">${keys.map(k => option(k, name(areaName(k)), chosen)).join('')}</optgroup>`).join('');
+    el('#fA').innerHTML = areas(now.a);
+    el('#fB').innerHTML = areas(now.b);
+    ['#fP', '#fQ'].forEach((id, n) => {
+      const list = L.periods(series(), sides[n].area);
+      el(id).innerHTML = list.length ? list.map(p => option(key(p), W.span(p), key(sides[n].period))).join('') : option('', W.text('noPeriod', l), '');
+    });
+    const two = now.mode === 'areas';
+    const labels = { fA: two ? 'area1' : 'area', fP: now.mode === 'years' ? 'first' : two ? 'period1' : 'period', fB: 'area2', fQ: two ? 'period2' : 'second' };
+    for (const [id, text] of Object.entries(labels)) el(`label[for="${id}"]`).textContent = W.text(text, l);
+    el('#fB').closest('.field').hidden = !two;
+    el('#fQ').closest('.field').hidden = now.mode === 'city';
+    el('#fMerk').textContent = W.text(now.marked ? 'hide' : 'show', l);
+    el('#fMerk').setAttribute('aria-pressed', String(now.marked));
+    el('#fRader').textContent = W.text(now.lined ? 'free' : 'rows', l);
+    el('#fRader').setAttribute('aria-pressed', String(now.lined));
+    el('#fPause').textContent = W.text(now.paused ? 'resume' : 'pause', l);
+    el('#fPause').setAttribute('aria-pressed', String(now.paused));
+    el('#fLenke').textContent = W.text('link', l);
+    el('label[for="fAdresse"]').textContent = W.text('byHand', l);
+    largeButton();
+  }
+
+  function words() {
+    const l = lang(), id = now.ind, c = now.choice;
+    const place = k => name(areaName(k));
+    const percent = v => (l ? `${v.toFixed(1)}%` : `${v.toFixed(1).replace('.', ',')} %`);
+    const change = L.change(sides[0], sides[1]);
+    const difference = now.marked && change ? W.compare(change, W.ref(sides[0], sides[1], place, l), l) : '';
+    const spoken = [];
+    all('.f-side').forEach((box, n) => {
+      const side = sides[n], title = `${place(side.area)} · ${side.period ? W.span(side.period) : W.text('noPeriod', l)}`;
+      const shown = now.marked && side.count;
+      const big = shown ? W.big(side, W.who(id, c, l), l) : '';
+      box.querySelector('.f-tittel').textContent = title;
+      box.querySelector('.f-stort').textContent = big;
+      box.querySelector('.f-hva').textContent = side.value == null ? W.text('none', l)
+        : shown ? `${W.what(id, c, l)} (${percent(side.value)})` : n === 0 && !now.marked ? W.text('press', l) : '';
+      box.querySelector('.f-forskjell').textContent = n === 1 ? difference : '';
+      box.querySelector('canvas').setAttribute('aria-label', `${title}: ${big || W.text('figures', l)}`);
+      if (shown) spoken.push(`${title}: ${big}`);
+    });
+    const marks = now.marked && sides.some(s => s.count);
+    const key = (kind, text) => `<span><i class="f-${kind}"></i>${esc(W.text(text, l))}</span>`;
+    el('#fNokkel').innerHTML = marks ? key('med', 'counted') + key('uten', 'others') +
+      (change && change.direction !== 'same' ? key(change.direction === 'fewer' ? 'faerre' : 'flere', change.direction) : '') : '';
+    const keys = L.notes({ sides, indicator: id, choice: c, cityOf, combined, population: popLast });
+    el('#fNotater').innerHTML = keys.map(k => {
+      const [note, area] = k.split(':');
+      return `<li>${esc(W.text(note, l, { who: W.same(id, c, l), area: area ? place(area) : '' }))}</li>`;
+    }).join('');
+    el('#fDefinisjon').textContent = W.definition(id, c, l);
+    const say = spoken.length ? [...spoken, difference].filter(Boolean).join('. ') + '.' : '';
+    if (el('#fLive').textContent !== say) el('#fLive').textContent = say;
+  }
+
+  // what each crowd shows; a crowd without a figure goes on walking
+  function paint() {
+    const highContrast = document.documentElement.dataset.hc === '1';
+    crowds.forEach((c, n) => c.set({
+      n: sides[n].count?.n ?? null, marked: now.marked, lined: now.lined && !!sides[n].count,
+      reference: n === 1 && sides[0].count ? sides[0].count.n : null, highContrast,
+    }, moving()));
+    run();
+  }
+
+  function update() {
+    sides = L.sides({ mode: now.mode, series: series(), a: now.a, b: now.b, p: now.p, q: now.q, cityOf })
+      .map(s => ({ ...s, count: s.value == null ? null : L.count(s.value) }));
+    menus();
+    words();
+    paint();
+  }
+
+  function show() {
+    // the combined areas are worked out by the tool, the first time they are needed
+    buildVirtual();
+    buildAreas();
+    if (!built) build();
+    // a link is read once, so later changes are not undone when the view is opened again
+    const query = location.hash.split('?')[1];
+    if (query && query !== read) { read = query; now = fromLink(query); forget(); }
+    now ??= firstState();
+    update();
+  }
+  document.addEventListener('visibilitychange', run);
+  calm.addEventListener('change', () => { if (built) paint(); });
+  // the language is switched elsewhere on the page
+  new MutationObserver(() => { if (built) update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  return {
+    show,
+    hide: stop,
+    settled: () => crowds.every(c => c.settled()),
+    redraw() { if (built) update(); },
+    state: () => ({ indicator: now.ind, choice: now.choice, mode: now.mode, a: now.a, b: now.b, p: sides[0].period, q: sides[1].period, sides, marked: now.marked, lined: now.lined, paused: now.paused }),
+  };
+})();
+
 window.addEventListener('hashchange',route);
-let rz,lastW=0; new ResizeObserver(()=>{ const w=Math.round($('#app').clientWidth); if(w===lastW) return; lastW=w; cancelAnimationFrame(rz); rz=requestAnimationFrame(()=>{ if(S.view==='sammenlign') renderChart(); else if(S.view==='omrader') renderAreas(); else renderProfile(); }); }).observe($('#app'));
+let rz,lastW=0; new ResizeObserver(()=>{ const w=Math.round($('#app').clientWidth); if(w===lastW) return; lastW=w; cancelAnimationFrame(rz); rz=requestAnimationFrame(()=>{ if(S.view==='personer') khFolk.redraw(); else if(S.view==='sammenlign') renderChart(); else if(S.view==='omrader') renderAreas(); else renderProfile(); }); }).observe($('#app'));
 route();
 </script>
 
@@ -1215,6 +1907,8 @@ const KH_EN = {
     'LKS-utforsker Strømsø': 'Living conditions explorer Strømsø',
 
     // controls and headings
+    '100 personer': '100 people',
+    'Se et tall som 100 personer, og sammenlign to tidspunkt, byen eller to områder.': 'See a figure as 100 people, and compare two periods, the city or two areas.',
     'Visning': 'View', 'Sammenlign': 'Compare', 'Sone-profil': 'Zone profile', 'Mellom områder': 'Between areas',
     'Tekststørrelse': 'Text size', 'Mindre tekst': 'Smaller text', 'Større tekst': 'Larger text', 'Høy kontrast': 'High contrast',
     'Område': 'Area', 'Valg': 'Choices', 'Indikator': 'Indicator', 'Soner': 'Zones', 'Sammenlign med': 'Compare with',
@@ -1357,7 +2051,7 @@ const KH_EN = {
     'Andel som verken er i arbeid, utdanning eller opplæring, etter utdanningsnivå.': 'Share not in employment, education or training, by education level.',
     'Andel som verken er i arbeid, utdanning eller opplæring, etter innvandringsbakgrunn.': 'Share not in employment, education or training, by immigrant background.',
     'Andel i husholdninger med inntekt under lavinntektsgrensen (EU60 eller EU50) over en treårsperiode. Grensen regnes ut fra kommunens eller landets median.': 'Share living in households with income below the low-income threshold (EU60 or EU50) over a three-year period. The threshold is based on the municipal or the national median.',
-    'Andel husholdninger med gjeld over tre ganger samlet inntekt.': 'Share of households with debt of more than three times their total income.',
+    'Andel personer som bor i en husholdning med gjeld over tre ganger samlet inntekt.': 'Share of people living in a household with debt of more than three times its total income.',
     'Andel som har fått økonomisk sosialhjelp, etter innvandringsbakgrunn og hvor lenge de har mottatt.': 'Share who have received financial social assistance, by immigrant background and how long they received it.',
     'Andel 17-åringer som kan svømme 200 meter. Treårige rullerende tall.': 'Share of 17-year-olds who can swim 200 metres. Rolling three-year figures.',
     'Andel 17-åringer som trener sjeldnere enn ukentlig. Treårige rullerende tall.': 'Share of 17-year-olds who exercise less than once a week. Rolling three-year figures.',
@@ -1532,7 +2226,8 @@ const KH_EN = {
   const KEY = 'hub-lang';
   const ATTRIBUTES = ['aria-label', 'title', 'label'];
   // the page title is set by hand below
-  const SKIP = 'script,style,title,.gl,.kh-sprak';
+  // «100 personer» writes its own text in the chosen language
+  const SKIP = 'script,style,title,.gl,.kh-sprak,#v-folk';
   const missing = new Set();
   window.khMissing = missing;
 
@@ -1580,6 +2275,9 @@ const KH_EN = {
   t.list = s => s.split(', ').map(t).join(', ');
   t.and = s => s.split(' og ').map(t).join(' and ');
 
+  // for the parts that write their own text but use the tool's names of areas, figures and choices
+  window.khT = t;
+
   const translate = s => {
     const [, before, core, after] = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
     return core ? before + t(core) + after : s;
@@ -1622,7 +2320,9 @@ const KH_EN = {
   // the tool redraws parts of the page as it is used; each new piece is translated as it arrives
   const watch = new MutationObserver(changes => {
     for (const c of changes) {
-      if (c.type === 'childList') c.addedNodes.forEach(toEnglish);
+      // a piece that has been replaced again already no longer says where it belongs
+      if (!c.target.isConnected) continue;
+      if (c.type === 'childList') c.addedNodes.forEach(n => { if (n.isConnected) toEnglish(n); });
       else if (c.type === 'characterData') text(c.target);
       else attribute(c.target, c.attributeName);
     }
