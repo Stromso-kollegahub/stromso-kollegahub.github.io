@@ -30,22 +30,6 @@
     --font:"Drammen","Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
     --radius:12px; --radius-sm:8px; --namew:230px;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){ color-scheme:dark;
-      --bg:#0d1b26; --panel:#152430; --ink:#eef3f6; --ink-soft:#a8b6bf; --line:rgba(168,182,191,.28); --accent:#4da3e8; --on-accent:#06131c;
-      --band:#3b2f29; --band-ink:#f3e3da; --note-bg:#1d3530; --note-ink:#d6e7df;
-      --tema-arbeid:#574f1c; --tema-bo:#2c4a3f; --tema-oppvekst:#5c3c33; --tema-ink:#f2f5f7;
-      --stt-oppstart:#6cb6f0; --stt-drift:#3fbf6d; --stt-ikke:#f0705f; --stt-pagar:#b99cf0; --stt-gjennomfort:#a3abb0; --stt-vent:#c9b09a; --fill-oppstart:#1d3a55; --fill-drift:#1f4230; --fill-ikke:#4a2428;
-      --sik-bekreftet:#3fbf6d; --sik-utkast:#e8a53f; --sik-mangler:#8b98a1;
-      --fase-bg:#23465f; --fase-ink:#e8f1f7; --today:#ff6aa8; --logo:var(--logo-dark); }
-  }
-  :root[data-theme="dark"]{ color-scheme:dark;
-      --bg:#0d1b26; --panel:#152430; --ink:#eef3f6; --ink-soft:#a8b6bf; --line:rgba(168,182,191,.28); --accent:#4da3e8; --on-accent:#06131c;
-      --band:#3b2f29; --band-ink:#f3e3da; --note-bg:#1d3530; --note-ink:#d6e7df;
-      --tema-arbeid:#574f1c; --tema-bo:#2c4a3f; --tema-oppvekst:#5c3c33; --tema-ink:#f2f5f7;
-      --stt-oppstart:#6cb6f0; --stt-drift:#3fbf6d; --stt-ikke:#f0705f; --stt-pagar:#b99cf0; --stt-gjennomfort:#a3abb0; --stt-vent:#c9b09a; --fill-oppstart:#1d3a55; --fill-drift:#1f4230; --fill-ikke:#4a2428;
-      --sik-bekreftet:#3fbf6d; --sik-utkast:#e8a53f; --sik-mangler:#8b98a1;
-      --fase-bg:#23465f; --fase-ink:#e8f1f7; --today:#ff6aa8; --logo:var(--logo-dark); }
 
 
   *{box-sizing:border-box;}
@@ -60,6 +44,8 @@
     margin-left:0; margin-right:auto; margin-bottom:calc(var(--logo-w) * -0.03); position:relative; z-index:0; pointer-events:none;}
   .brand svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
   .brand path{fill:none; stroke:var(--ribbon); stroke-width:8; stroke-linecap:round;}
+  .pagehead{position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px;}
+  .pagehead h1{font-size:clamp(1.9rem, 4.2vw, 2.9rem); line-height:1.08; margin:0; color:var(--ink); text-wrap:balance;}
   .headerband{position:relative; z-index:1; background:var(--band); color:var(--band-ink); border-radius:var(--radius); padding:16px 20px; margin-bottom:14px;
     display:flex; align-items:center; justify-content:space-between; gap:16px 20px; flex-wrap:wrap;}
   .headerband > div:first-child{min-width:0; flex:1 1 320px;}
@@ -276,25 +262,79 @@
   .io .msg{font-size:.84rem; color:var(--ink-soft);}
   @media (max-width: 700px){ :root{--namew:150px;} .tl-inner{min-width:760px;} }
   @media (prefers-reduced-motion: no-preference){ .card{transition:filter .12s ease, box-shadow .12s ease;} }
+  /* ---------- gevinstkart ---------- */
+  .tabtag{display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px; background:#fbe3b0; color:#6b4300; border:1px dashed #b87400; font-size:.68rem; font-weight:700; letter-spacing:.03em; vertical-align:1px;}
+  .gk-utkast{background:var(--note-bg); color:var(--note-ink); border:1px solid var(--line); border-left:5px solid var(--sik-utkast); border-radius:var(--radius-sm); padding:10px 14px; font-size:.9rem; margin:0 0 10px; max-width:110ch;}
+  .om-data{margin-top:22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel);}
+  .om-data summary{cursor:pointer; padding:12px 16px; font-weight:700;}
+  .om-data summary span{font-weight:400; color:var(--ink-soft); margin-left:6px;}
+  .om-data .in{padding:0 16px 16px; display:grid; gap:14px 28px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr));}
+  .om-data h3{font-size:.95rem; margin:0 0 6px;}
+  .om-data p, .om-data li{font-size:.88rem; max-width:70ch;}
+  .om-data p{margin:0 0 8px;} .om-data ul{margin:0; padding-left:18px;} .om-data li{margin-bottom:4px;}
+  .om-data .vent{color:var(--ink-soft);}
+  .om-data a{color:var(--accent);}
+  .gk-intro{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; margin:0 0 10px;}
+  .gk-info{margin:0; min-height:2.9em; font-size:.88rem; max-width:110ch; color:var(--ink-soft);}
+  .gk-info b{color:var(--ink);}
+  .gk{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel);}
+  .gk-inner{position:relative; min-width:1120px; padding:0 14px 16px;}
+  .gk-lines{position:absolute; left:0; top:0; pointer-events:none; overflow:visible; z-index:0;}
+  .gk-lines path{fill:none; stroke:var(--ink-soft); stroke-opacity:.38; stroke-width:1.4; transition:stroke-opacity .15s, stroke-width .15s;}
+  .gk-lines path.ikke{stroke:var(--stt-ikke); stroke-dasharray:5 4; stroke-opacity:.5;}
+  .gk-n.t small.gk-ikkelbl{color:var(--stt-ikke); font-weight:700; opacity:1;}
+  .gk-lines path.utk{stroke-dasharray:4 3;}
+  .gk.hl .gk-lines path{stroke-opacity:.07;}
+  .gk.hl .gk-lines path.on{stroke:var(--accent); stroke-opacity:1; stroke-width:2.4;}
+  .gk.hl .gk-lines path.ikke.on{stroke:var(--stt-ikke);}
+  .gk-row{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); column-gap:44px; position:relative; z-index:1;}
+  .gk-head{position:sticky; top:0; z-index:3; background:var(--panel); padding-block:12px 8px; border-bottom:1px solid var(--line);}
+  .gk-head div{text-align:center; font-weight:700; font-size:.95rem; background:var(--fase-bg); color:var(--fase-ink); border-radius:var(--radius-sm); padding:6px 8px;}
+  .gk-strand{padding-block:14px; border-bottom:1px dashed var(--line);}
+  .gk-strand h3{grid-column:1 / -1; margin:0 0 8px; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); display:flex; align-items:center; gap:8px;}
+  .gk-strand h3 i{width:14px; height:14px; border-radius:4px; border:1px solid var(--line);}
+  .gk-cell{display:flex; flex-direction:column; justify-content:center; gap:8px; min-width:0;}
+  .gk-n{position:relative; display:block; width:100%; text-align:left; background:var(--panel); color:var(--ink); border:1.5px solid var(--line); border-radius:var(--radius-sm);
+    padding:7px 10px; font-size:.84rem; line-height:1.3; cursor:pointer; transition:opacity .15s, box-shadow .15s, border-color .15s;}
+  .gk-n:hover, .gk-n:focus-visible{border-color:var(--accent);}
+  .gk-n.utk{border-style:dashed;}
+  .gk-n .warn{font-style:normal; margin-left:4px;}
+  .gk-n.t{background:var(--tema-arbeid); color:var(--tema-ink); border-width:2px; font-weight:600;}
+  .gk-n.t.tema-bo{background:var(--tema-bo);} .gk-n.t.tema-oppvekst{background:var(--tema-oppvekst);}
+  .gk-n.t.stt-oppstart{border-color:var(--stt-oppstart);} .gk-n.t.stt-pagar{border-color:var(--stt-pagar);} .gk-n.t.stt-drift{border-color:var(--stt-drift);}
+  .gk-n.t.stt-vent{border-color:var(--stt-vent);} .gk-n.t.stt-gjennomfort{border-color:var(--stt-gjennomfort);} .gk-n.t.stt-ikke{border-color:var(--stt-ikke); border-width:2.5px;}
+  .gk-n.t small{display:block; font-weight:400; font-size:.74rem; opacity:.85;}
+  .gk-n.s{background:var(--tema-arbeid); color:var(--tema-ink); font-weight:600; padding-block:10px;}
+  .gk-n.s.tema-bo{background:var(--tema-bo);} .gk-n.s.tema-oppvekst{background:var(--tema-oppvekst);}
+  .gk-n.s small{display:block; font-weight:700; font-size:.7rem; letter-spacing:.05em; opacity:.75;}
+  .gk-sats{display:flex; flex-direction:column; gap:6px;}
+  .gk-sats > .gk-x{align-self:flex-start; border:none; background:transparent; color:var(--ink-soft); font-size:.78rem; font-weight:600; padding:0 2px; cursor:pointer;}
+  .gk-sats > .gk-x:hover{color:var(--ink); text-decoration:underline;}
+  .gk-kids{display:flex; flex-direction:column; gap:6px; padding-left:12px; border-left:2px solid var(--line); margin-left:6px;}
+  .gk-kids .gk-n{font-size:.8rem; padding:5px 8px;}
+  .gk-kids p{margin:0; font-size:.74rem; color:var(--ink-soft);}
+  .gk.hl .gk-n{opacity:.25;}
+  .gk.hl .gk-n.on{opacity:1;}
+  .gk.hl .gk-n.me{box-shadow:0 0 0 3px var(--accent);}
+  .gk.hl .gk-x{opacity:.4;}
+  .gk-off{filter:grayscale(.9); opacity:.45;}
+  .gk-foot{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); column-gap:44px; gap:12px 44px; padding-top:16px; position:relative; z-index:1;}
+  .gk-ikke{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;}
+  .gk-ikke b{font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--stt-ikke);}
+  .gk-ikke .gk-n{width:auto; min-width:150px;}
+  .gk-maal{grid-column:2 / 6; background:var(--host); color:#ffffff; border-radius:var(--radius-sm); padding:12px 18px; text-align:center;}
+  .gk-maal b{display:block; font-size:1.05rem;}
+  .gk-maal span{font-size:.86rem; opacity:.92;}
+  .gk-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.8rem; color:var(--ink-soft); margin-top:10px;}
+  @media (max-width: 700px){ .gk-inner{min-width:1060px;} .gk-row, .gk-foot{column-gap:30px;} }
 </style>
 
 <div class="wrap" lang="nb" role="main">
-  <header class="headerband">
-    <div>
-      <h1>Prosjektoversikt Strømsø 2030</h1>
-      <p class="sub">Alle tiltak i områdesatsingen: hvor de står i dag, og hva som har skjedd siden 2020. Klikk på et tiltak for detaljer.</p>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn" id="editToggle" aria-pressed="false" hidden>Rediger</button>
-      <div class="seg" id="themeSeg" role="group" aria-label="Fargetema">
-        <button type="button" data-theme-choice="light" aria-pressed="false">Lyst</button>
-        <button type="button" data-theme-choice="system" aria-pressed="true">Auto</button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">Mørkt</button>
-      </div>
-    </div>
+  <header class="pagehead">
+    <h1>Prosjektoversikt Strømsø 2030</h1>
+    <button type="button" class="btn" id="editToggle" aria-pressed="false" hidden>Rediger</button>
   </header>
 
-  <div class="note"><p><b>Datasett v0.4.4.</b> Alt er lest i handlingsplaner, årsrapporter og presentasjoner. Beløp er ikke vist. Detaljer og kilder ligger i hvert tiltak.</p></div>
 
   <div class="editbar" id="editBar" hidden>
     <p><b>Redigering er på.</b> Endringer lagres bare i denne nettleseren. Eksporter datasettet for å få dem publisert. Alt du skriver her blir synlig når siden deles.</p>
@@ -311,6 +351,7 @@
     <div class="seg" role="tablist" aria-label="Visning">
       <button type="button" role="tab" id="tabBoard" data-view="fasetavle" aria-selected="true">Fasetavle</button>
       <button type="button" role="tab" id="tabTl" data-view="tidslinje" aria-selected="false">Tidslinje</button>
+      <button type="button" role="tab" id="tabGk" data-view="gevinstkart" aria-selected="false">Gevinstkart <span class="tabtag">Utkast</span></button>
     </div>
     <div class="filtergroup" id="temaFilter" role="group" aria-label="Filtrer på innsatsområde"><b>Innsatsområde</b></div>
     <div class="filtergroup" id="statusFilter" role="group" aria-label="Filtrer på status"><b>Status</b></div>
@@ -327,10 +368,21 @@
     <div class="tl" id="tl" tabindex="0" aria-label="Tidslinje 2020 til 2030"></div>
   </section>
 
+  <section id="viewGk" aria-labelledby="tabGk" hidden>
+    <div class="gk-utkast" role="note"><b>Utkast.</b> Gevinstkartet er et arbeidsutkast og ikke vedtatt. Boksene for arbeid bygger på prosjektets eget utkast. Boksene med stiplet kant er satt sammen fra handlingsplaner og årsrapporter, og koblingene mellom boksene må kontrolleres.</div>
+    <div class="gk-intro"><p class="gk-info" id="gkInfo" aria-live="polite"></p></div>
+    <div class="gk" id="gk"><div class="gk-inner" id="gkInner"></div></div>
+  </section>
+
   <div class="unplaced" id="scopeExtra" style="margin-top:14px" hidden></div>
 
+  <details class="om-data" id="omData">
+    <summary>Om datasettet og kildene <span id="omDataKort"></span></summary>
+    <div class="in" id="omDataBody"></div>
+  </details>
+
   <footer>
-    <p>Prosjektoversikt Strømsø 2030 · v0.24 · datasett v0.4.4 · 30.11.2026. Kilder: handlingsplaner og årsrapporter for Strømsø 2030, presentasjoner for politisk styringsgruppe og spørsmål fra folkevalgte. Midtveisevalueringen er forsinket; årsrapport 2025 venter den ferdig første halvår 2026. <button type="button" class="linkbtn loglink" id="logOpen">Endringslogg</button></p>
+    <p>Prosjektoversikt Strømsø 2030 · v0.25 · datasett v0.4.4 · 04.12.2026. Kilder: handlingsplaner og årsrapporter for Strømsø 2030, presentasjoner for politisk styringsgruppe og spørsmål fra folkevalgte. Midtveisevalueringen er forsinket; årsrapport 2025 venter den ferdig første halvår 2026. <button type="button" class="linkbtn loglink" id="logOpen">Endringslogg</button></p>
   </footer>
 </div>
 
@@ -428,7 +480,7 @@ function slug(s){ return String(s).toLowerCase().replace(/[æ]/g,'ae').replace(/
 var data = clone(SEED), localEdits = false;
 /* Redigering er slått av: lokale endringer lastes ikke. */
 var staleLocal = localEdits && data.versjon !== SEED.versjon;
-var state = { view:'fasetavle', tema:{}, status:{}, edit:false, open:null, tab:'oversikt', scope:null, tlOpen:{} };
+var state = { view:'fasetavle', tema:{}, status:{}, edit:false, open:null, tab:'oversikt', scope:null, tlOpen:{}, gkOpen:{}, gkPin:null };
 function save(){ localEdits = true; store.set(KEY, JSON.stringify(data)); }
 
 /* ---------- hjelpere ---------- */
@@ -606,7 +658,9 @@ function renderTimeline(){
 function renderLegend(){
   $('legend').innerHTML =
     '<span>' + dot('utkast') + 'Utkast: kildene spriker eller koblingen er ikke bekreftet</span><span>Kort uten merke er bekreftet i dokumentene</span><span>Statusene «Pågår», «På vent» og «Gjennomført» er satt i verktøyet, ikke i fasekartet</span>' +
-    (state.view === 'tidslinje'
+    (state.view === 'gevinstkart'
+      ? '<span><i class="sw" style="border:2px dashed var(--ink-soft);background:transparent"></i>Stiplet boks og linje: utkast laget fra handlingsplaner og årsrapporter</span><span>Boksene for arbeid er prosjektets eget utkast</span><span><i class="sw sw--ring stt-ikke"></i>Ikke videreført: rød kant og rød stiplet linje</span>'
+      : state.view === 'tidslinje'
       ? '<span><i class="bar utkast tema-arbeid"></i>Periode, utkast</span><span><i class="pip"></i>Omtalt i dokumentene dette året</span><span><i class="bar utkast fade tema-arbeid"></i>Sluttår ukjent</span>'
       : '<span><i class="sw" style="border:2px dashed var(--ink-soft);background:transparent"></i>Satsingsområde med flere tiltak</span>' +
         '<span><i class="sw" style="box-shadow:3px 3px 0 var(--ink-soft)"></i>Satsing: klikk for underliggende tiltak</span>');
@@ -726,11 +780,269 @@ function rowForm(kind){
     (kind === 'historikk' ? field('n_tekst','Hva skjedde?','<textarea id="n_tekst"></textarea>') : '') +
     '<div><button type="button" class="btn btn--primary" data-add="' + kind + '">Legg til</button></div></div>';
 }
+
+/* ---------- gevinstkart ---------- */
+/* Seks kolonner: tiltak -> resultat -> evner -> effekt -> gevinst -> samfunnsmål, én stripe per innsatsområde.
+   Boksene for arbeid følger prosjektets eget utkast. Boksene merket u:1 er utkast laget fra handlingsplaner og årsrapporter. */
+var GK_KOL = ['Prosjekt / pilot', 'Resultat', 'Evner', 'Effekt', 'Gevinst', 'Samfunnsmål'];
+var GK_NODER = [
+  {id:'a-r1', s:'arbeid', k:1, t:'Arbeidsinkludering av innvandrerkvinner, unge og sosiale entreprenører'},
+  {id:'a-r2', s:'arbeid', k:1, t:'Bærekraftige forretningsmodeller for sosiale entreprenører'},
+  {id:'a-e1', s:'arbeid', k:2, t:'Økt evne til å tilby kvalifisering til arbeid'},
+  {id:'a-e2', s:'arbeid', k:2, t:'Økt samarbeid mellom næringsliv og tjenester'},
+  {id:'a-f1', s:'arbeid', k:3, t:'Flere i målgruppen kommer i kvalifiseringsløp mot arbeid'},
+  {id:'a-f2', s:'arbeid', k:3, t:'Enklere for arbeidsgiver å inkludere og kvalifisere'},
+  {id:'a-g1', s:'arbeid', k:4, t:'Flere i målgruppen kommer og forblir i jobb'},
+  {id:'a-g2', s:'arbeid', k:4, t:'Økt skatteinngang'},
+  {id:'s-1a', s:'arbeid', k:5, kode:'Delmål 1A', t:'Økt arbeidsdeltakelse', full:'Bidra til økt arbeidsdeltakelse, gjennom blant annet samarbeid med privat næringsliv, sosiale entreprenører og yrkesrettede kvalifiseringstiltak.'},
+
+  {id:'b-r1', s:'bo', k:1, u:1, t:'Nye og bedre møteplasser, uterom og grøntområder'},
+  {id:'b-r2', s:'bo', k:1, u:1, t:'Flere aktiviteter, arrangementer og tilbud i nabolagene'},
+  {id:'b-r3', s:'bo', k:1, u:1, t:'Beboere og unge medvirker i utviklingen av nærmiljøet'},
+  {id:'b-r5', s:'bo', k:1, u:1, t:'Kampanjer og ekstrajobber for et renere nærmiljø'},
+  {id:'b-r4', s:'bo', k:1, u:1, t:'Kunnskap om boligsituasjonen for barnefamilier'},
+  {id:'b-e1', s:'bo', k:2, u:1, t:'Økt samarbeid mellom kommunen, frivillige, lag og næringsliv i nærmiljøet'},
+  {id:'b-e2', s:'bo', k:2, u:1, t:'Økt evne til å utvikle nærmiljøet sammen med beboerne'},
+  {id:'b-e3', s:'bo', k:2, u:1, t:'Økt evne til å fange opp og hjelpe med boforhold'},
+  {id:'b-f2', s:'bo', k:3, u:1, t:'Flere barn og unge deltar i fritidsaktiviteter'},
+  {id:'b-f1', s:'bo', k:3, u:1, t:'Flere bruker møteplasser og uterom i nærmiljøet'},
+  {id:'b-f3', s:'bo', k:3, u:1, t:'Beboere opplever nærmiljøet som tryggere og renere'},
+  {id:'b-f4', s:'bo', k:3, u:1, t:'Flere familier får hjelp med boforholdene sine'},
+  {id:'b-g1', s:'bo', k:4, u:1, t:'Økt trivsel, tilhørighet og bo- og blilyst'},
+  {id:'b-g2', s:'bo', k:4, u:1, t:'Flere mestrer boforholdene sine'},
+  {id:'s-3a', s:'bo', k:5, kode:'Delmål 3A', t:'Øke beboernes trivsel og bokvalitet gjennom områdeutvikling', full:'Øke beboernes trivsel og livskvalitet ved å legge til rette for områdeutvikling som styrker fysiske og sosiale nærmiljøkvaliteter, tar klimahensyn og utvikler grønne områder for friluftsliv og rekreasjon.'},
+  {id:'s-3b', s:'bo', k:5, kode:'Delmål 3B', t:'Bidra til at beboerne kan mestre sine boforhold', full:'Bidra til at innbyggere får hjelp til å mestre sine boforhold.'},
+
+  {id:'o-r2', s:'oppvekst', k:1, u:1, t:'Tett oppfølging av familier fra svangerskapet og gjennom første leveår'},
+  {id:'o-r1', s:'oppvekst', k:1, u:1, t:'Tverrfaglig støtte rundt barn og familier i barnehager og skoler'},
+  {id:'o-r3', s:'oppvekst', k:1, u:1, t:'Rutiner og hjelp mot bekymringsfullt skolefravær'},
+  {id:'o-r4', s:'oppvekst', k:1, u:1, t:'Relasjoner, møteplasser og en stemme for ungdom'},
+  {id:'o-r5', s:'oppvekst', k:1, u:1, t:'Kvalifiseringsløp for unge som står utenfor skole og arbeid'},
+  {id:'o-r6', s:'oppvekst', k:1, u:1, t:'Kunnskap om hva som virker på Strømsø'},
+  {id:'o-e1', s:'oppvekst', k:2, u:1, t:'Økt samspill mellom tjenester, frivillige og familier'},
+  {id:'o-e2', s:'oppvekst', k:2, u:1, t:'Økt evne til å fange opp levekårsutfordringer tidlig'},
+  {id:'o-e4', s:'oppvekst', k:2, u:1, t:'Bedre grunnlag for å utvikle tjenestene'},
+  {id:'o-e3', s:'oppvekst', k:2, u:1, t:'Koordinert samarbeid om unge voksne mellom skole, tjenester og arbeidsliv'},
+  {id:'o-f1', s:'oppvekst', k:3, u:1, t:'Barn og familier får riktig hjelp til riktig tid'},
+  {id:'o-f2', s:'oppvekst', k:3, u:1, t:'Flere unge er på skolen og har tilhørighet'},
+  {id:'o-f3', s:'oppvekst', k:3, u:1, t:'Flere unge voksne fullfører utdanning'},
+  {id:'o-g1', s:'oppvekst', k:4, u:1, t:'Trygge og inkluderende oppvekstmiljøer'},
+  {id:'o-g2', s:'oppvekst', k:4, u:1, t:'Flere unge voksne kvalifiseres til arbeid'},
+  {id:'s-2b', s:'oppvekst', k:5, kode:'Delmål 2B', t:'Utvikle helhetlige kvalifiseringsløp', full:'Utvikle helhetlige kvalifiseringsløp for unge voksne slik at flere fullfører utdanning og kvalifiseres til arbeid, særlig gjennom koordinert samspill mellom utdanningsinstitusjoner i kommunedelen og andre relevante aktører.'},
+  {id:'s-2a', s:'oppvekst', k:5, kode:'Delmål 2A', t:'Nye måter å møte behovene til barn, unge og familier gjennom samskaping', full:'Utvikle nye måter å møte behovene til barn, unge og deres familier, særlig gjennom økt samspill mellom tjenester, frivillige aktører og innbyggere.'}
+];
+/* Koblinger mellom boksene (fra venstre mot høyre). */
+var GK_KANTER = [
+  ['a-r1','a-e1'],['a-r1','a-e2'],['a-r2','a-e2'],['a-e1','a-f1'],['a-e2','a-f2'],
+  ['a-f1','a-g1'],['a-f1','a-g2'],['a-f2','a-g1'],['a-g1','s-1a'],['a-g2','s-1a'],
+  ['b-r1','b-e1'],['b-r1','b-e2'],['b-r2','b-e1'],['b-r3','b-e1'],['b-r3','b-e2'],['b-r5','b-e1'],['b-r4','b-e3'],
+  ['b-e1','b-f1'],['b-e1','b-f2'],['b-e1','b-f3'],['b-e2','b-f1'],['b-e2','b-f3'],['b-e3','b-f4'],
+  ['b-f1','b-g1'],['b-f2','b-g1'],['b-f3','b-g1'],['b-f4','b-g2'],['b-g1','s-3a'],['b-g2','s-3b'],
+  ['o-r1','o-e1'],['o-r1','o-e2'],['o-r2','o-e1'],['o-r2','o-e2'],['o-r3','o-e2'],['o-r3','o-e3'],['o-r4','o-e1'],['o-r5','o-e3'],['o-r6','o-e4'],
+  ['o-e1','o-f1'],['o-e1','o-f2'],['o-e2','o-f1'],['o-e4','o-f1'],['o-e3','o-f2'],['o-e3','o-f3'],
+  ['o-f1','o-g1'],['o-f2','o-g1'],['o-f3','o-g2'],['o-g1','s-2a'],['o-g2','s-2b'],['o-g2','s-1a']
+];
+/* Hvilke resultater hvert tiltak bidrar til. */
+var GK_TILTAK = {
+  'stromso-unlimited':['a-r1','a-r2'], 'familien-i-fokus':['a-r1','b-r4'], 'sommerjobb':['a-r1'], 'jobbsjansen':['a-r1'],
+  'boligarbeid':['b-r4'], 'naermiljo-fysisk':['b-r1'], 'naermiljo-sosialt':['b-r2'], 'gronn-profil':['b-r1','b-r3'], 'gymsal':['b-r1'],
+  'vare-huset':['b-r2'], 'toalettbygg':['b-r2'], 'referansegruppe-unge':['b-r3','o-r4'],
+  'tangenkaia':['b-r3'], 'skilting-moteplasser':['b-r1'], 'ren-kjaerlighet':['b-r5'], 'danvik-undergangen':['b-r1'], 'teggern':['b-r1','b-r3'],
+  'sommertorg':['b-r1'], 'kunst-undergangene':['b-r1','b-r3'], 'rundtom-belysning':['b-r1','b-r3'], 'avfallshenting':['b-r5'],
+  'samfunnshus':['b-r1','b-r2'], 'naermiljotilskudd':['b-r2','b-r3'], 'barnas-dag':['b-r2'], 'hold-stromso-rent':['b-r5'], 'fritidskoordinator':['b-r2'], 'fiksefester':['b-r2'],
+  'foreldreforberedende-kurs':['o-r2'], 'nye-familier':['o-r2'], 'stromsomodellen':['o-r1'], 'levekarspedagoger':['o-r1'], 'skolemat':['o-r1'],
+  'naervaersarbeid-los':['o-r3'], 'ungdom-i-fokus':['o-r4'], 'moteplassarbeid':['o-r4'], 'erfaringskonsulenter':['o-r4','o-r5'],
+  'kastfestivalen':['o-r4'], 'utendorskino':['o-r4'], 'fullfore-vgs':['o-r5'], 'aktiv-fritid':['o-r5'], 'folgeevaluering':['o-r6']
+};
+/* Rekkefølge i første kolonne, som i prosjektets utkast. Nye tiltak havner sist i sin stripe. */
+var GK_REKKE = ['jobbsjansen','stromso-unlimited','familien-i-fokus','sommerjobb',
+  'boligarbeid','naermiljo-fysisk','gronn-profil','gymsal','vare-huset','naermiljo-sosialt','referansegruppe-unge','toalettbygg',
+  'foreldreforberedende-kurs','nye-familier','stromsomodellen','naervaersarbeid-los','levekarspedagoger','ungdom-i-fokus','fullfore-vgs','aktiv-fritid','skolemat','folgeevaluering'];
+var gkKanter = [], gkNavn = {};
+
+function gkEgenStripe(t){ var p = t.forelder ? byId(t.forelder) : null; return !p || p.tema !== t.tema; }
+function gkPlassert(){
+  /* Tiltak i første kolonne: tiltak uten forelder, og underliggende tiltak med annet innsatsområde enn satsingen. */
+  var liste = data.tiltak.filter(function(t){ return gkEgenStripe(t); });
+  liste.sort(function(a, b){
+    var ia = GK_REKKE.indexOf(a.id), ib = GK_REKKE.indexOf(b.id);
+    return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+  });
+  return liste;
+}
+function gkMaal(t){ return GK_TILTAK[t.id] || []; }
+function gkTreff(t){
+  var anyT = Object.keys(state.tema).some(function(k){ return state.tema[k]; });
+  var anyS = Object.keys(state.status).some(function(k){ return state.status[k]; });
+  return (!anyT || state.tema[t.tema]) && (!anyS || state.status[t.status || '_']);
+}
+function gkKort(t, extra){
+  var p = t.forelder ? byId(t.forelder) : null, del = (p && gkEgenStripe(t) ? '<small>Del av ' + esc(p.navn) + '</small>' : '') + (t.status === 'ikke' ? '<small class="gk-ikkelbl">Ikke videreført</small>' : '');
+  gkNavn['t:' + t.id] = t.navn;
+  return '<button type="button" class="gk-n t tema-' + t.tema + ' stt-' + (t.status || 'none') + (gkTreff(t) ? '' : ' gk-off') + (extra || '') + '" data-gk="t:' + esc(t.id) + '" data-open="' + esc(t.id) + '"' +
+    ' title="Status: ' + esc(navn(STATUS, t.status) || 'ikke satt') + '. Klikk for detaljer.">' + esc(t.navn) + del + '</button>';
+}
+function renderGevinst(){
+  var inner = $('gkInner'); if (!inner) return;
+  gkKanter = []; gkNavn = {};
+  var h = '<svg class="gk-lines" id="gkLines" aria-hidden="true"></svg><div class="gk-row gk-head">' + GK_KOL.map(function(k){ return '<div>' + k + '</div>'; }).join('') + '</div>';
+  var plass = gkPlassert(), aktive = plass;
+  TEMA.forEach(function(s){
+    h += '<div class="gk-row gk-strand"><h3><i class="tema-' + s.id + '" style="background:var(--tema-' + s.id + ')"></i>' + esc(s.navn) + '</h3>';
+    for (var k = 0; k < 6; k++){
+      h += '<div class="gk-cell">';
+      if (k === 0){
+        aktive.filter(function(t){ return t.tema === s.id; }).forEach(function(t){
+          if (!t.erSatsing){ h += gkKort(t); gkMaal(t).forEach(function(m){ gkKanter.push(['t:' + t.id, m, t.status === 'ikke' ? 'ikke' : '']); }); return; }
+          var kids = barn(t.id), egne = kids.filter(function(c){ return !gkEgenStripe(c); }), ut = kids.filter(gkEgenStripe), open = !!state.gkOpen[t.id];
+          var mine = gkMaal(t).slice();
+          if (!open) egne.forEach(function(c){ gkMaal(c).forEach(function(m){ if (mine.indexOf(m) < 0) mine.push(m); }); });
+          mine.forEach(function(m){ gkKanter.push(['t:' + t.id, m]); });
+          h += '<div class="gk-sats">' + gkKort(t) +
+            '<button type="button" class="gk-x" data-gkx="' + esc(t.id) + '" aria-expanded="' + open + '">' + (open ? '▾ Skjul' : '▸ Vis') + ' ' + egne.length + ' underliggende</button>';
+          if (open){
+            h += '<div class="gk-kids">' + egne.map(function(c){ gkMaal(c).forEach(function(m){ gkKanter.push(['t:' + c.id, m]); }); return gkKort(c); }).join('') +
+              (ut.length ? '<p>' + ut.map(function(c){ return esc(c.navn); }).join(', ') + ' vises under ' + ut.map(function(c){ return esc(navn(TEMA, c.tema)); }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(' og ') + '.</p>' : '') + '</div>';
+          }
+          h += '</div>';
+        });
+      } else {
+        GK_NODER.filter(function(n){ return n.s === s.id && n.k === k; }).forEach(function(n){
+          gkNavn[n.id] = n.t;
+          var tittel = n.full ? n.full : (n.u ? 'Utkast: koblet ut fra handlingsplaner og årsrapporter, må kontrolleres.' : '');
+          h += '<div class="gk-n' + (k === 5 ? ' s tema-' + s.id : '') + (n.u ? ' utk' : '') + '" tabindex="0" data-gk="' + n.id + '"' + (tittel ? ' title="' + esc(tittel) + '"' : '') + '>' +
+            (n.kode ? '<small>' + esc(n.kode) + '</small>' : '') + esc(n.t) + (n.u ? '<span class="vh"> (utkast)</span>' : '') + '</div>';
+        });
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+  });
+  h += '<div class="gk-foot">' +
+    '<div class="gk-maal"><b>Hovedmålsetting: varig forbedring av levekår på Strømsø</b><span>Flere beboere i området får styrket sine levekår gjennom en varig bedring av tjenester og nærmiljøkvaliteter.</span></div></div>';
+  GK_KANTER.forEach(function(e){ gkKanter.push([e[0], e[1]]); });
+  inner.innerHTML = h;
+  gkInfo(null);
+  if (state.view === 'gevinstkart') requestAnimationFrame(gkTegn);
+}
+function gkEl(id){ return $('gkInner').querySelector('[data-gk="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); }
+function gkTegn(){
+  var inner = $('gkInner'), svg = $('gkLines'); if (!inner || !svg || state.view !== 'gevinstkart') return;
+  var base = inner.getBoundingClientRect();
+  svg.setAttribute('width', inner.scrollWidth); svg.setAttribute('height', inner.scrollHeight);
+  svg.style.width = inner.scrollWidth + 'px'; svg.style.height = inner.scrollHeight + 'px';
+  var utkast = {}; GK_NODER.forEach(function(n){ if (n.u) utkast[n.id] = 1; });
+  var p = '';
+  gkKanter.forEach(function(e, i){
+    var a = gkEl(e[0]), b = gkEl(e[1]); if (!a || !b) return;
+    var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    var x1 = ra.right - base.left, y1 = ra.top + ra.height / 2 - base.top, x2 = rb.left - base.left, y2 = rb.top + rb.height / 2 - base.top, dx = Math.max(18, (x2 - x1) / 2);
+    p += '<path data-e="' + i + '" class="' + (e[2] || '') + (utkast[e[0]] || utkast[e[1]] || e[0].indexOf('t:') === 0 ? ' utk' : '') + '" d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C' + (x1 + dx).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + (x2 - dx).toFixed(1) + ' ' + y2.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '"/>';
+  });
+  svg.innerHTML = p;
+  if (state.gkPin) gkMark(state.gkPin);
+}
+function gkKjede(id){
+  var opp = {}, ned = {}, stack = [id];
+  while (stack.length){ var x = stack.pop(); gkKanter.forEach(function(e){ if (e[1] === x && !opp[e[0]]){ opp[e[0]] = 1; stack.push(e[0]); } }); }
+  stack = [id];
+  while (stack.length){ x = stack.pop(); gkKanter.forEach(function(e){ if (e[0] === x && !ned[e[1]]){ ned[e[1]] = 1; stack.push(e[1]); } }); }
+  return {opp:opp, ned:ned};
+}
+function gkMark(id){
+  var gk = $('gk'), k = gkKjede(id), alle = {}; alle[id] = 1;
+  Object.keys(k.opp).forEach(function(x){ alle[x] = 1; }); Object.keys(k.ned).forEach(function(x){ alle[x] = 1; });
+  gk.classList.add('hl');
+  Array.prototype.forEach.call(gk.querySelectorAll('[data-gk]'), function(el){
+    var v = el.getAttribute('data-gk'); el.classList.toggle('on', !!alle[v]); el.classList.toggle('me', v === id);
+  });
+  Array.prototype.forEach.call(gk.querySelectorAll('.gk-lines path'), function(pth){
+    var e = gkKanter[+pth.getAttribute('data-e')];
+    var on = (e[1] === id && k.opp[e[0]]) || (k.opp[e[1]] && k.opp[e[0]]) || (e[0] === id && k.ned[e[1]]) || (k.ned[e[0]] && k.ned[e[1]]);
+    pth.classList.toggle('on', !!on);
+  });
+  var tiltak = Object.keys(alle).filter(function(x){ return x.indexOf('t:') === 0; }).length, maal = Object.keys(alle).filter(function(x){ return x.indexOf('s-') === 0; }).length;
+  gkInfo(id, tiltak, maal);
+}
+function gkAv(){
+  if (state.gkPin){ gkMark(state.gkPin); return; }
+  var gk = $('gk'); gk.classList.remove('hl');
+  Array.prototype.forEach.call(gk.querySelectorAll('.on, .me'), function(el){ el.classList.remove('on'); el.classList.remove('me'); });
+  gkInfo(null);
+}
+function gkInfo(id, tiltak, maal){
+  var el = $('gkInfo'); if (!el) return;
+  if (!id){ el.innerHTML = 'Hold musepekeren over en boks, eller trykk på den, for å se hva den henger sammen med. Klikk på et tiltak for detaljer.'; return; }
+  var n = null; GK_NODER.forEach(function(x){ if (x.id === id) n = x; });
+  var kol = id.indexOf('t:') === 0 ? GK_KOL[0] : GK_KOL[n ? n.k : 0];
+  var h = '<b>' + esc(gkNavn[id] || '') + '</b> · ' + kol + ' · ';
+  if (id.indexOf('s-') === 0) h += tiltak + ' tiltak bidrar til dette delmålet.' + (n && n.full ? ' Delmålet i handlingsplanen: «' + esc(n.full) + '»' : '');
+  else if (id.indexOf('t:') === 0) h += 'bidrar til ' + maal + (maal === 1 ? ' samfunnsmål.' : ' samfunnsmål.');
+  else h += tiltak + ' tiltak bidrar, og kjeden fører til ' + maal + ' samfunnsmål.';
+  if (n && n.u) h += ' Stiplet boks: satt sammen fra handlingsplaner og årsrapporter.';
+  if (state.gkPin) h += ' Trykk igjen for å slippe markeringen.';
+  el.innerHTML = h;
+}
+(function(){
+  var gk = $('gk');
+  function hit(e){ var el = e.target.closest('[data-gk]'); return el && gk.contains(el) ? el.getAttribute('data-gk') : null; }
+  var sist = null;
+  gk.addEventListener('mouseover', function(e){ if (state.gkPin) return; var id = hit(e); if (id === sist) return; sist = id; if (id) gkMark(id); else gkAv(); });
+  gk.addEventListener('mouseleave', function(){ sist = null; if (!state.gkPin) gkAv(); });
+  gk.addEventListener('focusin', function(e){ var id = hit(e); if (id && !state.gkPin) gkMark(id); });
+  gk.addEventListener('focusout', function(){ if (!state.gkPin) setTimeout(function(){ if (!gk.contains(document.activeElement)) gkAv(); }, 0); });
+  gk.addEventListener('click', function(e){
+    var el = e.target.closest('[data-gk]');
+    if (!el || el.hasAttribute('data-open')) return;
+    var id = el.getAttribute('data-gk');
+    state.gkPin = state.gkPin === id ? null : id;
+    if (state.gkPin) gkMark(id); else gkAv();
+  });
+  gk.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && state.gkPin){ state.gkPin = null; gkAv(); return; }
+    var el = e.target.closest('[data-gk]');
+    if (el && !el.hasAttribute('data-open') && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); el.click(); }
+  });
+  if (window.ResizeObserver) new ResizeObserver(function(){ if (state.view === 'gevinstkart') gkTegn(); }).observe($('gkInner'));
+  else window.addEventListener('resize', function(){ if (state.view === 'gevinstkart') gkTegn(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (state.view === 'gevinstkart') gkTegn(); });
+})();
 function openTiltak(id, tab){ state.open = id; state.tab = tab || 'oversikt'; renderDrawer(); var d = $('drawer'); if (!d.open) d.showModal(); }
+
+function renderOmData(){
+  var t = data.tiltak, top = t.filter(function(x){ return !x.forelder; }).length, sub = t.length - top;
+  var hist = 0, tall = 0, bek = 0, rader = 0;
+  t.forEach(function(x){ hist += (x.historikk || []).length; tall += (x.tall || []).length;
+    (x.historikk || []).concat(x.tall || []).forEach(function(r){ rader++; if (r.sikkerhet === 'bekreftet') bek++; }); });
+  $('omDataKort').textContent = '· datasett v' + data.versjon + ' · ' + t.length + ' tiltak';
+  var grp = [['Fasekart', /^fasekart$/], ['Handlingsplaner', /^hp/], ['Årsrapporter', /^ar/], ['Presentasjoner for politikere', /^d\d/], ['Spørsmål fra folkevalgte', /^sp/], ['Annet', /^(avklaring)$/]];
+  var kl = '';
+  grp.forEach(function(g){
+    var keys = Object.keys(data.kilder).filter(function(k){ return g[1].test(k); }).sort();
+    if (!keys.length) return;
+    kl += '<li><b>' + g[0] + ':</b> ' + keys.map(function(k){ var q = data.kilder[k], nv = String(q.tittel || k).replace(/ \(offentlig, ikke lagt ut på kommunens nettside ennå\)/, '');
+      return q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + esc(nv) + '</a>' : esc(nv) + (/^(avklaring)$/.test(k) ? '' : ' <span class="vent">(lenke på vent)</span>'); }).join('; ') + '</li>';
+  });
+  $('omDataBody').innerHTML =
+    '<section><h3>Hva datasettet inneholder</h3>' +
+      '<p>Datasett v' + esc(data.versjon) + ' har ' + t.length + ' tiltak: ' + top + ' tiltak og satsinger på øverste nivå og ' + sub + ' underliggende tiltak i satsingene.</p>' +
+      '<p>For hvert tiltak er det registrert fase, status, innsatsområde, start- og sluttår, en kort beskrivelse, historikk år for år (' + hist + ' linjer) og omfang (' + tall + ' tall, for eksempel antall deltakere). Hver linje har kilde og side.</p>' +
+      '<p>' + (bek === rader ? 'Alle ' + rader + ' linjene er bekreftet i dokumentene eller avklart med prosjektet.' : bek + ' av ' + rader + ' linjer er bekreftet i dokumentene eller avklart med prosjektet. Resten er utkast: kildene spriker, eller koblingen er ikke bekreftet.') + ' Detaljene ligger i hvert tiltak.</p></section>' +
+    '<section><h3>Slik er dataene satt sammen</h3><ul>' +
+      '<li>Fasen i dag følger fasekartet «Program: Strømsø 2030». Handlingsplaner og årsrapporter fyller ut historikken.</li>' +
+      '<li>Når kildene spriker over tid, gjelder den nyeste informasjonen.</li>' +
+      '<li>Statusene «Pågår», «På vent» og «Gjennomført» er satt i verktøyet. Fasekartet har bare «I oppstart», «I drift» og «Ikke videreført».</li>' +
+      '<li>Gevinstkartet er et utkast. Det bygger på prosjektets eget utkast og på delmålene i handlingsplanen for 2025.</li>' +
+      '<li>Beløp vises ikke. Deltakere vises bare som antall, og ingen privatpersoner er nevnt med navn.</li>' +
+      '<li>Tiltak som bare er nevnt i forbifarten, og som drives av andre uten midler fra områdesatsingen, er ikke tatt med.</li></ul></section>' +
+    '<section style="grid-column:1 / -1"><h3>Kilder</h3><p>Alle handlingsplaner og årsrapporter er offentlige. Dokumenter som ennå ikke er lagt ut på kommunens nettside, står med «(lenke på vent)».</p><ul>' + kl + '</ul></section>';
+}
 function renderAll(){
-  renderScope(); renderFilters(); renderSummary(); renderBoard(); renderTimeline(); renderLegend();
+  renderScope(); renderFilters(); renderSummary(); renderBoard(); renderTimeline(); renderGevinst(); renderLegend(); renderOmData();
   $('staleNote').hidden = !staleLocal;
-  $('viewBoard').hidden = state.view !== 'fasetavle'; $('viewTl').hidden = state.view !== 'tidslinje';
+  $('viewBoard').hidden = state.view !== 'fasetavle'; $('viewTl').hidden = state.view !== 'tidslinje'; $('viewGk').hidden = state.view !== 'gevinstkart';
+  $('tabGk').setAttribute('aria-selected', String(state.view === 'gevinstkart'));
+  if (state.view === 'gevinstkart') requestAnimationFrame(gkTegn);
   $('tabBoard').setAttribute('aria-selected', String(state.view === 'fasetavle'));
   $('tabTl').setAttribute('aria-selected', String(state.view === 'tidslinje'));
   $('editBar').hidden = !state.edit; $('editToggle').setAttribute('aria-pressed', String(state.edit));
@@ -741,14 +1053,23 @@ function renderAll(){
 document.addEventListener('click', function(e){
   var el = e.target.closest('[data-scope]'); if (el){ state.scope = el.dataset.scope; state.view = 'fasetavle'; renderAll(); $('scopeBar').scrollIntoView({block:'nearest'}); return; }
   el = e.target.closest('#scopeBack'); if (el){ state.scope = null; renderAll(); return; }
+  el = e.target.closest('[data-gkx]'); if (el){ var gid = el.dataset.gkx; state.gkOpen[gid] = !state.gkOpen[gid]; state.gkPin = null; renderAll(); var gb = document.querySelector('[data-gkx="' + gid + '"]'); if (gb) gb.focus(); return; }
   el = e.target.closest('[data-tlx]'); if (el){ var id = el.dataset.tlx; state.tlOpen[id] = !state.tlOpen[id]; renderAll(); var nb = document.querySelector('[data-tlx="' + id + '"]'); if (nb) nb.focus(); return; }
   el = e.target.closest('[data-open]'); if (el){ openTiltak(el.dataset.open); return; }
   el = e.target.closest('[data-tema]'); if (el){ state.tema[el.dataset.tema] = !state.tema[el.dataset.tema]; renderAll(); return; }
   el = e.target.closest('[data-status]'); if (el){ state.status[el.dataset.status] = !state.status[el.dataset.status]; renderAll(); return; }
-  el = e.target.closest('[data-view]'); if (el){ state.view = el.dataset.view; store.set(KEY + '-view', state.view); renderAll(); return; }
+  el = e.target.closest('[data-view]'); if (el){ state.view = el.dataset.view; state.gkPin = null; store.set(KEY + '-view', state.view); renderAll(); return; }
 });
 $('editToggle').addEventListener('click', function(){ state.edit = false; renderAll(); if ($('drawer').open) renderDrawer(); });
 var ENDRINGSLOGG = [
+  {v:'v0.25', dato:'04.12.2026', punkter:[
+    'Ny fane: Gevinstkart. Kartet viser hvordan tiltakene henger sammen med resultater, evner, effekter, gevinster og samfunnsmålene i handlingsplanen.',
+    'Pek på eller trykk på en boks for å se hele kjeden. Satsingene kan foldes ut for å vise underliggende tiltak.',
+    'Hele gevinstkartet er et utkast. Boksene for arbeid bygger på prosjektets eget utkast. Boksene for bo- og nærmiljø og oppvekst er satt sammen fra handlingsplaner og årsrapporter, og har stiplet kant.',
+    'Informasjonen om datasettet er flyttet til bunnen av siden, under «Om datasettet og kildene».',
+    'Fanen Gevinstkart er merket «Utkast».',
+    'Siden vises alltid i lyst tema, og valget mellom lyst og mørkt er fjernet. Toppbåndet er erstattet av en større tittel.',
+    'Tiltak som ikke er videreført, står i sitt eget innsatsområde, merket «Ikke videreført», med rød kant og rød stiplet linje.']},
   {v:'v0.24', dato:'30.11.2026', punkter:[
     'Nye statuser: «Pågår», «På vent» og «Gjennomført». Alle tiltak har nå en status, og filteret «Uten statusmerke» er fjernet.',
     'De nye statusene er satt i verktøyet ut fra handlingsplaner, årsrapporter og avklaringer med prosjektet. Fasekartet har bare «I oppstart», «I drift» og «Ikke videreført».',
@@ -875,12 +1196,8 @@ $('ioMain').addEventListener('click', function(){
   data = d; staleLocal = false; save(); renderAll(); $('ioMsg').textContent = 'Lest inn ' + d.tiltak.length + ' tiltak.';
 });
 
-/* fargetema: samme valg som i de andre verktøyene */
-function applyTheme(c){
-  if (c === 'light' || c === 'dark') document.documentElement.setAttribute('data-theme', c); else document.documentElement.removeAttribute('data-theme');
-  Array.prototype.forEach.call($('themeSeg').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.themeChoice === c)); });
-}
-$('themeSeg').addEventListener('click', function(e){ var b = e.target.closest('[data-theme-choice]'); if (!b) return; store.set(KEY + '-theme', b.dataset.themeChoice); applyTheme(b.dataset.themeChoice); });
+/* fargetema: alltid lyst */
+document.documentElement.setAttribute('data-theme', 'light');
 var FARGER = {
   b:'Fyll viser innsatsområde i gult, grønt og fersken fra Strømsø-paletten. Kant viser status.',
   c:'Hvite kort. Innsatsområde vises som fargemerke med navn, kant viser status.',
@@ -892,10 +1209,11 @@ function applyFarger(c){
 }
 
 applyFarger('c');
-var savedTheme = store.get(KEY + '-theme'); applyTheme(savedTheme || 'light');
+
 
 var h = (location.hash || '').replace('#',''), sv = store.get(KEY + '-view');
-if (h === 'tidslinje' || h === 'fasetavle') state.view = h; else if (sv === 'tidslinje' || sv === 'fasetavle') state.view = sv;
+var VIEWS = ['fasetavle','tidslinje','gevinstkart'];
+if (VIEWS.indexOf(h) >= 0) state.view = h; else if (VIEWS.indexOf(sv) >= 0) state.view = sv;
 if (h && byId(h) && byId(h).erSatsing){ state.scope = h; state.view = 'fasetavle'; }
 renderAll();
 })();
@@ -918,7 +1236,7 @@ renderAll();
   if (popup) new MutationObserver(fill).observe(popup, { childList: true });
 }
 </script><style>/* Added to the hub's copy: sentence case, and targets of at least 24 pixels. */
-.filtergroup>b,.tag,.eyebrow,.group>b,.tl-head .tl-name,.tl-name,.tl-grp,.panel h3,th{text-transform:none;letter-spacing:0}
+.filtergroup>b,.tag,.eyebrow,.group>b,.tl-head .tl-name,.tl-name,.tl-grp,.panel h3,th,.gk-strand h3,.gk-ikke b{text-transform:none;letter-spacing:0}
 button,select,summary{min-height:24px}
 button{min-width:24px}
 /* these two are styled with «all: unset», so they need their own height */
