@@ -247,6 +247,26 @@ details summary{min-height:44px;padding:11px 0}
 .ark.head{text-transform:none;letter-spacing:0;font-size:calc(13px*var(--ts))}
 .card.float{box-shadow:none}
 .regnote{border:1px solid var(--rule);border-radius:8px}
+
+/* phone and tablet only (1000 pixels and narrower): the desktop layout is not touched */
+@media (max-width:1000px){
+  /* the four views side by side, not wrapped unevenly */
+  .tools>.seg:first-child{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
+  .tools>.seg:first-child button{padding:8px 6px;text-align:center}
+  /* the areas (Strømsø, Fjell, Bergen) share the width */
+  .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+  .tabs button{padding:10px 6px;text-align:center}
+  .card{padding:14px}
+}
+@media (max-width:699px){
+  .tools>.seg:first-child{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{gap:10px}
+  .tabs button small{font-size:calc(11px*var(--ts))}
+  /* the chips fill the width two by two */
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .chip{min-width:0}
+  .chipgrp{grid-column:1/-1}
+}
 /* «100 personer» */
 .tools .seg{flex-wrap:wrap}
 #v-folk{display:flex;flex-direction:column;gap:20px}
@@ -327,6 +347,29 @@ details summary{min-height:44px;padding:11px 0}
 @keyframes f-hopp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 /* the language choice stays at the top of the screen while the guide is open */
 .f-veil-aapen .kh-sprak{position:fixed;top:8px;right:12px;z-index:60}
+/* «100 personer» on tablet and phone (the desktop layout is not touched) */
+.f-land{grid-column:1/-1;align-items:center;gap:10px;line-height:1.3}
+.f-land[hidden]{display:none}
+.f-land input{width:22px;height:22px;flex:none}
+@media (max-width:1000px){
+  .f-valg .ctrl{gap:10px 14px}
+  .f-valg .f-modus{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
+  .f-valg .f-modus button{padding:8px 6px;text-align:center;line-height:1.2}
+  .f-knapper{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px!important}
+  .f-knapp{padding:0 12px}
+  #fMerk{grid-column:1/-1}
+}
+@media (max-width:699px){
+  .f-valg .f-modus{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  /* the two periods of one place stand side by side; two places keep a menu each */
+  .f-omrader{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .f-omrader .field{grid-column:1/-1}
+  .f-omrader[data-mode="years"] .field:nth-child(2),.f-omrader[data-mode="years"] .field:nth-child(4){grid-column:auto}
+  .f-knapper{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-hundre{font-size:calc(28px*var(--ts))}
+  .f-stort{font-size:calc(26px*var(--ts))}
+  #v-folk .f-valg{padding-inline:14px}
+}
 </style><script>function khAdresse(){return atob(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00')?'bW9jLmxpYW1nQHJvbHlhdHhlbGEudHJh':'b24uZW51bW1vay5uZW1tYXJkQHJvbHlhdC54ZWxh').split('').reverse().join('')}function khLink(label){return '<a class="kh-epost" href="mailto:'+khAdresse()+'?subject=Kollegahub%3A%20LKS-utforsker%20Str%C3%B8ms%C3%B8">'+label+'</a>'}</script><div class="wrap" id="app">
   <header class="top">
     <div class="ttl">
@@ -1258,12 +1301,13 @@ const KH_FOLK_LOGIKK = (() => {
     return { area, period, value: found ? found[2] : null };
   }
 
-  // the area a city or district is set beside
-  const partner = (area, cityOf) => (area === 'D' || area === 'B' ? 'N' : area === 'N' ? 'D' : cityOf(area));
+  // the area a city or district is set beside: a district goes with its city, or with all of Norway when asked
+  const isDistrict = area => area !== 'D' && area !== 'B' && area !== 'N';
+  const partner = (area, cityOf, country) => (area === 'D' || area === 'B' ? 'N' : area === 'N' ? 'D' : country ? 'N' : cityOf(area));
 
-  function sides({ mode, series, a, b, p, q, cityOf }) {
+  function sides({ mode, series, a, b, p, q, cityOf, country }) {
     const left = side(series, a, p, 'first');
-    if (mode === 'city') return [left, side(series, partner(a, cityOf), left.period, 'last')];
+    if (mode === 'city') return [left, side(series, partner(a, cityOf, country), left.period, 'last')];
     return [left, side(series, mode === 'years' ? a : b, q, 'last')];
   }
 
@@ -1289,7 +1333,7 @@ const KH_FOLK_LOGIKK = (() => {
     return out;
   }
 
-  return { DEFAULTS, shares, startChoice, periods, nearest, count, sides, change, notes };
+  return { DEFAULTS, shares, startChoice, periods, nearest, count, isDistrict, sides, change, notes };
 })();
 
 // «100 personer»: every sentence. Each pair is [Norwegian, English]; `lang` is 0 or 1.
@@ -1439,6 +1483,7 @@ const KH_FOLK_ORD = (() => {
 
   const ui = {
     compareBy: ['Sammenlign', 'Compare'], years: ['To perioder', 'Two periods'], city: ['Med byen eller landet', 'With the city or country'], areas: ['To områder', 'Two areas'],
+    country: ['Sammenlign med hele landet i stedet for {city}', 'Compare with all of Norway instead of {city}'],
     indicator: ['Indikator', 'Indicator'], area: ['Område', 'Area'], area1: ['Område 1', 'Area 1'], area2: ['Område 2', 'Area 2'],
     first: ['Første periode', 'First period'], second: ['Andre periode', 'Second period'],
     period: ['Periode', 'Period'], period1: ['Periode 1', 'Period 1'], period2: ['Periode 2', 'Period 2'],
@@ -1596,7 +1641,7 @@ const KH_FOLK_VEILEDNING = (() => {
   const lang = () => (document.documentElement.lang === 'en' ? 1 : 0);
   // [Norwegian, English]. Targets are found inside the view.
   const steps = [
-    { target: '.f-side canvas', title: ['Hei! Vi er 100 innbyggere', 'Hi! We are 100 residents'],
+    { target: '.f-side canvas', title: ['Hei! Vi er 100', 'Hi! We are 100'],
       text: ['Hver boks viser 100 personer. Hver figur er én av dem.', 'Each box shows 100 people. Each character is one of them.'] },
     { target: '.f-valg .ctrl', title: ['Velg hva du vil se', 'Choose what to look at'],
       text: ['Velg et tall og hvem det gjelder. Bare tall i prosent er med.', 'Pick a figure and who it is about. Only percentages are included.'] },
@@ -1752,8 +1797,8 @@ const khFolk = (() => {
   const areaName = k => CITIES[k] ?? UBY[k].name;
   const cityOf = k => (k === 'D' || k === 'B' ? k : k === 'N' ? null : UBY[k].city);
   const combined = k => !!UBY[k]?.agg;
-  // the first crowd is simply the inhabitants, so nobody is told at once that «we» are children or poor
-  const POPULATION = 'Folketall';
+  // the first crowd shows persistent low income, which is easier to read than population by age
+  const FIRST = 'Vedvarende lavinntekt';
   const offered = ind => W.knows(ind.id) && L.shares(ind).length > 0;
   const option = (value, text, chosen) => `<option value="${esc(value)}"${value === chosen ? ' selected' : ''}>${esc(text)}</option>`;
   const key = p => (p ? p[0] + '-' + p[1] : '');
@@ -1797,7 +1842,7 @@ const khFolk = (() => {
   }
   // always the same first picture, whatever the other views showed
   function firstState() {
-    return { ...begin(IND[POPULATION], {}), mode: 'years', a: 'K7', b: '49', p: null, q: null, marked: false, paused: startsStill() };
+    return { ...begin(IND[FIRST], {}), mode: 'years', a: 'K7', b: '49', p: null, q: null, country: false, marked: false, paused: startsStill() };
   }
   // a new value for one choice keeps as many of the others as the figures allow
   function choose(column, value) {
@@ -1817,6 +1862,7 @@ const khFolk = (() => {
     const wanted = Object.fromEntries(target.cols.map((c, i) => [c, values[i]]));
     if (ind || q.has('f')) Object.assign(next, begin(target, wanted));
     if (['years', 'city', 'areas'].includes(q.get('m'))) next.mode = q.get('m');
+    next.country = q.get('n') === '1';
     for (const side of ['a', 'b']) if (AREAS().includes(q.get(side))) next[side] = q.get(side);
     for (const side of ['p', 'q']) {
       const years = (q.get(side) || '').match(/^(\d{4})-(\d{4})$/);
@@ -1829,8 +1875,11 @@ const khFolk = (() => {
       i: now.ind, f: indicator().cols.map(c => now.choice[c]).join('~'), m: now.mode,
       a: now.a, p: key(sides[0].period), b: now.mode === 'areas' ? now.b : sides[1].area, q: key(sides[1].period),
     });
+    if (countryChoice()) query.set('n', '1');
     return location.href.split('#')[0] + '#personer?' + query;
   }
+  // only a district can be set beside all of Norway instead of its city
+  const countryChoice = () => now.mode === 'city' && now.country && !!cityOf(now.a) && L.isDistrict(now.a);
   const forget = () => { el('#fStatus').textContent = ''; el('.f-adresse').hidden = true; };
   async function copy() {
     const address = link();
@@ -1853,7 +1902,7 @@ const khFolk = (() => {
     root.innerHTML = `<section class="card f-valg">
       <div class="ctrl"><div class="field f-bred"><label for="fInd"></label><select id="fInd"></select></div><div id="fValg"></div></div>
       <div class="seg f-modus" role="group">${['years', 'city', 'areas'].map(m => `<button type="button" data-mode="${m}"></button>`).join('')}</div>
-      <div class="ctrl f-omrader">${['fA', 'fP', 'fB', 'fQ'].map(menu).join('')}</div>
+      <div class="ctrl f-omrader">${['fA', 'fP', 'fB', 'fQ'].map(menu).join('')}<label class="sw f-land" hidden><input type="checkbox" id="fLand"><span></span></label></div>
       <div class="f-knapper">${['fMerk', 'fPause', 'fStort', 'fLenke', 'fVeil'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
       <p class="f-ro" id="fRo"></p>
       <div class="f-nokkel" id="fNokkel"></div>
@@ -1869,6 +1918,7 @@ const khFolk = (() => {
     el('.f-modus').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) { now.mode = b.dataset.mode; update(); } });
     el('#fA').addEventListener('change', e => { now.a = e.target.value; update(); });
     el('#fB').addEventListener('change', e => { now.b = e.target.value; update(); });
+    el('#fLand').addEventListener('change', e => { now.country = e.target.checked; update(); });
     const period = value => value.split('-').map(Number);
     el('#fP').addEventListener('change', e => { now.p = period(e.target.value); update(); });
     el('#fQ').addEventListener('change', e => { now.q = period(e.target.value); update(); });
@@ -1925,6 +1975,14 @@ const khFolk = (() => {
     const labels = { fA: two ? 'area1' : 'area', fP: now.mode === 'years' ? 'first' : two ? 'period1' : 'period', fB: 'area2', fQ: two ? 'period2' : 'second' };
     for (const [id, text] of Object.entries(labels)) el(`label[for="${id}"]`).textContent = W.text(text, l);
     el('#fB').closest('.field').hidden = !two;
+    el('.f-omrader').dataset.mode = now.mode;
+    // the choice between the city and all of Norway, for a district only
+    const district = now.mode === 'city' && !!cityOf(now.a) && L.isDistrict(now.a);
+    el('.f-land').hidden = !district;
+    if (district) {
+      el('#fLand').checked = now.country;
+      el('.f-land span').textContent = W.text('country', l, { city: name(areaName(cityOf(now.a))) });
+    }
     el('#fQ').closest('.field').hidden = now.mode === 'city';
     el('#fMerk').textContent = W.text(now.marked ? 'hide' : 'show', l);
     el('#fMerk').setAttribute('aria-pressed', String(now.marked));
@@ -1985,7 +2043,7 @@ const khFolk = (() => {
   }
 
   function update() {
-    sides = L.sides({ mode: now.mode, series: series(), a: now.a, b: now.b, p: now.p, q: now.q, cityOf })
+    sides = L.sides({ mode: now.mode, series: series(), a: now.a, b: now.b, p: now.p, q: now.q, cityOf, country: now.country })
       .map(s => ({ ...s, count: s.value == null ? null : L.count(s.value) }));
     menus();
     words();
@@ -2014,7 +2072,7 @@ const khFolk = (() => {
     hide: stop,
     settled: () => crowds.every(c => c.settled()),
     redraw() { if (built) update(); },
-    state: () => ({ indicator: now.ind, choice: now.choice, mode: now.mode, a: now.a, b: now.b, p: sides[0].period, q: sides[1].period, sides, marked: now.marked, paused: now.paused }),
+    state: () => ({ indicator: now.ind, choice: now.choice, mode: now.mode, country: countryChoice(), a: now.a, b: now.b, p: sides[0].period, q: sides[1].period, sides, marked: now.marked, paused: now.paused }),
   };
 })();
 
