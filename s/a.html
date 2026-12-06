@@ -488,6 +488,7 @@ details summary{min-height:44px;padding:11px 0}
           <div class="cardhead"><h2 id="aRankTitle">Rangering</h2></div>
           <div id="aRank"></div>
         </section>
+        <aside class="regnote" id="aMangler" aria-label="Om tallene for Slettebakken og Loddefjord"></aside>
         <section class="card float" aria-label="Sammenlignbarhet">
           <div class="cardhead"><h2>Kan tallene sammenlignes?</h2></div>
           <ul class="compat" id="aCompat"></ul>
@@ -607,7 +608,7 @@ const TERMS=[
  ['Kommunedel 7','Drammens egen inndeling for Strømsø nedenfor Vestfoldbanen. Dekker seks soner. · The part of Drammen where Strømsø 2030 works.'],
  ['Målområde Fjell 2020','Fjell 2020 var en områdesatsing på Fjell i Drammen. Målområdet er sone 49 (drabantbyen). Sone 48 og 50 er kontekst. · Zone 49 was the target area; 48 and 50 are context.'],
  ['Kontekst','Soner som vises for å sammenligne, men som ikke er satsingsområde. · Comparison zones, not part of the programme.'],
- ['Mangler offisiell grunnkretsliste','Bergen kommune har ikke publisert hvilke grunnkretser satsingsområdet består av. Koblingen til SSB-sonen er vår beste vurdering. · No official list of statistical units for the area.'],
+ ['Mangler offisiell grunnkretsliste','Vi har ikke funnet hvilke grunnkretser satsingsområdet består av. Koblingen til SSB-sonen er vår beste vurdering. · No official list of statistical units for the area.'],
  ['Samlet (egen beregning)','Et snitt eller en sum regnet ut her, ikke publisert av FHI. Rater vektes etter folketall, antall summeres. Vises bare der alle soner har tall. · Calculated here, not published by FHI.'],
  ['Rullerende gjennomsnitt','Hvert tall dekker flere år (3, 5, 7, 10 eller 15) og flyttes ett år av gangen. Punktet står midt i perioden. · A moving multi-year average.'],
  ['Standardisert','Tallet er justert for ulik alders- eller kjønnssammensetning mellom områdene, slik at sonene kan sammenlignes. · Adjusted for differences in composition.'],
@@ -1116,7 +1117,7 @@ function areaMap(rid){
   const h=mapSVG({id:'a'+rid,hi:'*',hcol,unit:'',nolab:true}); ZONES=sz; GEO=sg; S.region=sr; return h;
 }
 const UZ={}; UNITS.forEach(u=>u.map.forEach(mk=>{ if(u.head||!UZ[mk]) UZ[mk]=u.k; })); UZ.SN=UZ.SN||'SOL'; UZ['070323']='SOL';
-function renderAreas(){
+function renderAreas(){ $('#aMangler').innerHTML='Vi har ikke funnet noen offisiell grunnkretsliste for <b>Slettebakken og Loddefjord</b>, og de er merket. Sonen er vår beste kobling, og satsingsområdet er større enn eller annerledes enn sonen. Har du listen, eller vet du hvor den finnes? '+khLink('Send en e-post til Alex i Strømsø 2030')+', så oppdaterer vi.';
   buildVirtual(); buildAreas();
   const ser=curSeries(), u=ser.u; const ps=allPeriods(ser);
   if(!S.period||!ps.some(p=>p[0]===S.period[0]&&p[1]===S.period[1])) S.period=areaDefaultPeriod(ser);
@@ -1174,7 +1175,7 @@ function renderAreas(){
   const ag=units.filter(x=>x.agg), single=units.filter(x=>!x.agg&&x.head);
   if(ag.length) N.push(`${ag.map(x=>x.short).join(', ')} er et snitt av flere LKS-soner. Snittet er regnet ut her (${S.wt?'vektet etter folketall':'enkelt gjennomsnitt'}) og er ikke publisert av FHI. Det vises bare for perioder der alle sonene har tall.${(S.ind==='Forventet levealder'||S.ind.startsWith('Kreft'))?' For dette målet er snittet bare en grov tilnærming.':''}`);
   if(ag.length&&single.length) N.push(`${single.map(x=>x.short).join(', ')} er én enkelt sone, mens ${ag.map(x=>x.short).join(', ')} er snitt. Spredningen innad i et snitt skjules, så nivå og svingninger er ikke direkte like.`);
-  const ua=units.filter(x=>x.role==='uavklart'); if(ua.length) N.push(`${ua.map(x=>x.short).join(' og ')}: Bergen kommune har ikke publisert en grunnkretsliste, så sonen er vår beste kobling. Satsingsområdet kan være større enn sonen.`);
+  const ua=units.filter(x=>x.role==='uavklart'); if(ua.length) N.push(`${ua.map(x=>x.short).join(' og ')}: Vi har ikke funnet en offisiell grunnkretsliste, så sonen er vår beste kobling. Satsingsområdet kan være større enn sonen.`);
   const av=units.filter(x=>x.role==='avsluttet'); if(av.length) N.push(`${av.map(x=>x.short).join(' og ')} er avsluttede satsinger (2022). Nyere tall viser tiden etter satsingen.`);
   if(units.some(x=>x.k==='49')&&units.some(x=>x.city==='B')) N.push('Fjell, Strømsø og Bergens områder har ulike mål og ulik historie. Tallene viser levekår, ikke effekten av satsingen.');
   if(u==='personer') N.push('Antall forteller mest om hvor store områdene er. For å sammenligne levekår bør du velge en andel.');
@@ -1194,7 +1195,7 @@ function setRegion(id,keep){
   $('#regSub').textContent=nt[id]+' Tidsserier fra Folkehelseinstituttets levekårssoner.'; S.subText=$('#regSub').textContent;
   $('#regTabs').innerHTML=REGS.map(q=>`<button type="button" role="tab" id="tab-${q.id}" aria-selected="${q.id===id}" data-r="${q.id}">${esc(q.label)}<small>${q.zones.length} soner · ${esc(q.cityName)}</small></button>`).join('');
   $('#regTabs').querySelectorAll('button').forEach(b=>{ b.addEventListener('click',()=>{ location.hash=S.view+(b.dataset.r==='stromso'?'':'-'+b.dataset.r); }); b.addEventListener('keydown',e=>{ const i=REGS.findIndex(q=>q.id===S.region); const n=e.key==='ArrowRight'?(i+1)%REGS.length:e.key==='ArrowLeft'?(i+REGS.length-1)%REGS.length:-1; if(n>=0){ e.preventDefault(); location.hash=S.view+(REGS[n].id==='stromso'?'':'-'+REGS[n].id); setTimeout(()=>{ const t=$('#tab-'+REGS[n].id); if(t) t.focus(); },0); } }); });
-  const rn=$('#regNote'); rn.hidden=!r.note&&id!=='bergen'; rn.innerHTML=id==='bergen'?'Bergen kommunes satsingsområder er koblet til SSBs levekårssoner ut fra kommunens kart og befolkningstall. <b>Olsvik, Solheim, Indre Laksevåg og Ytre Arna</b> har støtte i kommunens egne tall. Solheim nord og Indre Laksevåg er slått sammen til ett område hver, men SSB har delt dem i to soner, og de kan vises hver for seg. <b>Slettebakken og Loddefjord</b> mangler offisiell grunnkretsliste og er merket. Har du listen, eller vet du hvor den finnes? '+khLink('Send en e-post til Alex i Strømsø 2030')+'.':esc(r.note);
+  const rn=$('#regNote'); rn.hidden=!r.note&&id!=='bergen'; rn.innerHTML=id==='bergen'?'Bergen kommunes satsingsområder er koblet til SSBs levekårssoner ut fra kommunens kart og befolkningstall. <b>Olsvik, Solheim, Indre Laksevåg og Ytre Arna</b> har støtte i kommunens egne tall. Solheim nord og Indre Laksevåg er slått sammen til ett område hver, men SSB har delt dem i to soner, og de kan vises hver for seg. Vi har ikke funnet noen offisiell grunnkretsliste for <b>Slettebakken og Loddefjord</b>, og de er merket. Har du listen, eller vet du hvor den finnes? '+khLink('Send en e-post til Alex i Strømsø 2030')+'.':esc(r.note);
 }
 function setView(v){
   S.view=v; $('#v-compare').hidden=v!=='sammenlign'; $('#v-profile').hidden=v!=='profil'; $('#v-areas').hidden=v!=='omrader';
@@ -2197,6 +2198,7 @@ const KH_EN = {
     'Sonen mot egen by og hele landet.': 'The zone against its own city and all of Norway.',
     'Trykk på et kort for å åpne tallet i sammenligningen.': 'Select a card to open the figure in the comparison.',
     'Om tallene for området': 'About the figures for this area',
+    'Om tallene for Slettebakken og Loddefjord': 'About the figures for Slettebakken and Loddefjord',
     'Kontakt': 'Contact','Kommentarer, ideer og ønsker tas gjerne imot.': 'Comments, ideas and requests are welcome.',
     'Kontakt meg': 'Contact me',
 
@@ -2218,6 +2220,8 @@ const KH_EN = {
     'har støtte i kommunens egne tall.': 'are supported by the municipality’s own figures.',
     'Solheim nord og Indre Laksevåg er slått sammen til ett område hver, men SSB har delt dem i to soner, og de kan vises hver for seg.': 'Solheim nord and Indre Laksevåg are each combined into one area, but SSB has split each into two zones, which can be shown separately.',
     'Slettebakken og Loddefjord': 'Slettebakken and Loddefjord',
+    'Vi har ikke funnet noen offisiell grunnkretsliste for': 'We have not found an official list of statistical units for',
+    ', og de er merket.': ', and they are marked.',
     'mangler offisiell grunnkretsliste og er merket.': 'have no official list of statistical units and are marked.',
     'Har du listen, eller vet du hvor den finnes?': 'Do you have the list, or know where to find it?',
     'Har du den, eller vet du hvor den finnes?': 'Do you have it, or know where to find it?',
@@ -2384,7 +2388,7 @@ const KH_EN = {
     'Drammens egen inndeling for Strømsø nedenfor Vestfoldbanen. Dekker seks soner.': 'Drammen’s own division for the part of Strømsø below the Vestfold railway line. It covers six zones.',
     'Fjell 2020 var en områdesatsing på Fjell i Drammen. Målområdet er sone 49 (drabantbyen). Sone 48 og 50 er kontekst.': 'Fjell 2020 was an area programme at Fjell in Drammen. The target area is zone 49 (the high-rise estate). Zones 48 and 50 are there for context.',
     'Soner som vises for å sammenligne, men som ikke er satsingsområde.': 'Zones shown for comparison that are not programme areas.',
-    'Bergen kommune har ikke publisert hvilke grunnkretser satsingsområdet består av. Koblingen til SSB-sonen er vår beste vurdering.': 'Bergen municipality has not published which statistical units make up the programme area. The match to the SSB zone is our best judgement.',
+    'Vi har ikke funnet hvilke grunnkretser satsingsområdet består av. Koblingen til SSB-sonen er vår beste vurdering.': 'We have not found which statistical units make up the programme area. The match to the SSB zone is our best judgement.',
     'Et snitt eller en sum regnet ut her, ikke publisert av FHI. Rater vektes etter folketall, antall summeres. Vises bare der alle soner har tall.': 'An average or a sum calculated here, not published by FHI. Rates are weighted by population and numbers are added up. Shown only where all zones have figures.',
     'Hvert tall dekker flere år (3, 5, 7, 10 eller 15) og flyttes ett år av gangen. Punktet står midt i perioden.': 'Each figure covers several years (3, 5, 7, 10 or 15) and moves one year at a time. The point sits in the middle of the period.',
     'Tallet er justert for ulik alders- eller kjønnssammensetning mellom områdene, slik at sonene kan sammenlignes.': 'The figure is adjusted for differences in age or sex between the areas, so that the zones can be compared.',
@@ -2469,7 +2473,7 @@ const KH_EN = {
     [/^(.+) er et snitt av flere LKS-soner\.$/, (m, t) => `${t.list(m[1])} ${t.many(m[1]) ? 'are each an average' : 'is an average'} of several LKS zones.`],
     [/^(.+) er én enkelt sone, mens (.+) er snitt\.$/, (m, t) =>
       `${t.list(m[1])} ${t.many(m[1]) ? 'are single zones' : 'is a single zone'}, while ${t.list(m[2])} ${t.many(m[2]) ? 'are averages' : 'is an average'}.`],
-    [/^(.+): Bergen kommune har ikke publisert en grunnkretsliste, så sonen er vår beste kobling\.$/, (m, t) => `${t.and(m[1])}: Bergen municipality has not published a list of statistical units, so the zone is our best match.`],
+    [/^(.+): Vi har ikke funnet en offisiell grunnkretsliste, så sonen er vår beste kobling\.$/, (m, t) => `${t.and(m[1])}: We have not found an official list of statistical units, so the zone is our best match.`],
     [/^(.+) er avsluttede satsinger \(2022\)\.$/, (m, t) => `${t.and(m[1])} ${t.many(m[1]) ? 'are programmes that ended' : 'is a programme that ended'} in 2022.`],
 
     // «name: figure», «name: indicator», «indicator, choices»
