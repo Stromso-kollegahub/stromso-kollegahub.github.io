@@ -383,7 +383,7 @@
   </details>
 
   <footer>
-    <p>Prosjektoversikt Strømsø 2030 · v0.25 · datasett v0.4.4 · 04.12.2026. Kilder: handlingsplaner og årsrapporter for Strømsø 2030, presentasjoner for politisk styringsgruppe og spørsmål fra folkevalgte. Midtveisevalueringen er forsinket; årsrapport 2025 venter den ferdig første halvår 2026. <button type="button" class="linkbtn loglink" id="logOpen">Endringslogg</button></p>
+    <p>Prosjektoversikt Strømsø 2030 · v0.26 · datasett v0.4.4 · 07.12.2026. Kilder: handlingsplaner og årsrapporter for Strømsø 2030, presentasjoner for politisk styringsgruppe og spørsmål fra folkevalgte. Midtveisevalueringen er fortsatt på vent. <button type="button" class="linkbtn loglink" id="logOpen">Endringslogg</button></p>
   </footer>
 </div>
 
@@ -1061,6 +1061,9 @@ document.addEventListener('click', function(e){
 });
 $('editToggle').addEventListener('click', function(){ state.edit = false; renderAll(); if ($('drawer').open) renderDrawer(); });
 var ENDRINGSLOGG = [
+  {v:'v0.26', dato:'07.12.2026', punkter:[
+    'Bunnteksten er oppdatert: midtveisevalueringen er fortsatt på vent.'
+  ]},
   {v:'v0.25', dato:'04.12.2026', punkter:[
     'Ny fane: Gevinstkart. Kartet viser hvordan tiltakene henger sammen med resultater, evner, effekter, gevinster og samfunnsmålene i handlingsplanen.',
     'Pek på eller trykk på en boks for å se hele kjeden. Satsingene kan foldes ut for å vise underliggende tiltak.',
