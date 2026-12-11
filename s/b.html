@@ -26,7 +26,7 @@ mark{background:#ffe564;color:inherit;border-radius:3px}
 .hvorfor{display:inline-block;background:#cfdfd7;border-radius:6px;padding:0 .4rem;font-size:.9rem}
 .om{background:#cfdfd7;border-radius:14px;padding:.2rem 1rem;margin:.8rem 0 1.2rem}.om ul{list-style:disc;padding-left:1.2rem}.om li{border:0;padding:.1rem 0}
 .tema{border-bottom:2px solid #003963}.tema>summary{font-size:1.25rem;padding:.7rem 0}.tema>summary small{font-weight:400;font-size:.95rem}
-summary{cursor:pointer;min-height:44px;padding-top:.5rem;font-weight:700}blockquote{margin:0;padding:.6rem .8rem;background:#cfdfd7;border-radius:10px;font-size:1rem}
+summary{cursor:pointer;min-height:44px;padding-top:.5rem;font-weight:700}.kildedet>summary{font-size:.9rem;font-weight:400;min-height:0;padding:.15rem 0;color:#4f5a60;text-decoration:underline}.kildedet{margin-top:.2rem}.kildedet blockquote{margin:.3rem 0 .2rem;font-size:.95rem}blockquote{margin:0;padding:.6rem .8rem;background:#cfdfd7;border-radius:10px;font-size:1rem}
 .paarad{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.4rem}.paakart{font-size:.95rem;padding:.2rem .8rem}
 .scene{position:relative;border:2px solid #003963;border-radius:14px;overflow:hidden;background:#e8ecee}
 .kart{position:relative;overflow:hidden;height:min(68vh,40rem);min-height:26rem;touch-action:none;cursor:grab;user-select:none}
@@ -393,7 +393,7 @@ function tegnHint(){
  for(const b of document.querySelectorAll('.hint button'))b.remove();
  for(const [no,en] of HINT){const b=document.createElement('button');b.type='button';b.textContent=L(no,en);b.onclick=()=>{$('#sok').value=b.textContent;tegn()};$('.hint').append(b)}
 }
-const kilde=f=>'<div class="tag">'+e(L(f.kilde,KILDE[f.kilde]||f.kilde))+(f.side?', '+e(sideTekst(f.side)):'')+(f.tid?' · '+L('Tidsramme: ','Time frame: ')+L(f.tid[0],f.tid[1]):'')+(f.av?' · '+L(f.av,AV[f.av]):'')+'</div>'+(f.sitat?'<details><summary>'+L('Se kilden','See the source (in Norwegian)')+'</summary><blockquote lang="nb-NO">'+e(f.sitat)+'</blockquote></details>':'');
+const kilde=f=>'<div class="tag">'+e(L(f.kilde,KILDE[f.kilde]||f.kilde))+(f.side?', '+e(sideTekst(f.side)):'')+(f.tid?' · '+L('Tidsramme: ','Time frame: ')+L(f.tid[0],f.tid[1]):'')+(f.av?' · '+L(f.av,AV[f.av]):'')+'</div>'+'<details class="kildedet"><summary>'+L('Se kilden','See the source')+'</summary>'+(f.sitat?'<blockquote lang="nb-NO">'+e(f.sitat)+'</blockquote>':'<blockquote>'+e(L(f.kilde,KILDE[f.kilde]||f.kilde))+(f.side?', '+e(sideTekst(f.side)):'')+'. '+L('Utdrag fra rapporten er ikke lagt inn ennå.','Excerpt from the report has not been added yet.')+'</blockquote>')+'</details>';
 function tegn(){
  for(const b of $('.dorer').children)b.setAttribute('aria-pressed',tema===b.dataset.tema);
  for(const b of $('.dorer').children){const t=b.dataset.tema;b.innerHTML=(t?temaNavn(t):L('Alle forslag','All suggestions'))+'<small>'+antallTekst(F.filter(f=>!t||f.tema===t).length)+'</small>'}
