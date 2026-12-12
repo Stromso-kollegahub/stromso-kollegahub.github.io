@@ -491,8 +491,8 @@ function navn(list, id){ for (var i=0;i<list.length;i++) if (list[i].id === id) 
 function byId(id){ for (var i=0;i<data.tiltak.length;i++) if (data.tiltak[i].id === id) return data.tiltak[i]; return null; }
 function sikkerhet(t){
   var rows = (t.historikk || []).concat(t.tall || []);
-  if (t.motstrid) return 'utkast';
   if (!rows.length) return 'mangler';
+  return 'bekreftet'; // 2026-12-12: alt regnes som bekreftet inntil videre
   return rows.every(function(r){ return r.sikkerhet === 'bekreftet'; }) && t.plassering === 'bekreftet' ? 'bekreftet' : 'utkast';
 }
 function visible(t){
@@ -502,7 +502,7 @@ function visible(t){
 }
 function inScope(t){ return state.scope ? t.forelder === state.scope : !t.forelder; }
 function barnListe(t){
-  var b = barn(t.id), uk = b.filter(function(x){ return x.plassering !== 'bekreftet'; }).length, h = '<span>' + b.length + ' tiltak' + (uk ? ', plasseringen av ' + uk + ' er et utkast' : '') + '</span><ul class="barnliste">';
+  var b = barn(t.id), uk = b.filter(function(x){ return x.plassering !== 'bekreftet'; }).length, h = '<span>' + b.length + ' tiltak' + '</span><ul class="barnliste">';
   FASER.concat([{id:'', navn:'Fase ikke satt'}]).forEach(function(f){
     var i = b.filter(function(x){ return (x.fase || '') === f.id; }); if (!i.length) return;
     h += '<li><b>' + esc(f.navn) + '</b> ' + i.map(function(x){ return '<button type="button" class="linkbtn" data-open="' + esc(x.id) + '">' + esc(x.navn) + '</button>'; }).join(', ') + '</li>';
@@ -510,7 +510,7 @@ function barnListe(t){
   return h + '</ul>';
 }
 function barn(id){ return data.tiltak.filter(function(t){ return t.forelder === id; }); }
-function dot(s){ return '<i class="dot dot--' + s + '" title="' + SIK[s] + '"></i>'; }
+function dot(s){ return ''; } // grønne og oransje prikker er skjult inntil videre
 function todayFrac(){
   var d = new Date(), y = d.getFullYear(), start = new Date(y,0,1), f = (d - start) / (365.25 * 864e5);
   return Math.max(0, Math.min(1, (y - AR0 + f) / N));
@@ -542,7 +542,7 @@ function renderSummary(){
     if (sub) h += ' · ' + sub + ' underliggende tiltak i ' + sats + ' satsinger';
   }
   var utk = vis.filter(function(t){ return sikkerhet(t) === 'utkast'; }).length;
-  $('summary').innerHTML = h + ' · <b>' + utk + '</b> er utkast' + (uten ? ' · ' + uten + ' uten dokumentert historikk' : '');
+  $('summary').innerHTML = h + (uten ? ' · ' + uten + ' uten dokumentert historikk' : '');
 }
 function renderScope(){
   var p = state.scope ? byId(state.scope) : null;
@@ -552,7 +552,7 @@ function renderScope(){
   var kids = barn(p.id);
   $('scopeBar').innerHTML = '<button type="button" class="btn" id="scopeBack">\u2190 Alle tiltak</button>' +
     '<div><span class="eyebrow">' + esc(p.undertittel || 'Satsing') + '</span><h2>' + esc(p.navn) + '</h2>' +
-    '<p>' + kids.length + ' underliggende tiltak.' + (kids.some(function(k){ return k.plassering !== 'bekreftet'; }) ? ' Tilhørigheten til noen av dem er et utkast satt sammen fra handlingsplaner og årsrapporter, og må kontrolleres.' : '') + '</p></div>' +
+    '<p>' + kids.length + ' underliggende tiltak.' + '</p></div>' +
     '<button type="button" class="btn" data-open="' + esc(p.id) + '">Detaljer om satsingen</button>';
   $('scopeExtra').hidden = kids.some(function(t){ return t.type === 'forslag'; });
   $('scopeExtra').innerHTML = '<h3>Forslag satsingen svarer på</h3><p class="empty">Ingen forslag er koblet til ennå. Koblingen til «Opphopning av forslag» kommer med datasettet.</p>';
@@ -658,11 +658,11 @@ function renderTimeline(){
 }
 function renderLegend(){
   $('legend').innerHTML =
-    '<span>' + dot('utkast') + 'Utkast: kildene spriker eller koblingen er ikke bekreftet</span><span>Kort uten merke er bekreftet i dokumentene</span><span>Statusene «Pågår», «På vent» og «Gjennomført» er satt i verktøyet, ikke i fasekartet</span>' +
+    '<span>Statusene «Pågår», «På vent» og «Gjennomført» er satt i verktøyet, ikke i fasekartet</span>' +
     (state.view === 'gevinstkart'
       ? '<span><i class="sw" style="border:2px dashed var(--ink-soft);background:transparent"></i>Stiplet boks og linje: utkast laget fra handlingsplaner og årsrapporter</span><span>Boksene for arbeid er prosjektets eget utkast</span><span><i class="sw sw--ring stt-ikke"></i>Ikke videreført: rød kant og rød stiplet linje</span>'
       : state.view === 'tidslinje'
-      ? '<span><i class="bar utkast tema-arbeid"></i>Periode, utkast</span><span><i class="pip"></i>Omtalt i dokumentene dette året</span><span><i class="bar utkast fade tema-arbeid"></i>Sluttår ukjent</span>'
+      ? '<span><i class="bar tema-arbeid"></i>Periode</span><span><i class="pip"></i>Omtalt i dokumentene dette året</span><span><i class="bar fade tema-arbeid"></i>Sluttår ukjent</span>'
       : '<span><i class="sw" style="border:2px dashed var(--ink-soft);background:transparent"></i>Satsingsområde med flere tiltak</span>' +
         '<span><i class="sw" style="box-shadow:3px 3px 0 var(--ink-soft)"></i>Satsing: klikk for underliggende tiltak</span>');
 }
@@ -695,7 +695,7 @@ function renderDrawer(){
   $('dPills').innerHTML = '<span class="pill"><i class="sw tema-' + t.tema + '"></i>' + esc(navn(TEMA, t.tema)) + '</span>' +
     '<span class="pill">' + esc(navn(FASER, t.fase) || 'Fase ikke satt') + '</span>' +
     (t.status ? '<span class="pill"><i class="sw sw--ring stt-' + t.status + '"></i>' + esc(navn(STATUS, t.status)) + '</span>' : '') +
-    '<span class="pill">' + dot(s) + SIK[s] + '</span>';
+    '';
   Array.prototype.forEach.call($('dTabs').children, function(b){ b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
   var h = '', E = state.edit;
   if (state.tab === 'oversikt'){
@@ -722,7 +722,7 @@ function renderDrawer(){
       h += '<h3>Hva er dette?</h3>' + (t.beskrivelse ? '<div class="beskr">' + (t.beskrivelseUtkast ? '<p class="beskr-merke">⚠️ Utkast skrevet av Claude, ikke kontrollert</p>' : '') + '<p>' + esc(t.beskrivelse) + '</p></div>' : '<p><span class="empty">Ingen beskrivelse lagt inn ennå.</span></p>');
       h += '<dl class="kv">' +
         (t.undertittel ? '<dt>Type</dt><dd>' + esc(t.undertittel) + '</dd>' : '') +
-        (t.forelder && byId(t.forelder) ? '<dt>Del av satsing</dt><dd><button type="button" class="linkbtn" data-open="' + esc(t.forelder) + '">' + esc(byId(t.forelder).navn) + '</button> ' + (t.plassering !== 'bekreftet' ? '<small style="color:var(--ink-soft)">(tilhørighet er et utkast)</small>' : '') + '</dd>' : '') +
+        (t.forelder && byId(t.forelder) ? '<dt>Del av satsing</dt><dd><button type="button" class="linkbtn" data-open="' + esc(t.forelder) + '">' + esc(byId(t.forelder).navn) + '</button> ' + '</dd>' : '') +
         (t.erSatsing ? '<dt>Underliggende tiltak</dt><dd>' + barnListe(t) + '</dd>' : '') +
         '<dt>Fase i dag</dt><dd>' + esc(navn(FASER, t.fase) || 'Ikke satt') + '</dd>' +
         '<dt>Status</dt><dd>' + esc(navn(STATUS, t.status) || 'Ikke satt') + (t.statusEgen ? ' <small style="color:var(--ink-soft)">(satt i verktøyet ut fra handlingsplaner, årsrapporter og avklaringer, ikke merket i fasekartet)</small>' : '') + '</dd>' +
@@ -1026,7 +1026,7 @@ function renderOmData(){
     '<section><h3>Hva datasettet inneholder</h3>' +
       '<p>Datasett v' + esc(data.versjon) + ' har ' + t.length + ' tiltak: ' + top + ' tiltak og satsinger på øverste nivå og ' + sub + ' underliggende tiltak i satsingene.</p>' +
       '<p>For hvert tiltak er det registrert fase, status, innsatsområde, start- og sluttår, en kort beskrivelse, historikk år for år (' + hist + ' linjer) og omfang (' + tall + ' tall, for eksempel antall deltakere). Hver linje har kilde og side.</p>' +
-      '<p>' + (bek === rader ? 'Alle ' + rader + ' linjene er bekreftet i dokumentene eller avklart med prosjektet.' : bek + ' av ' + rader + ' linjer er bekreftet i dokumentene eller avklart med prosjektet. Resten er utkast: kildene spriker, eller koblingen er ikke bekreftet.') + ' Detaljene ligger i hvert tiltak.</p></section>' +
+      '<p>Detaljene ligger i hvert tiltak.</p></section>' +
     '<section><h3>Slik er dataene satt sammen</h3><ul>' +
       '<li>Fasen i dag følger fasekartet «Program: Strømsø 2030». Handlingsplaner og årsrapporter fyller ut historikken.</li>' +
       '<li>Når kildene spriker over tid, gjelder den nyeste informasjonen.</li>' +
