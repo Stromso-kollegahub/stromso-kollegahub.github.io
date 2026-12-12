@@ -1,4 +1,4 @@
-<!doctype html><html data-theme="light" lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html data-theme="light" lang="nb"><head><meta charset="utf-8"><meta name="color-scheme" content="only light"><style>:root{color-scheme:only light!important}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forslagssamling for Strømsø</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../open/ikon/ikon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../open/ikon/ikon-192.png" sizes="192x192" type="image/png">
 <link rel="stylesheet" href="../open/fonter/fonter.css"><style>
@@ -46,6 +46,11 @@ summary{cursor:pointer;min-height:44px;padding-top:.5rem;font-weight:700}.kilded
 .knapper{display:flex;flex-direction:column;gap:.3rem}
 #kortliste{overflow:auto;padding:0 1rem}#kortliste li{animation:inn .3s ease-out both;animation-delay:calc(var(--i)*60ms + .15s)}
 #kortliste li.her{background:#ffe564;border-radius:10px;padding-left:.6rem;padding-right:.6rem}
+.smal{display:none}
+/* On a phone the suggestions take the whole screen, and everything scrolls together. */
+@media(max-width:51.99rem){#kort{position:fixed;inset:0;z-index:20;display:block;height:auto;overflow:auto;overscroll-behavior:contain;border-radius:0;box-shadow:none}
+#kort .hode{position:sticky;top:0;z-index:1;background:#fff;flex-direction:column-reverse;align-items:flex-start;gap:.5rem}#kort .knapper{flex-direction:row}#kort #kortliste{overflow:visible}
+.bred{display:none}.smal{display:inline}html:has(#kort:not([hidden])){overflow:hidden}}
 @media(min-width:52rem){#kort{top:0;left:auto;width:24rem;height:auto;border-top:0;border-left:6px solid #a30050;border-radius:0;animation-name:side}
 }
 @keyframes opp{from{transform:translateY(100%)}}@keyframes side{from{transform:translateX(100%)}}@keyframes inn{from{opacity:0;transform:translateY(12px)}}
@@ -92,7 +97,7 @@ summary{cursor:pointer;min-height:44px;padding-top:.5rem;font-weight:700}.kilded
 <div class="kart" role="group" aria-label="Kart over steder med forslag" tabindex="0"><div class="lag"><div class="fliser"></div><svg aria-hidden="true"></svg><button type="button" class="navn" data-id="stromso_torg" aria-pressed="false">Strømsø torg</button><button type="button" class="navn" data-id="tollbugata_handel" aria-pressed="false">Handelsgata</button><button type="button" class="navn" data-id="tollbugata_bygata" aria-pressed="false">Bygata</button><button type="button" class="navn" data-id="tollbugata_historisk" aria-pressed="false">Historiske gata</button><button type="button" class="navn" data-id="bolgeplassen" aria-pressed="false">Bølgeplassen</button><button type="button" class="navn" data-id="kirke" aria-pressed="false">Strømsø kirke</button><button type="button" class="navn" data-id="doktorhanstein" aria-pressed="false">Dr. Hansteins gate</button><button type="button" class="navn" data-id="elvepromenaden" aria-pressed="false">Elvepromenaden</button><button type="button" class="navn" data-id="gyldenlove" aria-pressed="false">Gyldenløves plass</button><button type="button" class="navn" data-id="tangensporet" aria-pressed="false">Tangensporet</button><button type="button" class="navn" data-id="bruparken" aria-pressed="false">Bruparken</button><button type="button" class="navn" data-id="madswiels" aria-pressed="false">Mads Wiels plass</button><button type="button" class="navn" data-id="kaiene" aria-pressed="false">Kaiene</button></div></div>
 <div class="zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="0.5" aria-label="Zoom inn / Zoom in">+</button><button type="button" data-zoom="-0.5" aria-label="Zoom ut / Zoom out">−</button></div>
 <div class="kreditt">© <a href="https://www.kartverket.no" target="_blank" rel="noopener noreferrer">Kartverket</a></div>
-<aside id="kort" hidden aria-labelledby="kortnavn"><div class="hode"><div><h2 id="kortnavn"></h2><div class="tag" id="kortantall"></div></div><div class="knapper"><button type="button" id="lukk"><span lang="nb">Lukk</span><span lang="en">Close</span></button><button type="button" class="tilbake" hidden><span lang="nb">← Lista</span><span lang="en">← List</span></button></div></div><ul id="kortliste"></ul><div class="her-ide"><b><span lang="nb">Hva vil du endre her?</span><span lang="en">What would you change here?</span></b><a class="knapp" href="https://www.drammen.kommune.no/om-kommunen/organisasjon-administrasjon/prosjekter/omradesatsing/stromso-2030/innspill/" target="_blank" rel="noopener noreferrer"><span lang="nb">Send inn din idé</span><span lang="en">Send in your idea</span></a></div></aside>
+<aside id="kort" hidden aria-labelledby="kortnavn"><div class="hode"><div><h2 id="kortnavn"></h2><div class="tag" id="kortantall"></div></div><div class="knapper"><button type="button" id="lukk"><span class="bred"><span lang="nb">Lukk</span><span lang="en">Close</span></span><span class="smal"><span lang="nb">← Kartet</span><span lang="en">← Map</span></span></button><button type="button" class="tilbake" hidden><span lang="nb">← Lista</span><span lang="en">← List</span></button></div></div><ul id="kortliste"></ul><div class="her-ide"><b><span lang="nb">Hva vil du endre her?</span><span lang="en">What would you change here?</span></b><a class="knapp" href="https://www.drammen.kommune.no/om-kommunen/organisasjon-administrasjon/prosjekter/omradesatsing/stromso-2030/innspill/" target="_blank" rel="noopener noreferrer"><span lang="nb">Send inn din idé</span><span lang="en">Send in your idea</span></a></div></aside>
 </div>
 <p><span lang="nb">Dette kartet viser bare forslag knyttet til et sted.</span><span lang="en">This map only shows suggestions tied to a place.</span> <button type="button" class="lenke" id="alle"><span lang="nb">Se alle forslagene</span><span lang="en">See all the suggestions</span></button></p>
 <h2><span lang="nb">Alle steder</span><span lang="en">All places</span></h2><ul class="steder"></ul>
@@ -418,19 +423,22 @@ function velg(id,fra){
  const s=S.find(x=>x.id===id);valgt=s?id:'';
  document.querySelectorAll('.navn,.steder button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===valgt));
  const k=$('#kort');
- if(!s){karte.marker('');k.hidden=true;kom?.focus({preventScroll:true});return}
+ if(!s){karte.marker('');k.hidden=true;kom?.focus({preventScroll:true});if(history.state?.kort)history.back();return}
  kom=fra;
  $('#kortnavn').textContent=s.navn;$('#kortantall').textContent=antallTekst(s.forslag.length)+L(' her',' here');
  $('#kortliste').innerHTML=s.forslag.map((n,i)=>'<li data-i="'+n+'" style="--i:'+Math.min(i,8)+'">'+e(tekst(F[n]))+kilde(F[n])+'</li>').join('');
- k.hidden=true;void k.offsetWidth;k.hidden=false;$('#kortliste').scrollTop=0;
+ k.hidden=true;void k.offsetWidth;k.hidden=false;k.scrollTop=$('#kortliste').scrollTop=0;
  $('.scene').scrollIntoView({block:'nearest'});
  // The whole area or street is framed in the part of the map the card leaves free.
  const bred=matchMedia('(min-width:52rem)').matches;
- karte.vis_sted(id,bred?k.offsetWidth:0,bred?0:k.offsetHeight);
+ karte.vis_sted(id,bred?k.offsetWidth:0,0);
+ // The phone's own back button closes the full-screen card instead of leaving the page.
+ if(!bred&&!history.state?.kort){history.scrollRestoration='manual';history.pushState({kort:1},'')}
  $('#lukk').focus({preventScroll:true});
 }
 $('.steder').onclick=x=>{const b=x.target.closest('button');if(b)velg(valgt===b.dataset.id?'':b.dataset.id,b)};
 $('#lukk').onclick=()=>velg('');
+addEventListener('popstate',()=>{if(valgt&&!history.state?.kort)velg('')});
 document.addEventListener('keydown',x=>{if(x.key==='Escape'&&valgt)velg('')});
 function vis(kart){$('#kartvisning').hidden=!kart;$('#listevisning').hidden=kart;$('#tK').setAttribute('aria-pressed',kart);$('#tL').setAttribute('aria-pressed',!kart);if(kart)karte.vis()}
 function visTilbake(){for(const b of document.querySelectorAll('.tilbake'))b.hidden=!retur}
@@ -438,7 +446,7 @@ function tilbake(){const r=retur;retur=null;visTilbake();velg('');vis(false);if(
 for(const b of document.querySelectorAll('.tilbake'))b.onclick=tilbake;
 $('#liste').onclick=x=>{const b=x.target.closest('button[data-sted]');if(!b)return;
  retur={y:scrollY,knapp:b};visTilbake();vis(true);velg(b.dataset.sted,document.querySelector('.navn[data-id="'+b.dataset.sted+'"]'));
- const li=$('#kortliste li[data-i="'+b.dataset.i+'"]');if(li){li.classList.add('her');li.parentNode.scrollTop=li.offsetTop-li.parentNode.offsetTop}};
+ const li=$('#kortliste li[data-i="'+b.dataset.i+'"]');if(li){li.classList.add('her');const smal=!matchMedia('(min-width:52rem)').matches,r=smal?$('#kort'):li.parentNode;r.scrollTop+=li.getBoundingClientRect().top-r.getBoundingClientRect().top-(smal?$('.hode').offsetHeight:0)}};
 $('#tL').onclick=()=>{if(retur)tilbake();else vis(false)};$('#tK').onclick=()=>{retur=null;visTilbake();vis(true)};
 $('#alle').onclick=()=>{retur=null;visTilbake();velg('');vis(false);scrollTo(0,0)};
 $('#sok').oninput=tegn;
