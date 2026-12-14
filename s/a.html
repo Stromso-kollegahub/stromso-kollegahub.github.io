@@ -305,13 +305,6 @@ details summary{min-height:44px;padding:11px 0}
 .f-status{margin:8px 0 0;font-weight:600;color:var(--fjord)}
 .f-adresse{margin-top:4px}
 .f-adresse input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
-#v-folk:fullscreen{background:var(--bg);padding:24px;overflow:auto}
-#v-folk:fullscreen .f-valg{order:2}
-#v-folk:fullscreen .ctrl,#v-folk:fullscreen .f-modus,#v-folk:fullscreen .f-om{display:none}
-#v-folk:fullscreen .f-side canvas{max-width:calc(60vh * 4 / 3);margin:0 auto}
-#v-folk:fullscreen .f-side{text-align:center}
-#v-folk:fullscreen .f-stort,#v-folk:fullscreen .f-hundre{font-size:calc(44px*var(--ts))}
-#v-folk:fullscreen .f-hva,#v-folk:fullscreen .f-forskjell,#v-folk:fullscreen h2{font-size:calc(22px*var(--ts))}
 .f-ro{margin:10px 0 0;color:var(--ink);font-weight:600}
 /* design pass: the heading is read first, so it is set plain and bold, not heavy and tight */
 .f-hundre{font-weight:700;letter-spacing:.005em;line-height:1.2}
@@ -1492,7 +1485,6 @@ const KH_FOLK_ORD = (() => {
     pause: ['Pause', 'Pause'], resume: ['Start bevegelsen', 'Start movement'],
     calm: ['Enheten din ber om mindre bevegelse, så figurene står stille til du starter dem.', 'Your device asks for less motion, so the characters stand still until you start them.'],
     guide: ['Vis veiledning', 'Show the guide'],
-    full: ['Vis stort', 'Show large'], leave: ['Avslutt stor visning', 'Leave large view'],
     link: ['Kopier lenke', 'Copy link'], copied: ['Lenken er kopiert', 'The link is copied'], byHand: ['Kopier adressen herfra', 'Copy the address from here'],
     press: ['Trykk «Vis hvor mange».', 'Press «Show how many».'], none: ['Tallet vises ikke for dette området og perioden.', 'The figure is not shown for this area and period.'],
     counted: ['Med i tallet', 'In the number'], others: ['Ikke med i tallet', 'Not in the number'],
@@ -1651,7 +1643,7 @@ const KH_FOLK_VEILEDNING = (() => {
     { target: '#fMerk', title: ['Tell dem!', 'Count them!'],
       text: ['Trykk «Vis hvor mange». Figurene stiller seg opp, og de som er med i tallet blir rosa.', 'Press «Show how many». The characters line up, and those in the number turn rose.'] },
     { target: '.f-knapper', title: ['Vis det frem', 'Show it to others'],
-      text: ['«Vis stort» fyller skjermen. «Kopier lenke» gir en adresse med valgene dine.', '«Show large» fills the screen. «Copy link» gives an address with your choices.'] },
+      text: ['«Kopier lenke» gir en adresse med valgene dine.', '«Copy link» gives an address with your choices.'] },
   ];
   const words = {
     next: ['Neste', 'Next'], back: ['Tilbake', 'Back'], skip: ['Hopp over', 'Skip'], done: ['Ferdig', 'Done'],
@@ -1894,8 +1886,6 @@ const khFolk = (() => {
       el('#fAdresse').select();
     }
   }
-  const large = () => document.fullscreenElement === root;
-  const largeButton = () => { el('#fStort').textContent = W.text(large() ? 'leave' : 'full', lang()); };
 
   function build() {
     const side = '<section class="card f-side"><h2 class="f-tittel"></h2><p class="f-hundre"></p><canvas width="200" height="150" role="img"></canvas><p class="f-stort"></p><p class="f-hva"></p><p class="f-forskjell"></p></section>';
@@ -1904,7 +1894,7 @@ const khFolk = (() => {
       <div class="ctrl"><div class="field f-bred"><label for="fInd"></label><select id="fInd"></select></div><div id="fValg"></div></div>
       <div class="seg f-modus" role="group">${['years', 'city', 'areas'].map(m => `<button type="button" data-mode="${m}"></button>`).join('')}</div>
       <div class="ctrl f-omrader">${['fA', 'fP', 'fB', 'fQ'].map(menu).join('')}<label class="sw f-land" hidden><input type="checkbox" id="fLand"><span></span></label></div>
-      <div class="f-knapper">${['fMerk', 'fPause', 'fStort', 'fLenke', 'fVeil'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
+      <div class="f-knapper">${['fMerk', 'fPause', 'fLenke', 'fVeil'].map(id => `<button type="button" class="f-knapp" id="${id}"></button>`).join('')}</div>
       <p class="f-ro" id="fRo"></p>
       <div class="f-nokkel" id="fNokkel"></div>
       <p class="f-status" id="fStatus" role="status"></p>
@@ -1931,9 +1921,6 @@ const khFolk = (() => {
     });
     el('#fLenke').addEventListener('click', copy);
     el('#fVeil').addEventListener('click', () => KH_FOLK_VEILEDNING.open());
-    el('#fStort').hidden = !(document.fullscreenEnabled && root.requestFullscreen);
-    el('#fStort').addEventListener('click', () => (large() ? document.exitFullscreen() : root.requestFullscreen()));
-    document.addEventListener('fullscreenchange', largeButton);
     // an address shown for old choices goes when they change
     el('.f-valg').addEventListener('change', e => { if (e.target.id !== 'fAdresse') forget(); });
     el('.f-modus').addEventListener('click', forget);
@@ -1996,7 +1983,6 @@ const khFolk = (() => {
     el('#fLenke').textContent = W.text('link', l);
     el('#fVeil').textContent = W.text('guide', l);
     el('label[for="fAdresse"]').textContent = W.text('byHand', l);
-    largeButton();
   }
 
   function words() {
