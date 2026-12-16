@@ -1,5 +1,6 @@
 <!doctype html><html data-theme="light" lang="nb"><head><meta charset=utf8><meta name="color-scheme" content="only light"><style>:root{color-scheme:only light!important}</style><meta name="darkreader-lock"><meta name=color-scheme content=light><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="../open/ikon/ikon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../open/ikon/ikon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../open/ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../open/ikon/ikon-180.png"><meta name="robots" content="noindex,nofollow"></head><body><div role="navigation" aria-label="Kollegahub"><a href="../index.html" style="display:block;padding:10px 16px;font:700 15px 'Drammen','Source Sans 3','Segoe UI',system-ui,sans-serif;color:#003963;background:#cfdfd7;text-decoration:none">← Kollegahub</a></div>
 <title>Prosjektoversikt Strømsø 2030</title>
+<meta name="claude:search" content="Norwegian project overview for the Strømsø 2030 area programme. Shows each initiative as a phase board, a timeline and a draft benefits map, with a detail panel and a short guided tour.">
 <link rel="stylesheet" href="../open/fonter/fonter.css">
 <style>
   /* Layout: logo og toppbånd som i de andre Strømsø-verktøyene; under det én verktøylinje
@@ -328,6 +329,84 @@
   .gk-maal span{font-size:.86rem; opacity:.92;}
   .gk-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.8rem; color:var(--ink-soft); margin-top:10px;}
   @media (max-width: 700px){ .gk-inner{min-width:1060px;} .gk-row, .gk-foot{column-gap:30px;} }
+  /* ---------- Ryddet oppsett, desember 2026 ---------- */
+  .wrap .card, .wrap .gk-n, .wrap .group, .wrap .tl, .wrap .gk, .wrap .om-data, .wrap .scopebar, .wrap .unplaced, .wrap .note, .wrap .editbar, .wrap .bar, .gk-utkast, .drawer .callout, .drawer .beskr{border-radius:0!important;}
+  .btn{border-radius:999px;}
+  .flow{margin-bottom:10px;}
+  html{scrollbar-gutter:stable;}
+  .flow .brand{width:30%; margin-left:calc((100% - 100vw) / 2 - 7.5cqw); margin-right:max(0px, calc((100vw - 100cqw) / 2 - 22.5cqw));}
+  .wave{--t:calc(30cqw * 9 / 1300); justify-content:flex-end; padding:0 0 calc(var(--t) * 3 + 10px) clamp(0px, calc(22.5cqw - (100vw - 100cqw) / 2), 12px);}
+  .wave::before{left:calc(var(--t) * -0.5 - max(0px, (100vw - 100cqw) / 2 - 22.5cqw));}
+  .toolbar{gap:10px 12px; margin:0;}
+  .toolbar .seg{border:2px solid var(--accent); border-radius:999px;}
+  .seg button{border-radius:999px; min-height:44px; padding:0 22px; font-size:1rem;}
+  .knapp{min-height:44px; padding:0 20px; border:2px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink); font-weight:700; cursor:pointer;}
+  .knapp:hover, .knapp[aria-expanded="true"]{border-color:var(--accent);}
+  .knapp--hjelp{margin-left:auto; border-color:var(--accent);}
+  .toolbar .filtergroup{display:none;}
+  .toolbar.open .filtergroup{display:flex; flex-basis:100%;}
+  .filtergroup b{min-width:110px;}
+  .flow-tools .summary{margin:8px 0 0;}
+  .flow-tools .legend{margin:10px 0 0;}
+  .flow-under{min-height:3.4em;}  /* fast plass, så knappene ikke flytter seg */
+  /* Fasetavlen */
+  .board{display:flex; align-items:flex-start; gap:12px;}
+  .board > .col{flex:1; min-width:0;}
+  .board > .col--to{flex:1.7;}
+  .board > .col--tom{flex:0 0 112px;}
+  .board > .col:first-child{padding-right:0; border-right:0;}
+  .col h2{min-height:52px; border-bottom:2px solid var(--accent);}
+  .col--tom h2{font-size:.86rem;}
+  .col--tom > .empty{display:none;}
+  .card .st{display:block; font-size:.8rem; font-weight:700;}
+  .vent-rad{margin-top:28px;}
+  .vent-rad h2{margin:0 0 10px; font-size:1rem; padding-bottom:6px; border-bottom:2px dashed var(--stt-vent);}
+  .vent-rad h2 span{font-weight:400; margin-left:6px;}
+  .vent-rad .cards{display:flex; flex-wrap:wrap; gap:12px;}
+  .vent-rad .card{width:260px; max-width:100%;}
+  /* Gevinstkartet: samme logo og samme plass, bare uten pilen */
+  .flow--gk .wave::before, .flow--gk .wave::after{display:none;}
+  /* Sidepanelet */
+  .drawer-head h2{font-size:1.5rem;}
+  .tabs{overflow-y:hidden; gap:4px;}
+  .meta1{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center;}
+  .meta1 > span{display:inline-flex; align-items:center; gap:6px;}
+  .panel h3.stor{font-size:1.1rem; text-transform:none; letter-spacing:0; color:var(--ink); margin-top:10px;}
+  .panel p.intro1{font-size:1.15rem; line-height:1.5;}
+  .panel p.fot{font-size:.84rem; color:var(--ink-soft);}
+  .hist.strek{position:relative; padding-left:30px; gap:0;}
+  .hist.strek::before{content:''; position:absolute; left:8px; top:6px; bottom:14px; width:4px; background:var(--ribbon);}
+  .hist.strek::after{content:''; position:absolute; left:1px; bottom:0; border:9px solid transparent; border-top:14px solid var(--ribbon); border-bottom:0;}
+  .hist.strek li{display:block; position:relative; padding-bottom:18px;}
+  .hist.strek li > span{display:block;}
+  .hist.strek li > span.src{display:flex;}
+  .hist.strek li::before{content:''; position:absolute; left:-28px; top:4px; width:10px; height:10px; border:3px solid var(--ribbon); border-radius:50%; background:var(--panel);}
+  .hist.strek li:last-child::before{background:var(--ribbon);}
+  /* Omvisningen «Hvordan leser jeg dette?» */
+  .tur{border:0; padding:0; margin:0; width:100vw; height:100%; max-width:100vw; max-height:100%; background:transparent; color:var(--ink); overflow:hidden;}
+  .tur::backdrop{background:transparent;}
+  .tur-hull{position:fixed; box-shadow:0 0 0 200vmax rgba(0,30,55,.6); outline:3px solid var(--ribbon); pointer-events:none;}
+  .tur-kort{position:fixed; width:min(380px, calc(100vw - 24px)); background:var(--panel); padding:18px 20px; box-shadow:0 8px 30px rgba(0,0,0,.3);}
+  .tur-kort h2{margin:0 0 8px; font-size:1.2rem;}
+  .tur-kort p{margin:0 0 14px; font-size:1rem; line-height:1.5;}
+  .tur-rad{display:flex; gap:8px; align-items:center;}
+  .tur-rad small{margin-right:auto; color:var(--ink-soft);}
+  .tur-rad .knapp{padding:0 16px;}
+  .tur-rad .knapp--frem{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
+  @media (max-width: 1000px){
+    .flow .brand{width:min(520px, 100%); margin-left:0; margin-right:0;}
+    .flow-under{min-height:0;}
+    .wave{padding:12px 0 0;}
+    .board{flex-direction:column; align-items:stretch;}
+    .board > .col, .board > .col--to, .board > .col--tom{flex:none;}
+    .col h2{min-height:0;}
+    }
+  .card .tag{text-transform:none; border:0; padding:0;}
+  .wrap .gk-head > div, .wrap .gk-maal{border-radius:0;}
+  @media (max-width: 1000px){ .board > .col:first-child{border-bottom:0; padding-bottom:0;} }
+  @media (max-width: 480px){ .toolbar .seg{display:flex; width:100%;} .toolbar .seg button{flex:1 1 auto; padding:0 8px; font-size:.86rem;} }
+  .gk-head, .gk-row.gk-head{border-bottom:0;}
+  .wrap .gk-head > div{background:transparent; color:var(--ink); border:0; border-bottom:2px solid var(--accent); padding:8px 2px 6px; text-align:left; justify-content:flex-start; font-weight:700; font-size:.98rem;}
 </style>
 
 <div class="wrap" lang="nb" role="main">
@@ -354,16 +433,19 @@
       <button type="button" role="tab" id="tabTl" data-view="tidslinje" aria-selected="false">Tidslinje</button>
       <button type="button" role="tab" id="tabGk" data-view="gevinstkart" aria-selected="false">Gevinstkart <span class="tabtag">Utkast</span></button>
     </div>
+    <button type="button" class="knapp" id="filterBtn" aria-expanded="false">Filtrer ▾</button>
+    <button type="button" class="knapp knapp--hjelp" id="helpBtn">Hvordan leser jeg dette?</button>
     <div class="filtergroup" id="temaFilter" role="group" aria-label="Filtrer på innsatsområde"><b>Innsatsområde</b></div>
     <div class="filtergroup" id="statusFilter" role="group" aria-label="Filtrer på status"><b>Status</b></div>
   </div>
-  <p class="summary" id="summary" aria-live="polite"></p>
-  <div class="legend" id="legend"></div>
+  <div class="flow-under"><p class="summary" id="summary" aria-live="polite"></p>
+  <div class="legend" id="legend"></div></div>
   </div></div></div>
 
   <section id="viewBoard" aria-labelledby="tabBoard">
     <div class="unplaced" id="unplaced" hidden></div>
     <div class="board" id="board"></div>
+    <div class="vent-rad" id="ventRad" hidden></div>
   </section>
   <section id="viewTl" aria-labelledby="tabTl" hidden>
     <div class="tl" id="tl" tabindex="0" aria-label="Tidslinje 2020 til 2030"></div>
@@ -383,9 +465,16 @@
   </details>
 
   <footer>
-    <p>Prosjektoversikt Strømsø 2030 · v0.26 · datasett v0.4.4 · 07.12.2026. Kilder: handlingsplaner og årsrapporter for Strømsø 2030, presentasjoner for politisk styringsgruppe og spørsmål fra folkevalgte. Midtveisevalueringen er fortsatt på vent. <button type="button" class="linkbtn loglink" id="logOpen">Endringslogg</button></p>
+    <p>Prosjektoversikt Strømsø 2030 · v0.27 · datasett v0.4.4 · 16.12.2026. Kilder: handlingsplaner og årsrapporter for Strømsø 2030, presentasjoner for politisk styringsgruppe og spørsmål fra folkevalgte. Midtveisevalueringen er fortsatt på vent. <button type="button" class="linkbtn loglink" id="logOpen">Endringslogg</button></p>
   </footer>
 </div>
+
+<dialog class="tur" id="tur" aria-labelledby="turTittel" aria-describedby="turTekst">
+  <div class="tur-hull" id="turHull"></div>
+  <div class="tur-kort" id="turKort"><h2 id="turTittel"></h2><p id="turTekst"></p>
+    <div class="tur-rad"><small id="turNr"></small><button type="button" class="knapp" id="turLukk">Lukk</button><button type="button" class="knapp" id="turTilbake">Tilbake</button><button type="button" class="knapp knapp--frem" id="turNeste" autofocus>Neste</button></div>
+  </div>
+</dialog>
 
 <dialog class="drawer" id="drawer" aria-labelledby="dTitle">
   <div class="drawer-in">
@@ -542,7 +631,10 @@ function renderSummary(){
     if (sub) h += ' · ' + sub + ' underliggende tiltak i ' + sats + ' satsinger';
   }
   var utk = vis.filter(function(t){ return sikkerhet(t) === 'utkast'; }).length;
-  $('summary').innerHTML = h + (uten ? ' · ' + uten + ' uten dokumentert historikk' : '');
+  var valgt = Object.keys(state.tema).filter(function(k){ return state.tema[k]; }).length + Object.keys(state.status).filter(function(k){ return state.status[k]; }).length;
+  $('filterBtn').textContent = 'Filtrer' + (valgt ? ' (' + valgt + ')' : '') + ' ▾';
+  $('summary').hidden = !valgt;
+  $('summary').innerHTML = '<b>' + vis.length + '</b> av ' + all.length + ' tiltak vises · <button type="button" class="linkbtn" id="nullstill">Vis alle</button>';
 }
 function renderScope(){
   var p = state.scope ? byId(state.scope) : null;
@@ -577,7 +669,7 @@ function cardHtml(t){
   if (t.erSatsing) meta += '<span class="tag">Satsing · ' + barn(t.id).length + ' underliggende</span>';
   if (t.type === 'forslag') meta += '<span class="tag">Forslag</span>';
   return '<button type="button" class="card tema-' + t.tema + (t.status ? ' stt-' + t.status : '') + (t.erSatsing ? ' satsing' : '') + '" ' + openAttr(t) + (t.status ? ' title="Status: ' + esc(navn(STATUS, t.status)) + '"' : '') + '>' +
-    '<span class="nm">' + esc(t.navn) + '</span>' + (t.status ? '<span class="vh">, status: ' + esc(navn(STATUS, t.status)) + '</span>' : '') + '<span class="meta">' + meta + '</span></button>';
+    '<span class="nm">' + esc(t.navn) + '</span>' + (t.status ? '<span class="vh">, status: </span><span class="st">' + esc(navn(STATUS, t.status)) + '</span>' : '') + '<span class="meta">' + meta + '</span></button>';
 }
 function renderBoard(){
   var pool = data.tiltak.filter(visible), un = pool.filter(function(t){ return !t.fase; }), h = '';
@@ -586,11 +678,16 @@ function renderBoard(){
     '<p class="empty">Disse tiltakene har ingen fase ennå.</p><div class="cards">' + un.map(cardHtml).join('') + '</div>';
   var onlyUnplaced = !!state.scope && un.length === pool.length;
   $('board').hidden = onlyUnplaced; 
+  var ventRad = '';
   FASER.forEach(function(f){
     var items = pool.filter(function(t){ return t.fase === f.id; });
+    if (f.id === 'vent'){
+      if (items.length) ventRad = '<h2>' + esc(f.navn) + ' <span>' + items.length + '</span></h2><div class="cards">' + items.map(cardHtml).join('') + '</div>';
+      return;
+    }
     var groups = {}, loose = [];
     items.forEach(function(t){ if (t.gruppe){ (groups[t.gruppe] = groups[t.gruppe] || []).push(t); } else loose.push(t); });
-    h += '<div class="col"><h2>' + esc(f.navn) + ' <span>' + items.length + '</span></h2>';
+    h += '<div class="col' + (f.id !== 'realisering' && !items.length ? ' col--tom' : (f.id === 'gjennomforing' || f.id === 'realisering' ? ' col--to' : '')) + '"><h2>' + esc(f.navn) + ' <span>' + items.length + '</span></h2>';
     Object.keys(groups).forEach(function(g){ h += '<div class="group"><b>Satsingsområde: ' + esc(g) + '</b><div class="cards">' + groups[g].map(cardHtml).join('') + '</div></div>'; });
     if (f.id === 'realisering'){
       DELFASER.forEach(function(d){
@@ -603,6 +700,7 @@ function renderBoard(){
     h += '</div>';
   });
   $('board').innerHTML = h;
+  $('ventRad').innerHTML = ventRad; $('ventRad').hidden = !ventRad || onlyUnplaced;
 }
 
 /* ---------- tidslinje ---------- */
@@ -658,13 +756,11 @@ function renderTimeline(){
 }
 function renderLegend(){
   $('legend').innerHTML =
-    '<span>Statusene «Pågår», «På vent» og «Gjennomført» er satt i verktøyet, ikke i fasekartet</span>' +
     (state.view === 'gevinstkart'
       ? '<span><i class="sw" style="border:2px dashed var(--ink-soft);background:transparent"></i>Stiplet boks og linje: utkast laget fra handlingsplaner og årsrapporter</span><span>Boksene for arbeid er prosjektets eget utkast</span><span><i class="sw sw--ring stt-ikke"></i>Ikke videreført: rød kant og rød stiplet linje</span>'
       : state.view === 'tidslinje'
-      ? '<span><i class="bar tema-arbeid"></i>Periode</span><span><i class="pip"></i>Omtalt i dokumentene dette året</span><span><i class="bar fade tema-arbeid"></i>Sluttår ukjent</span>'
-      : '<span><i class="sw" style="border:2px dashed var(--ink-soft);background:transparent"></i>Satsingsområde med flere tiltak</span>' +
-        '<span><i class="sw" style="box-shadow:3px 3px 0 var(--ink-soft)"></i>Satsing: klikk for underliggende tiltak</span>');
+      ? '<span><i class="bar tema-arbeid"></i>Periode</span><span><i class="pip"></i>Omtalt i dokumentene dette året</span><span><i class="bar fade tema-arbeid"></i>Sluttår ukjent</span>' + STATUS.filter(function(x){ return data.tiltak.some(function(t){ return t.status === x.id; }); }).map(function(x){ return '<span><i class="sw sw--ring stt-' + x.id + '"></i>' + esc(x.navn) + '</span>'; }).join('')
+      : '');
 }
 
 /* ---------- sidepanel ---------- */
@@ -692,10 +788,10 @@ function renderDrawer(){
   var t = byId(state.open); if (!t) return;
   $('dTitle').textContent = t.navn;
   var s = sikkerhet(t);
-  $('dPills').innerHTML = '<span class="pill"><i class="sw tema-' + t.tema + '"></i>' + esc(navn(TEMA, t.tema)) + '</span>' +
-    '<span class="pill">' + esc(navn(FASER, t.fase) || 'Fase ikke satt') + '</span>' +
-    (t.status ? '<span class="pill"><i class="sw sw--ring stt-' + t.status + '"></i>' + esc(navn(STATUS, t.status)) + '</span>' : '') +
-    '';
+  $('dPills').className = 'meta1';
+  $('dPills').innerHTML = (t.status ? '<span><i class="sw sw--ring stt-' + t.status + '"></i><b>' + esc(navn(STATUS, t.status)) + '</b></span>' : '') +
+    '<span>' + esc(navn(FASER, t.fase) || 'Fase ikke satt') + '</span>' +
+    '<span><i class="sw tema-' + t.tema + '"></i>' + esc(navn(TEMA, t.tema)) + '</span>';
   Array.prototype.forEach.call($('dTabs').children, function(b){ b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
   var h = '', E = state.edit;
   if (state.tab === 'oversikt'){
@@ -719,28 +815,28 @@ function renderDrawer(){
       h += field('f_motstrid','Motstrid mellom kilder','<textarea id="f_motstrid" data-f="motstrid">' + esc(t.motstrid) + '</textarea>');
       h += '<div><button type="button" class="btn btn--danger" id="delBtn" data-armed="0">Slett tiltaket</button></div>';
     } else {
-      h += '<h3>Hva er dette?</h3>' + (t.beskrivelse ? '<div class="beskr">' + (t.beskrivelseUtkast ? '<p class="beskr-merke">⚠️ Utkast skrevet av Claude, ikke kontrollert</p>' : '') + '<p>' + esc(t.beskrivelse) + '</p></div>' : '<p><span class="empty">Ingen beskrivelse lagt inn ennå.</span></p>');
+      h += (t.beskrivelse ? (t.beskrivelseUtkast ? '<p class="beskr-merke">⚠️ Utkast skrevet av Claude, ikke kontrollert</p>' : '') + '<p class="intro1">' + esc(t.beskrivelse) + '</p>' : '<p><span class="empty">Ingen beskrivelse lagt inn ennå.</span></p>');
       h += '<dl class="kv">' +
         (t.undertittel ? '<dt>Type</dt><dd>' + esc(t.undertittel) + '</dd>' : '') +
         (t.forelder && byId(t.forelder) ? '<dt>Del av satsing</dt><dd><button type="button" class="linkbtn" data-open="' + esc(t.forelder) + '">' + esc(byId(t.forelder).navn) + '</button> ' + '</dd>' : '') +
         (t.erSatsing ? '<dt>Underliggende tiltak</dt><dd>' + barnListe(t) + '</dd>' : '') +
-        '<dt>Fase i dag</dt><dd>' + esc(navn(FASER, t.fase) || 'Ikke satt') + '</dd>' +
-        '<dt>Status</dt><dd>' + esc(navn(STATUS, t.status) || 'Ikke satt') + (t.statusEgen ? ' <small style="color:var(--ink-soft)">(satt i verktøyet ut fra handlingsplaner, årsrapporter og avklaringer, ikke merket i fasekartet)</small>' : '') + '</dd>' +
-        '<dt>Innsatsområde</dt><dd>' + esc(navn(TEMA, t.tema)) + '</dd>' +
         (t.gruppe ? '<dt>Satsingsområde</dt><dd>' + esc(t.gruppe) + '</dd>' : '') +
         '<dt>Periode</dt><dd>' + esc(aarTekst(t)) + '</dd>' +
-        '<dt>Ansvarlig</dt><dd>' + (t.ansvarlig ? esc(t.ansvarlig) : '<span class="empty">Ikke lagt inn</span>') + '</dd>' +
-        '<dt>Samarbeidspartnere</dt><dd>' + (t.partnere ? esc(t.partnere) : '<span class="empty">Ikke lagt inn</span>') + '</dd>' +
+        (t.ansvarlig ? '<dt>Ansvarlig</dt><dd>' + esc(t.ansvarlig) + '</dd>' : '') +
+        (t.partnere ? '<dt>Samarbeidspartnere</dt><dd>' + esc(t.partnere) + '</dd>' : '') +
         (t.andreNavn ? '<dt>Navn i dokumentene</dt><dd>' + esc(t.andreNavn) + '</dd>' : '') + '</dl>';
       if (t.fasehistorikk && t.fasehistorikk.length){
-        h += '<h3>Fase over tid</h3><ul class="hist">';
+        h += '<h3 class="stor">Veien hit</h3><ul class="hist strek">';
+        var forrige = '', venter = false;
         t.fasehistorikk.forEach(function(f){
-          h += '<li><span class="yr" style="font-size:.84rem">' + esc(f.dato) + '</span><span>' + esc(f.fase) + (f.status ? ' · ' + esc(f.status) : '') +
+          var k = data.kilder[f.kilde]; if (k && k.venter && !k.url) venter = true;
+          var tekst = f.status ? (f.fase === forrige ? f.status : f.fase + ' · ' + f.status) : f.fase; forrige = f.fase;
+          h += '<li><span class="yr">' + esc(f.dato) + '</span><span>' + esc(tekst) +
             (f.navn && f.navn !== t.navn ? ' <span style="color:var(--ink-soft)">(som «' + esc(f.navn) + '»)</span>' : '') + '</span>' +
-            '<span class="src"><span>' + kortHtml(f.kilde) + ' ' + esc(f.side) + '</span></span></li>'; });
-        h += '<li><span class="yr" style="font-size:.84rem">I dag</span><span>' + esc(navn(FASER, t.fase) || 'Ikke satt') + (t.status ? ' · ' + esc(navn(STATUS, t.status)) : '') + '</span><span class="src">Fasekartet i dette verktøyet</span></li></ul>';
+            '<span class="src"><span>' + kortHtml(f.kilde).replace(/ <small[^>]*>\(lenke på vent\)<\/small>/, '') + ' ' + esc(f.side) + '</span></span></li>'; });
+        h += '<li><span class="yr">I dag</span><span>' + esc(navn(FASER, t.fase) || 'Ikke satt') + (t.status ? ' · ' + esc(navn(STATUS, t.status)) : '') + '</span><span class="src">Fasekartet i dette verktøyet</span></li></ul>';
+        if (venter) h += '<p class="fot">Noen av kildene er offentlige, men ikke lagt ut på nett ennå.</p>';
       }
-      h += '<h3>Forslag tiltaket svarer på</h3><p class="empty">Koblingen til forslagene i «Opphopning av forslag» kommer med datasettet.</p>';
     }
   } else if (state.tab === 'historikk'){
     var rows = (t.historikk || []).slice().sort(function(a,b){ return a.ar - b.ar; });
@@ -759,6 +855,7 @@ function renderDrawer(){
       h += '</tbody></table></div>'; }
     if (E) h += rowForm('tall');
   } else if (state.tab === 'kilder'){
+    if (t.statusEgen) h += '<p class="fot">Statusen «' + esc(navn(STATUS, t.status)) + '» er satt i verktøyet ut fra handlingsplaner, årsrapporter og avklaringer. Den er ikke merket i fasekartet.</p>';
     var keys = {fasekart:1};
     (t.historikk || []).concat(t.tall || []).forEach(function(r){ if (r.kilde) keys[r.kilde] = 1; (r.kilder || []).forEach(function(k){ if (k.kilde) keys[k.kilde] = 1; }); });
     (t.fasehistorikk || []).forEach(function(f){ if (f.kilde) keys[f.kilde] = 1; });
@@ -1039,6 +1136,8 @@ function renderOmData(){
 function renderAll(){
   renderScope(); renderFilters(); renderSummary(); renderBoard(); renderTimeline(); renderGevinst(); renderLegend(); renderOmData();
   $('staleNote').hidden = !staleLocal;
+  var gk = state.view === 'gevinstkart';
+  $('flow').classList.toggle('flow--gk', gk); document.querySelector('.wrap').classList.toggle('er-gk', gk);
   $('viewBoard').hidden = state.view !== 'fasetavle'; $('viewTl').hidden = state.view !== 'tidslinje'; $('viewGk').hidden = state.view !== 'gevinstkart';
   $('tabGk').setAttribute('aria-selected', String(state.view === 'gevinstkart'));
   if (state.view === 'gevinstkart') requestAnimationFrame(gkTegn);
@@ -1057,10 +1156,16 @@ document.addEventListener('click', function(e){
   el = e.target.closest('[data-open]'); if (el){ openTiltak(el.dataset.open); return; }
   el = e.target.closest('[data-tema]'); if (el){ state.tema[el.dataset.tema] = !state.tema[el.dataset.tema]; renderAll(); return; }
   el = e.target.closest('[data-status]'); if (el){ state.status[el.dataset.status] = !state.status[el.dataset.status]; renderAll(); return; }
-  el = e.target.closest('[data-view]'); if (el){ state.view = el.dataset.view; state.gkPin = null; store.set(KEY + '-view', state.view); renderAll(); return; }
+  el = e.target.closest('[data-view]'); if (el){ state.view = el.dataset.view; state.gkPin = null; store.set(KEY + '-view', state.view); renderAll(); setTimeout(turFoerste, 100); return; }
+  el = e.target.closest('#nullstill'); if (el){ state.tema = {}; state.status = {}; renderAll(); return; }
 });
 $('editToggle').addEventListener('click', function(){ state.edit = false; renderAll(); if ($('drawer').open) renderDrawer(); });
 var ENDRINGSLOGG = [
+  {v:'v0.27', dato:'16.12.2026', punkter:[
+    'Ryddigere oppsett. Status står i ord på kortene, «På vent» ligger under tavlen, og filtrene åpnes med «Filtrer».',
+    'Nytt sidepanel med «Veien hit».',
+    'Ny knapp: «Hvordan leser jeg dette?», en kort omvisning i hver visning.'
+  ]},
   {v:'v0.26', dato:'07.12.2026', punkter:[
     'Bunnteksten er oppdatert: midtveisevalueringen er fortsatt på vent.'
   ]},
@@ -1218,6 +1323,61 @@ var VIEWS = ['fasetavle','tidslinje','gevinstkart'];
 if (VIEWS.indexOf(h) >= 0) state.view = h; else if (VIEWS.indexOf(sv) >= 0) state.view = sv;
 if (h && byId(h) && byId(h).erSatsing){ state.scope = h; state.view = 'fasetavle'; }
 renderAll();
+/* ---------- omvisning: «Hvordan leser jeg dette?» ---------- */
+var TURER = {
+  fasetavle:[
+    {t:'Dette er Fasetavlen', p:'Her ligger tiltakene sortert etter hvor langt de har kommet. Pilen går fra idé til avslutning.', m:'#board'},
+    {t:'Ett kort er ett tiltak', p:'Ordet på kortet viser status. Trykk på kortet for å lese mer.', m:'#board .card:not(.satsing)'},
+    {t:'Kort med skygge', p:'Dette er en satsing med flere tiltak under seg. Trykk for å se dem.', m:'#board .card.satsing'},
+    {t:'Finn frem', p:'Bytt mellom de tre visningene her. «Filtrer» viser bare det du vil se.', m:'.toolbar'}
+  ],
+  tidslinje:[
+    {t:'Dette er Tidslinjen', p:'Den viser når tiltakene har pågått, fra 2020 til 2030. Den loddrette streken er i dag.', m:'#tl'},
+    {t:'Stolper og prikker', p:'En stolpe er perioden. En prikk betyr at tiltaket er omtalt det året. Toner stolpen ut, er sluttåret ukjent.', m:'#tl .tl-row:not(.tl-head):not(.tl-ms) .bar'},
+    {t:'Åpne en satsing', p:'Trykk her for å vise tiltakene under.', m:'#tl .tl-exp'},
+    {t:'Les mer', p:'Trykk på et navn eller en stolpe. På en liten skjerm kan du dra sidelengs.', m:'#tl .tl-row:not(.tl-head):not(.tl-ms) .tl-name'}
+  ],
+  gevinstkart:[
+    {t:'Dette er Gevinstkartet', p:'Det viser hvordan tiltakene kan henge sammen med resultater, effekter og samfunnsmål. Det er et utkast.', m:'#gk'},
+    {t:'Les fra venstre mot høyre', p:'Først tiltaket, så hva det gir, og til slutt samfunnsmålet.', m:'#gk .gk-head'},
+    {t:'Følg en sammenheng', p:'Hold musepekeren over en boks, eller trykk på den. Da lyser det opp hva den henger sammen med.', m:'#gk .gk-n:not(.t)'},
+    {t:'Åpne et tiltak', p:'Trykk på et tiltak for å lese mer. Dra sidelengs hvis kartet ikke får plass.', m:'#gk .gk-n.t'}
+  ]
+};
+var tur = {view:null, i:0};
+function turVis(){
+  var steg = TURER[tur.view], s = steg[tur.i], d = $('tur');
+  $('turTittel').textContent = s.t; $('turTekst').textContent = s.p;
+  $('turNr').textContent = (tur.i + 1) + ' av ' + steg.length;
+  $('turTilbake').hidden = tur.i === 0;
+  $('turNeste').textContent = tur.i === steg.length - 1 ? 'Ferdig' : 'Neste';
+  if (!d.open) d.showModal();
+  var el = document.querySelector(s.m), hull = $('turHull'), kort = $('turKort');
+  if (!el){ el = document.querySelector('.toolbar'); }
+  window.scrollTo({top:tur.y, behavior:'instant'});
+  var r = el.getBoundingClientRect(), W = document.documentElement.clientWidth, H = window.innerHeight;
+  /* Siden flyttes bare hvis det som skal vises, er utenfor skjermen. */
+  if (r.top < 0 || r.top > H - 120 || (r.height < 120 && r.bottom > H - 8)){ window.scrollBy({top:r.bottom - H + 240, behavior:'instant'}); r = el.getBoundingClientRect(); }
+  var x = Math.max(6, r.left - 6), y = Math.max(6, r.top - 6), b = Math.min(W - 6, r.right + 6) - x, h = Math.min(H - 6, r.bottom + 6) - y;
+  hull.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + b + 'px;height:' + h + 'px';
+  var kb = kort.offsetWidth, kh = kort.offsetHeight;
+  var ky = y + h + 12 + kh < H ? y + h + 12 : (y - 12 - kh > 0 ? y - 12 - kh : H - kh - 12);
+  kort.style.left = Math.max(12, Math.min(W - kb - 12, x)) + 'px';
+  kort.style.top = ky + 'px';
+}
+function turStart(view){ tur.back = document.activeElement; tur.y = window.scrollY; tur.view = view; tur.i = 0; store.set(KEY + '-tur-' + view, '1'); turVis(); }
+function turFoerste(){ if (!$('drawer').open && !$('tur').open && !store.get(KEY + '-tur-' + state.view)) turStart(state.view); }
+$('helpBtn').addEventListener('click', function(){ turStart(state.view); });
+$('turNeste').addEventListener('click', function(){ if (tur.i === TURER[tur.view].length - 1) $('tur').close(); else { tur.i++; turVis(); } });
+$('turTilbake').addEventListener('click', function(){ tur.i--; turVis(); });
+$('turLukk').addEventListener('click', function(){ $('tur').close(); });
+$('tur').addEventListener('close', function(){ window.scrollTo({top:tur.y, behavior:'instant'}); var back = tur.back && tur.back !== document.body && tur.back.isConnected ? tur.back : $('helpBtn'); back.focus({preventScroll:true}); });
+window.addEventListener('resize', function(){ if ($('tur').open) turVis(); });
+$('filterBtn').addEventListener('click', function(){
+  var open = document.querySelector('.toolbar').classList.toggle('open');
+  $('filterBtn').setAttribute('aria-expanded', String(open));
+});
+setTimeout(turFoerste, 600);
 })();
 </script>
 

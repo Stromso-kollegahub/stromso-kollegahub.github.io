@@ -648,7 +648,7 @@ function init(staticryptConfig, templateConfig) {
 exports.init = init;
 
   return exports;
-})())).init({"staticryptEncryptedMsgUniqueVariableName":"a650b330285ad872264d3006bdf430f0d941aef96307e622f061aea957a197cef7ac66c310be5fd6db532c042a92b0a4899d422742cd796738527e11298925212b6b35f7241d36d5b620c402d3adc21ea938726cd67746c7072ca9645645ea7d7c74c895a613d2ca39ae8984f0aeea8d26481d15dcf727075fb95a7a5843a2b5820c217ee1db3148449bd1579fe7c25566522dc0e11bd72d721db4bc68c355bf3aa53112127a5e20b387f1b5d5a56e46e54021508821fc5801717b2a88f551f27cb16d42fd18ebbc2c20757eae30b4fea597b46795eeb4cf06c63638cb741376bad95145864b8ed6ab2cf1707d75f67f940c615e4ea628f9a24338eb833640837b4a366154757539f693b8c4b6de82ab347ce4d058a6a17f1e6b14a0e365e3852c1c9c6a974566c2c9165e4bb88ef1515bf7667396c649c26f4c34e1415be1ae72a95f625d1a8dbdfa79f565f2778297c6ba1fabe54e7f7a6b6355108e68913cd32a56c8e9e217610206acd6ed9b40a76e04b63706dbc1cc5bf79c1b5a80dd0bd6623354ad2d4ec4a42a954385ae7415913a15774f5c89c75cf30f187e6e1dec2b5cfdef170dc1f1ebb032ecff10aa593021c3bdc36c007c69211aacc4c01665508263361aee46f94f35d316dafa9bcd76dd2e370ee9ca27e4b9ca8ddd869fc30f8797c667b9790eac085accf1b387fca0bd9a6e9685ee393f4b461564bd0de820ccf56952b44419e155721f59669de888ed8e6148eb63783e3c99890dddd71d5f57f926048deba1fdfaacf71b67e4f5d02b3593ceea5524daa36de831871904407951cdeb005cdc2f550983b2e531eca6281627ef389ce6d82c1722192d49c6ee1909cac9fd9654c168efb505126f450e038a2720fb7e979e3318b5e2ef9a5f34de9c73f98dc51cd4f3469a334c40ba7de612a6889718e755c86197107f413d35c267b0b690791baba5d3344cbccc48036781697d6e781974812868ff4ba7478c60b6da63d208305041f0605620fc7e6273235ed9f0c5a7369074f47e4091a6","isRememberEnabled":true,"rememberDurationInDays":30,"staticryptSaltUniqueVariableName":"210192cdc8d22b93d470ea1611fb27a0"}, {
+})())).init({"staticryptEncryptedMsgUniqueVariableName":"f3fccb24a48823ccc2a37a4800c8e4558cfa545d29a5a0b2182ad6a57a9f3ba2e8db689e41c7179f942ada85c6cbf08b9ee2f6dbcc8f81335e8bb37ef75e74be175f5df48176361dbfbecabff83aa6e2744ab97008d2b70c914e2b0524a13f5d280a0b09aff17a7071a2793e0a3fb18cd0f331bea30d31c7c7d3b7b031f4551629ae9d3aecb21573e56f7f988d7ac46142f29338f220a42c09fc56372ebd468c3d6ff0ed4a358d3218c303502c61865663941c9b087b35427612c01292bc0b20e206e8807ebabd2860b70bf030c049e5b761cc86f4c46ad473f65d9a579a02dad81084e4ea4bf4cd13851b10d38ce4d35df7a79f74c53a29a926f11df620f39dbf03fa9429d43f09ea032cc652c836d7245a852f940b669f7123fa2cb9cd3927b2329f2d6c4cc70cb5bfafff7ae5a921ce928ef6c851ab9a921c8f732f57a1bf05f763e67b7a26ca3788c9c4fd2a882421b8165a9be7e6a63f3b30b5a08ae9ac4a598ea722ff48ce16b4d5e0faaea0a700c57a7a7a8273fd178db81db4c6469b71f801afe19c1657f56a07ffb7d2cf6ae07d188798a91eeebb3f49e49e8309a20e55d9499770ff5710546f2ba86f44ead86ef7b8548e0505c95504bba65f6de3033ec1a9cf3626b967c4dd4afd4f443d5e72a3f04984b7862a260597f86fc8cfc318dfcc34c636bd04064071a8695df2bb1f619637a0cc3f2f8a229009014ebf23d1b10a701403cb042d98bd5770a1da4dac6226748cad07f309bdb9da9cf04b89562060601cc0b520e9e3fa7968d630185a555193306d14cf07279224d6edeb65e20497baacfa965a7ca15060f895ea844d67a20d83e168a38e9b656a8ca7f411a9ea26a7b0800595c8cc13cfe14e7a01aa786039aeda767f7da148836b4ca967d6f10b12993397f3ba8df098441cd40d9e0e3eecc5ed586dbb100b1815c61285bb21b9dcae2a1eac1a8a20575ecb7dbd92584f1890fdc280fa0c6d0fcb00bef692af6935574e4bb00cb5d954e2f171b5a2773aeabd5e9571ee08b2cdc25763","isRememberEnabled":true,"rememberDurationInDays":30,"staticryptSaltUniqueVariableName":"210192cdc8d22b93d470ea1611fb27a0"}, {
     rememberPassphraseKey: 'kollegahub-hub-passord',
     rememberExpirationKey: 'kollegahub-hub-utloper',
     replaceHtmlCallback: null,
@@ -656,6 +656,8 @@ exports.init = init;
   });
   const el = id => document.getElementById(id);
   const form = el('kh-form'), pass = el('kh-pass'), go = el('kh-go'), wait = el('kh-vent'), error = el('kh-feil');
+  // the front page shows news about this lock only to someone who has been in
+  const husk = () => { try { localStorage.setItem('kh-apnet-kollegahub-hub', '1'); } catch (e) {} };
   const say = text => { error.textContent = text; error.hidden = !text; };
   const ask = () => { wait.hidden = true; form.hidden = false; pass.focus(); };
 
@@ -669,7 +671,7 @@ exports.init = init;
     try {
       ok = (await staticrypt.handleDecryptionOfPage(pass.value.trim(), el('kh-husk').checked)).isSuccessful;
     } catch (err) { console.error(err); }
-    if (ok) { scrollTo(0, 0); return; } // the new page would otherwise keep this page's scroll position
+    if (ok) { husk(); scrollTo(0, 0); return; } // the new page would otherwise keep this page's scroll position
     go.disabled = false;
     go.textContent = 'Åpne';
     say('Feil passord. Prøv igjen.');
@@ -681,7 +683,7 @@ exports.init = init;
   try {
     opened = (await staticrypt.handleDecryptOnLoad()).isSuccessful;
   } catch (err) { console.error(err); } // for example when the browser blocks saved data
-  if (!opened) ask();
+  if (opened) husk(); else ask();
 }, { once: true });
 </script>
 </body>
