@@ -366,7 +366,7 @@ details summary{min-height:44px;padding:11px 0}
 </style><script>function khAdresse(){return atob(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00')?'bW9jLmxpYW1nQHJvbHlhdHhlbGEudHJh':'b24uZW51bW1vay5uZW1tYXJkQHJvbHlhdC54ZWxh').split('').reverse().join('')}function khLink(label){return '<a class="kh-epost" href="mailto:'+khAdresse()+'?subject=Kollegahub%3A%20LKS-utforsker%20Str%C3%B8ms%C3%B8">'+label+'</a>'}</script><div class="wrap" id="app">
   <header class="top">
     <div class="ttl">
-      <div class="eyebrow">Strømsø 2030 · v0.7 · oppdatert 01.12.2026</div>
+      <div class="eyebrow">Strømsø 2030 · v0.8 · oppdatert 16.12.2026</div>
       <h1>LKS-utforsker Strømsø</h1>
       <p class="sub" id="regSub"></p>
     </div>
@@ -1103,13 +1103,19 @@ function toggleUnit(k){
   else { if(S.asel.length>=5){ $('#aLimit').hidden=false; return; } $('#aLimit').hidden=true; S.asel.push(k); const used=new Set(Object.values(S.aslot)); for(let s=0;s<5;s++) if(!used.has(s)){ S.aslot[k]=s; break; } }
   const fraKart=!!document.activeElement?.closest('#aMaps'); renderAreas(); const b=document.querySelector(`#v-areas [data-u="${k}"]`); if(b&&!fraKart) b.focus();
 }
+// A Strømsø zone picked on the map takes the place of «hele Strømsø», so one can look at just that part.
+function pickOnMap(k){
+  const i=S.asel.indexOf('K7');
+  if(i>=0&&UBY[k].grp==='Strømsø'&&!S.asel.includes(k)){ S.asel.splice(i,1); delete S.aslot.K7; }
+  toggleUnit(k);
+}
 function areaDefaultPeriod(ser){ const ps=allPeriods(ser); const ks=S.asel.length?S.asel:['K7']; const need=Math.max(1,Math.ceil(ks.length/2)); for(let i=ps.length-1;i>=0;i--){ if(ks.filter(k=>valAt(ser,k,ps[i])!=null).length>=need) return ps[i]; } return ps[ps.length-1]; }
 function areaMap(rid){
   const sz=ZONES, sg=GEO, sr=S.region; ZONES=(rid==='bergen'?REGBY.bergen.zonesComb:REGBY[rid].zones).map(k=>ZBY[k]); GEO=GEOS[rid]; S.region=rid;
-  const hcol={}; S.asel.forEach(k=>{ const u=UBY[k]; u.map.forEach(mk=>{ hcol[mk]=`var(--c${S.aslot[k]+1})`; }); });
+  const hcol={}; [...S.asel].sort((a,b)=>(b==='K7')-(a==='K7')).forEach(k=>{ const u=UBY[k]; u.map.forEach(mk=>{ hcol[mk]=`var(--c${S.aslot[k]+1})`; }); });
   const h=mapSVG({id:'a'+rid,hi:'*',hcol,unit:'',nolab:true}); ZONES=sz; GEO=sg; S.region=sr; return h;
 }
-const UZ={}; UNITS.forEach(u=>u.map.forEach(mk=>{ if(u.head||!UZ[mk]) UZ[mk]=u.k; })); UZ.SN=UZ.SN||'SOL'; UZ['070323']='SOL';
+const UZ={}; UNITS.forEach(u=>{ if(u.k!=='K7') u.map.forEach(mk=>{ if(u.head||!UZ[mk]) UZ[mk]=u.k; }); }); UZ.SN=UZ.SN||'SOL'; UZ['070323']='SOL';
 function renderAreas(){ $('#aMangler').innerHTML='Vi har ikke funnet noen offisiell grunnkretsliste for <b>Slettebakken og Loddefjord</b>, og de er merket. Sonen er vår beste kobling, og satsingsområdet er større enn eller annerledes enn sonen. Har du listen, eller vet du hvor den finnes? '+khLink('Send en e-post til Alex i Strømsø 2030')+', så oppdaterer vi.';
   buildVirtual(); buildAreas();
   const ser=curSeries(), u=ser.u; const ps=allPeriods(ser);
@@ -1124,7 +1130,7 @@ function renderAreas(){ $('#aMangler').innerHTML='Vi har ikke funnet noen offisi
   $('#aInd').open=$('#aInd').open||S.asel.some(k=>!UBY[k].head);
   document.querySelectorAll('#v-areas [data-u]').forEach(b=>b.addEventListener('click',()=>toggleUnit(b.dataset.u)));
   $('#aMaps').innerHTML=['stromso','fjell','bergen'].map(r=>`<figure class="amap"><div id="am-${r}">${areaMap(r)}</div><figcaption>${esc(REGBY[r].label)}</figcaption></figure>`).join('');
-  document.querySelectorAll('#aMaps .zone').forEach(p=>{ const k=UZ[p.dataset.k]||p.dataset.k; p.addEventListener('click',()=>toggleUnit(k)); p.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleUnit(k); } }); });
+  document.querySelectorAll('#aMaps .zone').forEach(p=>{ const k=UZ[p.dataset.k]||p.dataset.k; p.addEventListener('click',()=>pickOnMap(k)); p.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pickOnMap(k); } }); });
   const bd=u==='personer'?' disabled':'';
   $('#aBench').innerHTML=[['D','Drammen','ln'],['B','Bergen','ln b'],['N','Hele landet','ln d']].map(([id,l,c])=>`<button type="button" class="chip" data-ab="${id}"${bd} aria-pressed="${!!S.abench[id]}"><span class="${c}"></span><span><span class="nm">${l}</span><span class="mt">${id==='N'?'Norge':'hele kommunen'}</span></span></button>`).join('');
   document.querySelectorAll('#aBench [data-ab]').forEach(b=>b.addEventListener('click',()=>{ S.abench[b.dataset.ab]=!S.abench[b.dataset.ab]; renderAreas(); const nb=document.querySelector(`#aBench [data-ab="${b.dataset.ab}"]`); if(nb) nb.focus(); }));
