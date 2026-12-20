@@ -187,6 +187,10 @@
   .tl-row.tl-child .tl-track{min-height:32px; background-color:color-mix(in srgb, var(--bg) 60%, transparent);}
   .tl-row.tl-child .bar{top:7px; height:16px;}
   .tl-row.tl-child .pip{top:11px;}
+  .stt-tegn{position:absolute; top:11px; margin-left:3px; width:18px; height:18px; top:10px; border-radius:50%; background:var(--panel); border:1px solid var(--ink); color:var(--ink); font-style:normal; font-weight:700; font-size:12px; line-height:16px; text-align:center; pointer-events:none; z-index:1;}
+  .tl-row.tl-child .stt-tegn{top:8px; width:16px; height:16px; line-height:14px; font-size:10px;}
+  .legend .sw--ring{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; font-style:normal; font-size:10px; line-height:1; color:var(--ink);}
+  .tl-tip{position:fixed; z-index:60; background:var(--ink); color:var(--bg); border-radius:var(--radius-sm); padding:4px 10px; font-size:.8rem; white-space:nowrap; pointer-events:none;}
   .tl-today{position:absolute; top:0; bottom:0; width:2px; background:var(--today); z-index:2; pointer-events:none;}
   .tl-today b{position:absolute; top:2px; right:5px; font-size:.7rem; color:var(--today); white-space:nowrap; background:var(--panel); padding:0 3px; border-radius:3px;}
   .tl-none{position:absolute; left:8px; top:10px; font-size:.78rem; font-style:italic; color:var(--ink-soft);}
@@ -599,6 +603,8 @@ function barnListe(t){
   return h + '</ul>';
 }
 function barn(id){ return data.tiltak.filter(function(t){ return t.forelder === id; }); }
+var STT_TEGN = {oppstart:'◔', pagar:'▶', drift:'↻', gjennomfort:'✓', vent:'‖', ikke:'✕'};
+function sttNavn(id){ var x = STATUS.filter(function(y){ return y.id === id; })[0]; return x ? x.navn : ''; }
 function dot(s){ return ''; } // grønne og oransje prikker er skjult inntil videre
 function todayFrac(){
   var d = new Date(), y = d.getFullYear(), start = new Date(y,0,1), f = (d - start) / (365.25 * 864e5);
@@ -724,7 +730,8 @@ function renderTimeline(){
         else if (t.sluttUkjent){ b = (lastDoc - AR0 + 1.6) / N; cls += ' fade'; }
         else { b = Math.max(tf, a + 0.3 / N); cls += ' open'; }
         b = Math.min(1, b);
-        h += '<button type="button" class="' + cls + '" ' + openAttr(t) + ' style="left:' + (a*100).toFixed(2) + '%;width:' + ((b-a)*100).toFixed(2) + '%" aria-label="' + esc(t.navn + ', ' + aarTekst(t)) + '"></button>';
+        h += '<button type="button" class="' + cls + '" ' + openAttr(t) + ' style="left:' + (a*100).toFixed(2) + '%;width:' + ((b-a)*100).toFixed(2) + '%" aria-label="' + esc(t.navn + ', ' + aarTekst(t) + (t.status ? ', ' + sttNavn(t.status) : '')) + '" data-tip="' + esc((t.status ? STT_TEGN[t.status] + ' ' + sttNavn(t.status) + ' · ' : '') + aarTekst(t)) + '"></button>';
+        if (t.status) h += '<i class="stt-tegn" aria-hidden="true" style="left:' + (a*100).toFixed(2) + '%">' + STT_TEGN[t.status] + '</i>';
       } else if (!(t.historikk || []).length) {
         h += '<span class="tl-none">Ingen årstall eller omtale funnet ennå</span>';
       }
@@ -759,7 +766,7 @@ function renderLegend(){
     (state.view === 'gevinstkart'
       ? '<span><i class="sw" style="border:2px dashed var(--ink-soft);background:transparent"></i>Stiplet boks og linje: utkast laget fra handlingsplaner og årsrapporter</span><span>Boksene for arbeid er prosjektets eget utkast</span><span><i class="sw sw--ring stt-ikke"></i>Ikke videreført: rød kant og rød stiplet linje</span>'
       : state.view === 'tidslinje'
-      ? '<span><i class="bar tema-arbeid"></i>Periode</span><span><i class="pip"></i>Omtalt i dokumentene dette året</span><span><i class="bar fade tema-arbeid"></i>Sluttår ukjent</span>' + STATUS.filter(function(x){ return data.tiltak.some(function(t){ return t.status === x.id; }); }).map(function(x){ return '<span><i class="sw sw--ring stt-' + x.id + '"></i>' + esc(x.navn) + '</span>'; }).join('')
+      ? '<span><i class="bar tema-arbeid"></i>Periode</span><span><i class="pip"></i>Omtalt i dokumentene dette året</span><span><i class="bar fade tema-arbeid"></i>Sluttår ukjent</span>' + STATUS.filter(function(x){ return data.tiltak.some(function(t){ return t.status === x.id; }); }).map(function(x){ return '<span><i class="sw sw--ring stt-' + x.id + '">' + STT_TEGN[x.id] + '</i>' + esc(x.navn) + '</span>'; }).join('')
       : '');
 }
 
@@ -1378,6 +1385,21 @@ $('filterBtn').addEventListener('click', function(){
   $('filterBtn').setAttribute('aria-expanded', String(open));
 });
 setTimeout(turFoerste, 600);
+})();
+
+/* status-tekst når man peker på eller tabber til en strek */
+(function(){
+  var tip = document.createElement('div'); tip.className = 'tl-tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip);
+  function vis(e){ var b = e.target.closest && e.target.closest('.bar[data-tip]'); if (!b) return;
+    tip.textContent = b.dataset.tip; tip.hidden = false;
+    var r = b.getBoundingClientRect(), x = e.clientX != null && e.type === 'mouseover' ? e.clientX : r.left + r.width / 2;
+    tip.style.left = Math.max(4, Math.min(x - tip.offsetWidth / 2, document.documentElement.clientWidth - tip.offsetWidth - 4)) + 'px';
+    tip.style.top = Math.max(4, r.top - tip.offsetHeight - 6) + 'px'; }
+  function skjul(){ tip.hidden = true; }
+  var tl = document.getElementById('tl');
+  tl.addEventListener('mouseover', vis); tl.addEventListener('focusin', vis);
+  tl.addEventListener('mouseout', skjul); tl.addEventListener('focusout', skjul); tl.addEventListener('click', skjul);
+  window.addEventListener('scroll', skjul, true);
 })();
 </script>
 
