@@ -187,9 +187,20 @@
   .tl-row.tl-child .tl-track{min-height:32px; background-color:color-mix(in srgb, var(--bg) 60%, transparent);}
   .tl-row.tl-child .bar{top:7px; height:16px;}
   .tl-row.tl-child .pip{top:11px;}
-  .stt-tegn{position:absolute; top:11px; margin-left:3px; width:18px; height:18px; top:10px; border-radius:50%; background:var(--panel); border:1px solid var(--ink); color:var(--ink); font-style:normal; font-weight:700; font-size:12px; line-height:16px; text-align:center; pointer-events:none; z-index:1;}
-  .tl-row.tl-child .stt-tegn{top:8px; width:16px; height:16px; line-height:14px; font-size:10px;}
-  .legend .sw--ring{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; font-style:normal; font-size:10px; line-height:1; color:var(--ink);}
+  .bar.stt-oppstart, .tl-stt.stt-oppstart, .sw--ring.stt-oppstart{--cap:var(--stt-oppstart);} .bar.stt-pagar, .tl-stt.stt-pagar, .sw--ring.stt-pagar{--cap:var(--stt-pagar);}
+  .bar.stt-drift, .tl-stt.stt-drift, .sw--ring.stt-drift{--cap:var(--stt-drift);} .bar.stt-vent, .tl-stt.stt-vent, .sw--ring.stt-vent{--cap:var(--stt-vent);}
+  .bar.stt-gjennomfort, .tl-stt.stt-gjennomfort, .sw--ring.stt-gjennomfort{--cap:var(--stt-gjennomfort);} .bar.stt-ikke, .tl-stt.stt-ikke, .sw--ring.stt-ikke{--cap:var(--stt-ikke);}
+  .tl .bar{top:calc(50% - 10px);}
+  .tl .pip{top:calc(50% - 4px);}
+  .tl .tl-row.tl-child .bar{top:calc(50% - 8px);}
+  .tl .tl-row.tl-child .pip{top:calc(50% - 4px);}
+  .tl .tl-none{top:50%; transform:translateY(-50%);}
+  .tl .bar[data-tegn]:not([data-tegn=""])::before{content:attr(data-tegn); position:absolute; left:0; top:0; bottom:0; width:18px; display:flex; align-items:center; justify-content:center; background:var(--cap); color:#fff; font-size:11px; font-weight:700; line-height:1;}
+  .tl-name .tl-stt{display:none; color:var(--ink-soft); border:0; background:none;}
+  .tl-name .tl-stt::before{content:'· ';}
+  .tl-name .tl-stt i{display:none;}
+  @media (max-width:1000px){.tl-name .tl-stt{display:inline;}}
+  .tl-stt i, .legend .sw--ring{font-style:normal; background:var(--cap); color:#fff; border:0; border-radius:3px; display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; font-size:9px; font-weight:700; line-height:1; flex:none;}
   .tl-tip{position:fixed; z-index:60; background:var(--ink); color:var(--bg); border-radius:var(--radius-sm); padding:4px 10px; font-size:.8rem; white-space:nowrap; pointer-events:none;}
   .tl-today{position:absolute; top:0; bottom:0; width:2px; background:var(--today); z-index:2; pointer-events:none;}
   .tl-today b{position:absolute; top:2px; right:5px; font-size:.7rem; color:var(--today); white-space:nowrap; background:var(--panel); padding:0 3px; border-radius:3px;}
@@ -721,7 +732,7 @@ function renderTimeline(){
   h += '</div></div>';
   function tlRow(t, child){
       var s = sikkerhet(t);
-      var h = '<div class="tl-row' + (child ? ' tl-child' : '') + '"><div class="tl-name"><button type="button" ' + openAttr(t) + '>' + dot(s) + '<span>' + esc(t.navn) + '</span></button><small>' + esc(aarTekst(t)) + (t.erSatsing ? ' · satsing' : '') + '</small>' + (t.erSatsing && !child && barn(t.id).length ? '<button type="button" class="tl-exp" data-tlx="' + esc(t.id) + '" aria-expanded="' + (state.tlOpen[t.id] ? 'true' : 'false') + '"><span class="chev" aria-hidden="true">▶</span>' + (state.tlOpen[t.id] ? 'Skjul ' : 'Vis ') + barn(t.id).length + ' underliggende</button>' : '') + '</div><div class="tl-track">';
+      var h = '<div class="tl-row' + (child ? ' tl-child' : '') + '"><div class="tl-name"><button type="button" ' + openAttr(t) + '>' + dot(s) + '<span>' + esc(t.navn) + '</span></button><small>' + esc(t.status ? aarTekst(t).replace(/^(\d{4})\s*–\s*pågår$/, 'Fra $1') : aarTekst(t)) + (t.erSatsing && (child || !barn(t.id).length) ? ' · satsing' : '') + (t.status ? ' <span class="tl-stt stt-' + t.status + '"><i aria-hidden="true">' + STT_TEGN[t.status] + '</i>' + esc(sttNavn(t.status)) + '</span>' : '') + '</small>' + (t.erSatsing && !child && barn(t.id).length ? '<button type="button" class="tl-exp" data-tlx="' + esc(t.id) + '" aria-expanded="' + (state.tlOpen[t.id] ? 'true' : 'false') + '"><span class="chev" aria-hidden="true">▶</span>' + (state.tlOpen[t.id] ? 'Skjul ' : 'Vis ') + barn(t.id).length + ' underliggende</button>' : '') + '</div><div class="tl-track">';
       if (t.start != null){
         var a = Math.max(0, (t.start - AR0) / N), lastDoc = t.start;
         (t.historikk || []).forEach(function(r){ if (r.ar > lastDoc) lastDoc = r.ar; });
@@ -730,8 +741,8 @@ function renderTimeline(){
         else if (t.sluttUkjent){ b = (lastDoc - AR0 + 1.6) / N; cls += ' fade'; }
         else { b = Math.max(tf, a + 0.3 / N); cls += ' open'; }
         b = Math.min(1, b);
-        h += '<button type="button" class="' + cls + '" ' + openAttr(t) + ' style="left:' + (a*100).toFixed(2) + '%;width:' + ((b-a)*100).toFixed(2) + '%" aria-label="' + esc(t.navn + ', ' + aarTekst(t) + (t.status ? ', ' + sttNavn(t.status) : '')) + '" data-tip="' + esc((t.status ? STT_TEGN[t.status] + ' ' + sttNavn(t.status) + ' · ' : '') + aarTekst(t)) + '"></button>';
-        if (t.status) h += '<i class="stt-tegn" aria-hidden="true" style="left:' + (a*100).toFixed(2) + '%">' + STT_TEGN[t.status] + '</i>';
+        h += '<button type="button" class="' + cls + '" ' + openAttr(t) + ' style="left:' + (a*100).toFixed(2) + '%;width:' + ((b-a)*100).toFixed(2) + '%" aria-label="' + esc(t.navn + ', ' + aarTekst(t) + (t.status ? ', ' + sttNavn(t.status) : '')) + '" data-tegn="' + (t.status ? STT_TEGN[t.status] : '') + '" data-tip="' + esc((t.status ? STT_TEGN[t.status] + ' ' + sttNavn(t.status) + ' · ' : '') + aarTekst(t)) + '"></button>';
+
       } else if (!(t.historikk || []).length) {
         h += '<span class="tl-none">Ingen årstall eller omtale funnet ennå</span>';
       }
