@@ -435,6 +435,14 @@ function updateList() {
   more.onclick = () => { more.dataset.used = '1'; more.hidden = true; shown.forEach(d => { d.hidden = false; }); };
 }
 updateList();
+// the colouring page is a print file of more than a megabyte, so it is fetched only when someone gets close to it
+$$('img[data-nar]').forEach(img => {
+  const hent = () => { img.src = img.dataset.nar; };
+  if (!('IntersectionObserver' in window)) { hent(); return; }
+  new IntersectionObserver((seen, watcher) => {
+    if (seen.some(s => s.isIntersecting)) { watcher.disconnect(); hent(); }
+  }, { rootMargin: '300px 0px' }).observe(img);
+});
 addEventListener('pageshow', e => { if (e.persisted) { updateList(); render(); } });
 
 render();
